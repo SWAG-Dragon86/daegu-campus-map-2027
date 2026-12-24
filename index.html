@@ -17,13 +17,13 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #182621; --muted: #52655b; --green: #0b6547; --deep: #084b36;
-      --quiet: #eaf4ed; --soft: #f5f8f5; --line: #dce6de; --white: #fff;
+      --ink: #1d1d1f; --muted: #6e6e73; --green: #1f6f4a; --deep: #0b5d3b; --leaf: #6fb745;
+      --quiet: #e8f3ec; --soft: #f5f5f7; --line: #d2d2d7; --white: #fff;
       --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
       font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); background: #f7f9f7; }
+    body { margin: 0; color: var(--ink); background: var(--soft); }
     button, input, textarea { font: inherit; }
     button { cursor: pointer; }
     button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
@@ -34,12 +34,10 @@
     .icon { width: 20px; height: 20px; display: inline-block; position: relative; flex: none; }
     .icon-search::before { content: ""; position: absolute; inset: 2px 5px 5px 2px; border: 1.7px solid; border-radius: 50%; }
     .icon-search::after { content: ""; position: absolute; width: 7px; height: 1.7px; background: currentColor; top: 13px; left: 12px; transform: rotate(45deg); transform-origin: left; }
-    .icon-pin::before { content: ""; position: absolute; width: 15px; height: 15px; left: 2.5px; top: 1px; border: 1.65px solid; border-radius: 50% 50% 50% 2px; transform: rotate(-45deg); }
-    .icon-pin::after { content: ""; position: absolute; width: 4px; height: 4px; top: 6.5px; left: 8px; background: currentColor; border-radius: 50%; }
+    .icon-flag::before { content: ""; position: absolute; inset: 2px auto 1px 3px; width: 2px; background: currentColor; border-radius: 2px; }
+    .icon-flag::after { content: ""; position: absolute; inset: 2px 1px 6px 6px; background: linear-gradient(100deg, currentColor 68%, var(--leaf) 68%); clip-path: polygon(0 10%, 36% 1%, 71% 23%, 100% 11%, 82% 51%, 100% 77%, 65% 89%, 33% 70%, 0 82%); }
     .icon-reset::before { content: ""; position: absolute; inset: 3px; border: 1.65px solid; border-top-color: transparent; border-radius: 50%; }
     .icon-reset::after { content: ""; position: absolute; width: 6px; height: 6px; top: 2px; right: 3px; border-right: 1.65px solid; border-top: 1.65px solid; }
-    .icon-photo::before { content: ""; position: absolute; inset: 3px 1px; border: 1.5px solid; border-radius: 3px; }
-    .icon-photo::after { content: ""; position: absolute; width: 7px; height: 7px; left: 6px; bottom: 4px; border-top: 1.5px solid; border-left: 1.5px solid; transform: rotate(45deg); }
     .page { height: 100vh; height: 100dvh; min-height: 360px; display: flex; flex-direction: column; }
     .top { flex: none; position: relative; z-index: 850; background: white; padding-top: env(safe-area-inset-top); }
     .top-inner { width: min(100%, 1560px); margin-inline: auto; padding: 18px clamp(15px, 3.2vw, 42px) 13px; }
@@ -56,7 +54,7 @@
     .search-area { flex: 1; min-width: 0; position: relative; }
     .search-box { min-height: 47px; display: flex; align-items: center; gap: 9px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding-left: 12px; }
     .search-box:focus-within { border-color: var(--green); box-shadow: 0 0 0 2px var(--quiet); }
-    .search-box > .icon { color: var(--green); }
+    .search-box > .icon { color: var(--muted); }
     .search-box input { flex: 1; width: 100%; min-width: 0; height: 45px; outline: 0; border: 0; color: var(--ink); background: transparent; font-size: 1rem; }
     .search-box input::placeholder { color: var(--muted); font-size: .88rem; }
     .search-box input::-webkit-search-cancel-button { -webkit-appearance: none; }
@@ -69,18 +67,27 @@
     .result-name { display: grid; gap: 3px; font-size: .92rem; font-weight: 680; }
     .result-name small, .no-results { color: var(--muted); font-size: .79rem; font-weight: 450; }
     .no-results { margin: 0; padding: 11px; line-height: 1.5; }
+    .empty-search { display: flex; align-items: center; gap: 8px; }
+    .tiger-icon { display: grid; place-items: center; flex: none; width: 32px; height: 32px; color: var(--deep); background: var(--quiet); border-radius: 50%; }
+    .tiger-face { width: 18px; height: 15px; position: relative; border: 1.5px solid; border-radius: 45%; background: radial-gradient(circle at 30% 49%, currentColor 1px, transparent 1.2px), radial-gradient(circle at 70% 49%, currentColor 1px, transparent 1.2px), radial-gradient(circle at 50% 71%, currentColor 1px, transparent 1.2px), linear-gradient(currentColor, currentColor) center top / 1.5px 3px no-repeat, white; }
+    .tiger-face::before, .tiger-face::after { content: ""; position: absolute; width: 5px; height: 5px; top: -4px; border: 1.5px solid; border-radius: 50%; background: white; }
+    .tiger-face::before { left: 0; } .tiger-face::after { right: 0; }
     .room-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 9px; padding: 8px 0 0; font-size: .75rem; color: var(--muted); }
     .room-summary strong { color: var(--green); font: 750 .84rem var(--mono); }
     .room-part { background: var(--quiet); border-radius: 5px; padding: 3px 6px; }
     .room-part b { font: 750 .84rem var(--mono); color: var(--green); }
-    .filters { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: thin; padding: 12px 1px 1px; }
+    .shortcuts { display: flex; gap: 6px; padding-top: 9px; }
+    .shortcut { display: inline-flex; align-items: center; gap: 6px; justify-content: center; min-height: 33px; padding: 4px 10px; border: 0; border-radius: 9px; background: var(--soft); color: var(--ink); font-size: .77rem; font-weight: 670; line-height: 1.2; }
+    .shortcut:hover, .shortcut[aria-pressed="true"] { background: var(--quiet); color: var(--deep); }
+    .shortcut .icon-flag { width: 13px; height: 14px; color: var(--green); }
+    .filters { display: flex; gap: 7px; padding: 11px 0 1px; }
     .filter { flex: none; padding: 0 13px; min-height: 39px; display: flex; gap: 7px; align-items: center; border: 1px solid var(--line); border-radius: 99px; background: white; color: var(--ink); font-size: .82rem; font-weight: 630; }
     .filter[aria-pressed="true"] { border-color: var(--green); background: var(--quiet); color: var(--deep); }
     .key-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pin, var(--green)); flex: none; }
-    .teaching { --pin: #18664b; }
-    .library { --pin: #235e75; }
-    .life { --pin: #865c2d; }
-    .landmark { --pin: #63577c; }
+    .teaching { --pin: #1f6f4a; }
+    .library { --pin: #1d5fa8; }
+    .life { --pin: #9c4409; }
+    .landmark { --pin: #6e3fa3; }
     .stage { flex: 1; min-height: 0; position: relative; isolation: isolate; background: white; border-block: 1px solid var(--line); }
     #map { position: absolute; inset: 0; background: white; color: var(--ink); font: inherit; }
     #map.leaflet-grab { cursor: grab; }
@@ -91,12 +98,12 @@
     .tool:hover, .icon-button:hover, .rules-btn:hover { background: var(--quiet); }
     .tool:disabled { color: #849288; cursor: default; }
     .map-pin { display: grid; place-items: center; background: transparent; border: 0; border-radius: 90px; }
-    .pin-dot { grid-area: 1 / 1; width: 14px; height: 14px; background: var(--pin); border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 1px var(--pin); }
+    .pin-dot { grid-area: 1 / 1; width: 14px; height: 14px; background: var(--pin); border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 1px var(--pin); transform: scale(1); transition: transform .16s ease; }
     .pin-label { grid-area: 1 / 1; display: none; align-self: start; transform: translateY(-6px); max-width: 132px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 4px 8px; border: 1px solid var(--pin); border-radius: 99px; background: white; color: var(--pin); font-size: .72rem; font-weight: 760; line-height: 1.15; pointer-events: none; }
     .wide-label { display: none; }
-    #map.show-pin-labels .pin-label { display: block; }
-    .map-pin.is-selected .pin-label { background: var(--green); color: white; border-color: var(--green); }
-    .map-pin.is-selected .pin-dot { width: 18px; height: 18px; background: var(--green); box-shadow: 0 0 0 2px var(--green); }
+    #map.show-pin-labels .pin-label { display: block; pointer-events: auto; }
+    .map-pin.is-selected .pin-label { background: var(--pin); color: white; border-color: var(--pin); }
+    .map-pin.is-selected .pin-dot { transform: scale(1.25); box-shadow: 0 0 0 1px white, 0 0 0 3px var(--green); }
     .map-pin.is-selected, .map-pin:focus-visible, .map-pin:hover { z-index: 9999 !important; }
     .calibration { position: absolute; top: 12px; left: 12px; z-index: 640; color: var(--deep); background: var(--quiet); border: 1px solid var(--green); border-radius: 8px; padding: 7px 10px; font-size: .78rem; pointer-events: none; }
     .coord-popup { min-width: 155px; display: grid; gap: 7px; }
@@ -105,35 +112,35 @@
     .coord-popup small { color: var(--muted); }
     .map-error { position: absolute; left: 50%; top: 45%; z-index: 630; transform: translateX(-50%); width: min(90%, 360px); padding: 13px; border: 1px solid var(--line); border-radius: 10px; background: white; text-align: center; }
     .footer { flex: none; z-index: 700; min-height: 34px; padding: 7px clamp(15px, 3.2vw, 42px) max(7px, env(safe-area-inset-bottom)); background: white; color: var(--muted); font-size: .73rem; }
-    .footer-inner { width: min(100%, 1476px); margin-inline: auto; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
-    .footer a { text-decoration-color: #91a59a; text-underline-offset: 2px; }
-    .sheet { position: absolute; z-index: 700; display: flex; flex-direction: column; inset: auto 0 0; height: min(73%, 655px); min-height: min(210px, 92%); background: white; border: 1px solid var(--line); border-radius: 20px 20px 0 0; transform: translateY(105%); visibility: hidden; transition: transform .22s ease, visibility 0s .22s; }
+    .footer-inner { width: min(100%, 1476px); margin-inline: auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+    .footer a { text-decoration-color: var(--line); text-underline-offset: 2px; }
+    .motto { color: var(--deep); font-weight: 680; }
+    .sheet { position: absolute; z-index: 700; display: flex; flex-direction: column; inset: auto 0 0; background: white; border: 1px solid var(--line); border-radius: 20px 20px 0 0; transform: translateY(105%); visibility: hidden; transition: transform .22s ease, visibility 0s .22s; }
     .stage { overflow: hidden; }
     .sheet.is-open { transform: translateY(0); visibility: visible; transition: transform .22s ease; }
     .sheet-top { display: flex; justify-content: space-between; align-items: center; padding: 4px 13px 3px 17px; min-height: 43px; flex: none; }
     .sheet-top p { margin: 0; font-size: .77rem; font-weight: 740; color: var(--green); }
-    .sheet-top .icon-button { width: 40px; height: 39px; border-color: transparent; }
+    .sheet-top .icon-button { width: 44px; height: 44px; border-color: transparent; }
+    .sheet-actions { display: flex; gap: 3px; }
+    .sheet-toggle { display: none; }
+    .sheet-handle { display: none; }
     .sheet-scroll { overflow: auto; overscroll-behavior: contain; padding: 0 17px 20px; scrollbar-width: thin; }
     .photo { display: grid; position: relative; aspect-ratio: 16 / 8.5; overflow: hidden; background: var(--soft); border: 1px solid var(--line); border-radius: 13px; }
-    .photo img, .photo-fallback { grid-area: 1 / 1; }
-    .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .photo-fallback { display: grid; place-content: center; justify-items: center; gap: 5px; padding: 8px 42px; color: var(--muted); text-align: center; }
-    .photo-fallback .icon-photo { color: var(--green); margin-bottom: 3px; }
-    .photo-fallback strong { font-size: .87rem; }
-    .photo-fallback code { font-size: .69rem; overflow-wrap: anywhere; }
+    .photo img { grid-area: 1 / 1; display: block; width: 100%; height: 100%; object-fit: cover; }
     .photo-arrow { z-index: 1; position: absolute; top: 50%; transform: translateY(-50%); width: 35px; height: 43px; border-radius: 10px; background: white; border: 1px solid var(--line); color: var(--deep); font-size: 24px; }
     .photo-prev { left: 5px; } .photo-next { right: 5px; }
     .photo-index { z-index: 1; align-self: end; justify-self: end; grid-area: 1 / 1; margin: 5px; padding: 3px 6px; border-radius: 6px; background: white; color: var(--green); font: 680 .68rem var(--mono); }
-    .profile { padding-top: 17px; }
+    .profile { padding-top: 4px; }
+    .photo:not([hidden]) + .profile { padding-top: 17px; }
     .profile h2 { margin: 0 0 9px; font-size: clamp(1.3rem, 3vw, 1.65rem); line-height: 1.18; letter-spacing: -.035em; overflow-wrap: anywhere; }
     .labels { display: flex; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
     .badge { display: inline-block; padding: 4px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); color: var(--deep); font-size: .73rem; font-weight: 690; line-height: 1.35; overflow-wrap: anywhere; }
     .badge.code { font-family: var(--mono); font-weight: 780; white-space: nowrap; flex: none; }
     .alias-line { margin: 8px 0 0; color: var(--muted); font-size: .77rem; line-height: 1.5; }
+    .building-intro { margin: 10px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.45; }
     .profile h3, .comments h3 { margin: 16px 0 8px; font-size: .93rem; }
     .tips { margin: 0; padding: 0 0 0 17px; font-size: .87rem; line-height: 1.5; }
     .tips li + li { margin-top: 6px; }
-    .tips span { color: var(--muted); font-size: .72rem; margin-right: 5px; font-weight: 680; }
     .comments { margin-top: 19px; border-top: 1px solid var(--line); }
     .comments-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
     .comments-mode, #comment-count { font-size: .72rem; color: var(--muted); }
@@ -174,8 +181,7 @@
       .map-pin:is(:hover, :focus-visible, .is-selected) .compact-label { display: none; }
     }
     @media (max-width: 779px) {
-      body { background: white; }
-      .top-inner { padding-top: 12px; padding-bottom: 9px; }
+      .top-inner { padding-top: 10px; padding-bottom: 8px; }
       .brand-row { margin-bottom: 12px; gap: 8px; }
       .brand { gap: 7px; }
       .brand-mark { width: 37px; height: 37px; border-radius: 10px; }
@@ -183,17 +189,29 @@
       .brand p { font-size: .66rem; }
       .languages { gap: 1px; padding: 2px; }
       .languages button { min-height: 36px; padding-inline: 6px; }
-      .filters { margin-right: -15px; padding-right: 14px; padding-top: 9px; }
-      .filter { min-height: 40px; padding-inline: 11px; }
+      .shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .shortcut { min-height: 33px; padding-inline: 5px; }
+      .filters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; padding-top: 7px; }
+      .filter { grid-column: span 2; justify-content: center; min-height: 34px; padding: 4px 5px; font-size: .74rem; line-height: 1.2; text-align: center; }
+      .filter:nth-child(n+4) { grid-column: span 3; }
       .map-tools { bottom: 12px; right: 10px; }
-      .pin-dot { width: 11px; height: 11px; }
-      .spotlight .pin-dot { width: 14px; height: 14px; }
+      .pin-dot { width: 13px; height: 13px; }
+      .spotlight .pin-dot { width: 15px; height: 15px; }
       .stage.has-sheet .map-tools { display: none; }
+      .sheet { max-height: min(38dvh, 93%); }
+      .sheet.is-expanded { max-height: min(77dvh, 95%); }
+      .sheet-handle { display: block; flex: none; width: 34px; height: 4px; margin: 7px auto 0; border-radius: 99px; background: var(--line); }
+      .sheet-top { padding-block: 0; }
+      .sheet-toggle { display: grid; font-size: 18px; }
+      .sheet-scroll { display: flex; flex-direction: column; padding-bottom: 15px; }
+      .sheet:not(.is-expanded) .sheet-detail { display: none; }
+      .sheet .profile { order: -1; padding-top: 0; }
+      .sheet .photo { flex: none; margin-top: 14px; }
       .rules-btn { width: 47px; padding-inline: 0; }
       .rules-btn > .rules-text { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .sheet, .sheet.is-open { transition: none; }
+      .sheet, .sheet.is-open, .pin-dot { transition: none; }
     }
   </style>
 </head>
@@ -203,7 +221,7 @@
       <div class="top-inner">
         <div class="brand-row">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true"><span class="icon icon-pin"></span></span>
+            <span class="brand-mark" aria-hidden="true"><span class="icon icon-flag"></span></span>
             <div><p data-t="campus"></p><h1 data-t="title"></h1></div>
           </div>
           <div class="languages" role="group" data-label="language">
@@ -225,6 +243,7 @@
           <button class="rules-btn" id="rules-open" type="button" data-label="rulesTitle" aria-haspopup="dialog"><span class="question" aria-hidden="true">?</span><span class="rules-text" data-t="rulesButton"></span></button>
         </div>
         <div id="room-summary" class="room-summary" aria-live="polite" hidden></div>
+        <div id="shortcuts" class="shortcuts" role="group" data-label="shortcuts"></div>
         <div id="filters" class="filters" role="group" data-label="filters"></div>
       </div>
     </header>
@@ -238,18 +257,17 @@
       <div id="calibration" class="calibration" data-t="calibration" hidden></div>
       <p id="map-error" class="map-error" role="status" hidden></p>
       <aside id="sheet" class="sheet" aria-labelledby="building-title" inert>
+        <span class="sheet-handle" aria-hidden="true"></span>
         <div class="sheet-top">
           <p id="building-category"></p>
-          <button id="sheet-close" class="icon-button" type="button" data-label="close">×</button>
+          <div class="sheet-actions">
+            <button id="sheet-toggle" class="icon-button sheet-toggle" type="button" aria-expanded="false" aria-controls="sheet-scroll">↑</button>
+            <button id="sheet-close" class="icon-button" type="button" data-label="close">×</button>
+          </div>
         </div>
         <div class="sheet-scroll" id="sheet-scroll">
-          <section class="photo" id="photo" data-label="photos">
-            <img id="photo-image" alt="" hidden>
-            <div id="photo-fallback" class="photo-fallback">
-              <span class="icon icon-photo" aria-hidden="true"></span>
-              <strong data-t="photoPlaceholder"></strong>
-              <code id="photo-path"></code>
-            </div>
+          <section class="photo sheet-detail" id="photo" data-label="photos" hidden>
+            <img id="photo-image" alt="">
             <button id="photo-prev" class="photo-arrow photo-prev" type="button" data-label="prevPhoto">‹</button>
             <button id="photo-next" class="photo-arrow photo-next" type="button" data-label="nextPhoto">›</button>
             <span id="photo-index" class="photo-index" aria-live="polite"></span>
@@ -260,11 +278,14 @@
               <span id="building-ko" class="badge" lang="ko"></span>
               <span id="building-code" class="badge code"></span>
             </div>
+            <p class="building-intro" id="building-intro"></p>
             <p class="alias-line" id="alias-line" hidden><span data-t="timetable"></span> <strong id="building-alias" lang="ko"></strong></p>
-            <h3 data-t="tips"></h3>
-            <ul class="tips" id="building-tips"></ul>
+            <div class="sheet-detail" id="tips-section" hidden>
+              <h3 data-t="tips"></h3>
+              <ul class="tips" id="building-tips"></ul>
+            </div>
           </section>
-          <section class="comments" aria-labelledby="comments-title">
+          <section class="comments sheet-detail" aria-labelledby="comments-title">
             <div class="comments-head">
               <h3 id="comments-title" data-t="comments"></h3>
               <span class="comments-mode" id="comments-mode"></span>
@@ -288,6 +309,7 @@
     </main>
     <footer class="footer"><div class="footer-inner">
       <span id="place-count" aria-live="polite"></span>
+      <span class="motto" data-t="motto"></span>
       <a href="https://m.daegu.ac.kr/data/pdf/2025_daegu_campus.pdf" target="_blank" rel="noopener" data-t="source"></a>
     </div></footer>
   </div>
@@ -299,8 +321,8 @@
   </dialog>
   <script>
     // BUILDINGS is the only editable place list. Coordinates are [y, x] from the top-left of MAP_SIZE.
-    // Options: lms = timetable labels, aliases = searchable alternate names,
-    // photos = relative image paths, tips = [KO, Chinese, EN] groups, tipsVerified = true for confirmed tips.
+    // Options: lms = timetable labels, aliases = searchable names, photos = relative image paths.
+    // intro, shortcut and each tip use [KO, Chinese, EN]. Set tipsVerified to publish reviewed tips.
     function place(id, category, yx, names, options = {}) {
       const [ko, zh, en] = names;
       return {
@@ -321,7 +343,11 @@
       place("W1-9", "life", [1138, 1013], ["문천관", "文川馆", "Muncheon Hall"], { aliases: ["문천관 교수아파트"] }),
       place("W1-10", "life", [1800, 770], ["수상레저스포츠센터", "水上休闲运动中心", "Water Sports & Recreation Center"]),
       place("W2-1", "teaching", [983, 1495], ["경산이노베이션아카데미", "庆山创新学院", "Gyeongsan Innovation Academy"]),
-      place("W2-2", "library", [928, 1560], ["창파도서관", "昌波图书馆", "Changpa Library"], { aliases: ["창파","중앙도서관"], spotlight: true, tips: [["첫 방문 전에 도서관 홈페이지에서 운영시간과 출입 방법을 확인하세요.","第一次去之前，可先到图书馆网站核对开放时间和入馆方式。","Before your first visit, check the library website for hours and entry instructions."]] }),
+      place("W2-2", "library", [928, 1560], ["창파도서관", "昌波图书馆", "Changpa Library"], {
+        aliases: ["창파", "중앙도서관"], spotlight: true,
+        intro: ["경산캠퍼스의 중앙도서관입니다.", "庆山校区的中央图书馆。", "The central library on Gyeongsan Campus."],
+        tips: [["첫 방문 전에 도서관 홈페이지에서 운영시간과 출입 방법을 확인하세요.","第一次去之前，可先到图书馆网站核对开放时间和入馆方式。","Before your first visit, check the library website for hours and entry instructions."]]
+      }),
       place("W2-3", "teaching", [710, 1653], ["DGB평생교육관", "DGB 终身教育馆", "DGB Continuing Education Hall"]),
       place("W2-4", "life", [1008, 1308], ["웅지관", "雄志馆", "Ungji Hall"], { aliases: ["학생회관"], spotlight: true }),
       place("W2-5", "life", [840, 1315], ["진로취업관", "职业发展与就业馆", "Career & Employment Center"]),
@@ -363,13 +389,20 @@
       place("E3-10", "teaching", [868, 2465], ["생명과학 3관", "生命科学 3 号馆", "Life Sciences Building 3"], { lms: ["과생대5"], aliases: ["과학생명융합대학 5호관"] }),
       place("E3-11", "life", [1305, 3120], ["창업보육센터2관", "创业孵化中心 2 号馆", "Business Incubation Center 2"]),
       place("E3-12", "teaching", [1155, 2735], ["듀얼공동훈련센터", "双元联合培训中心", "Dual Training Center"]),
-      place("seongsan-hall", "landmark", [758, 1933], ["성산홀(본관)", "城山馆（行政主楼）", "Seongsan Hall (Main Administration)"], { aliases: ["성산홀","본관","대학본부"], spotlight: true }),
+      place("seongsan-hall", "landmark", [758, 1933], ["성산홀(본관)", "城山馆（行政主楼）", "Seongsan Hall (Main Administration)"], {
+        aliases: ["성산홀", "본관", "대학본부"], spotlight: true, shortcut: ["성산홀", "城山馆", "Main Hall"],
+        intro: ["대구대학교 경산캠퍼스의 본관입니다.", "大邱大学庆山校区行政主楼。", "The main administrative building on Gyeongsan Campus."]
+      }),
       place("biho-residence", "life", [513, 1103], ["비호생활관", "飞虎生活馆", "Biho Residence Halls"], { aliases: ["비호기숙사","생활관"], spotlight: true }),
       place("hyangto-residence", "life", [298, 1003], ["향토생활관", "乡土生活馆", "Hyangto Residence Hall"], { aliases: ["향토기숙사"] }),
       place("biho-hill", "landmark", [310, 1333], ["비호동산", "飞虎山丘", "Biho Hill"]),
       place("love-square", "landmark", [1048, 1795], ["사랑광장", "爱之广场", "Love Square"]),
       place("light-square", "landmark", [925, 1270], ["빛광장", "光之广场", "Light Square"]),
       place("freedom-square", "landmark", [995, 1150], ["자유광장", "自由广场", "Freedom Square"]),
+      place("dodu-square", "landmark", [1290, 1565], ["두두광장", "DODU 广场", "DODU Square"], {
+        aliases: ["DUDOO Square", "두두 광장", "豆豆广场"],
+        intro: ["사범 3관(W1-3) 앞 학생 문화광장입니다. 지도 표시는 대략적인 위치입니다.", "师范 3 号馆（W1-3）前的学生活动广场。图上标记为近似位置。", "A student events plaza in front of Education Building 3 (W1-3). The marker shows the approximate location."]
+      }),
       place("athletic-field-1", "landmark", [1195, 755], ["제1운동장", "第一运动场", "Athletic Field 1"], { aliases: ["1운동장"] }),
       place("athletic-field-2", "landmark", [1113, 2393], ["제2운동장", "第二运动场", "Athletic Field 2"], { aliases: ["2운동장"] }),
       place("main-gate", "landmark", [1883, 1305], ["정문", "正门", "Main Gate"]),
@@ -388,14 +421,15 @@
         roomUnknown: '건물을 찾을 수 없습니다. 건물명, 지도 번호 또는 시간표 약칭을 확인하세요.',
         hall: value => value + '호관', prefix: value => '건물 코드 ' + value, floor: value => Number(value) + '층',
         floorCode: value => '층 코드 ' + value, room: value => value + '호',
-        filters: '장소 분류', all: '전체', teaching: '강의동', library: '도서관·열람실', life: '기숙사·생활시설', landmark: '캠퍼스 명소',
+        shortcuts: '장소 바로가기', filters: '장소 분류', all: '전체', teaching: '강의동', library: '도서관·열람실', life: '기숙사·생활시설', landmark: '캠퍼스 명소',
         map: '경산캠퍼스 지도', tools: '지도 조작', zoomIn: '확대', zoomOut: '축소', reset: '전체 지도 보기',
         count: (visible, total) => visible === total ? '장소 ' + total + '곳' : visible + ' / ' + total + '곳',
-        source: '대구대 2025 캠퍼스 지도', mapCdn: 'Leaflet을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요.',
+        source: '2025 캠퍼스 지도', motto: '사랑·빛·자유', mapCdn: 'Leaflet을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요.',
         mapImage: '지도 이미지를 불러오지 못했습니다.', mapImageAlt: '대구대학교 경산캠퍼스 수채화 지도',
         calibration: '좌표 보정 모드', coord: 'BUILDINGS 좌표 [y, x]', nativeCoord: '이미지 원본 좌표', copy: '좌표 복사', copied: '복사 완료', copyManual: '선택됨 · Ctrl+C로 복사',
-        close: '닫기', photos: '건물 사진', photoPlaceholder: '건물 사진 자리', prevPhoto: '이전 사진', nextPhoto: '다음 사진',
-        timetable: '시간표 약칭', noCode: '지도 번호 없음', tips: '신입생 팁', sample: '[예시 자리표시]',
+        close: '닫기', expand: '상세 펼치기', collapse: '상세 접기', photos: '건물 사진', prevPhoto: '이전 사진', nextPhoto: '다음 사진',
+        timetable: '시간표 약칭', noCode: '지도 번호 없음', tips: '신입생 팁',
+        placeArea: '경산캠퍼스', mapZone: zone => '경산캠퍼스 ' + zone + ' 구역',
         comments: '방명록', localMode: '이 브라우저에 저장', cloudMode: '실시간 공유',
         nickname: '닉네임 (선택)', comment: '메시지 (최대 100자)', send: '남기기', anonymous: '익명',
         empty: '아직 메시지가 없습니다.', loading: '메시지를 불러오는 중…', loadError: '메시지를 불러오지 못했습니다. 건물을 다시 열어 주세요.',
@@ -412,14 +446,15 @@
         roomUnknown: '找不到对应楼栋，请核对楼名、地图楼号或课表简称。',
         hall: value => value + ' 号馆', prefix: value => '馆代码 ' + value, floor: value => Number(value) + ' 楼',
         floorCode: value => '楼层代码 ' + value, room: value => value + ' 号教室',
-        filters: '地点分类', all: '全部', teaching: '教学楼', library: '图书馆与自习', life: '宿舍与生活设施', landmark: '校园地标',
+        shortcuts: '常用地点', filters: '地点分类', all: '全部', teaching: '教学楼', library: '图书馆与自习', life: '宿舍与生活设施', landmark: '校园地标',
         map: '庆山校区地图', tools: '地图控制', zoomIn: '放大', zoomOut: '缩小', reset: '回到全图',
         count: (visible, total) => visible === total ? total + ' 个地点' : visible + ' / ' + total + ' 个地点',
-        source: '大邱大学 2025 校园地图', mapCdn: 'Leaflet 加载失败。请检查网络后重新打开网页。',
+        source: '2025 校园地图', motto: '爱·光·自由', mapCdn: 'Leaflet 加载失败。请检查网络后重新打开网页。',
         mapImage: '校园底图加载失败。', mapImageAlt: '大邱大学庆山校区水彩地图',
         calibration: '坐标校准模式', coord: 'BUILDINGS 坐标 [y, x]', nativeCoord: '底图原始像素', copy: '复制坐标', copied: '已复制', copyManual: '已选中 · 按 Ctrl+C 复制',
-        close: '关闭', photos: '楼栋照片', photoPlaceholder: '楼栋照片占位', prevPhoto: '上一张照片', nextPhoto: '下一张照片',
-        timetable: '课表简称', noCode: '无地图编号', tips: '新生贴士', sample: '[示例占位]',
+        close: '关闭', expand: '展开详情', collapse: '收起详情', photos: '楼栋照片', prevPhoto: '上一张照片', nextPhoto: '下一张照片',
+        timetable: '课表简称', noCode: '无地图编号', tips: '新生贴士',
+        placeArea: '庆山校区', mapZone: zone => '庆山校区 ' + zone + ' 区',
         comments: '留言', localMode: '保存在此浏览器', cloudMode: '实时共享',
         nickname: '昵称（选填）', comment: '留言内容（最多 100 字）', send: '发表留言', anonymous: '匿名',
         empty: '还没有留言。', loading: '正在读取留言…', loadError: '读取失败，请重新打开楼栋详情。',
@@ -436,26 +471,20 @@
         roomUnknown: 'Check the building name, map code, or timetable label.',
         hall: value => 'Building ' + value, prefix: value => 'Building code ' + value, floor: value => 'Floor ' + Number(value),
         floorCode: value => 'Floor code ' + value, room: value => 'Room ' + value,
-        filters: 'Place categories', all: 'All', teaching: 'Academic', library: 'Libraries & study', life: 'Housing & services', landmark: 'Landmarks',
+        shortcuts: 'Quick places', filters: 'Place categories', all: 'All', teaching: 'Academic', library: 'Libraries & study', life: 'Housing & services', landmark: 'Landmarks',
         map: 'Gyeongsan campus map', tools: 'Map controls', zoomIn: 'Zoom in', zoomOut: 'Zoom out', reset: 'Fit campus on map',
         count: (visible, total) => visible === total ? total + ' places' : visible + ' / ' + total + ' places',
-        source: 'Daegu University 2025 campus map', mapCdn: 'Leaflet could not load. Check your internet connection and reopen the page.',
+        source: '2025 campus map', motto: 'Love · Light · Freedom', mapCdn: 'Leaflet could not load. Check your internet connection and reopen the page.',
         mapImage: 'The campus map image could not load.', mapImageAlt: 'Watercolor map of Daegu University’s Gyeongsan campus',
         calibration: 'Coordinate calibration', coord: 'BUILDINGS coordinates [y, x]', nativeCoord: 'Image pixels', copy: 'Copy coordinates', copied: 'Copied', copyManual: 'Selected · press Ctrl+C',
-        close: 'Close', photos: 'Building photos', photoPlaceholder: 'Building photo placeholder', prevPhoto: 'Previous photo', nextPhoto: 'Next photo',
-        timetable: 'Timetable label', noCode: 'No map code', tips: 'Tips for your first visit', sample: '[Sample placeholder]',
+        close: 'Close', expand: 'Expand details', collapse: 'Collapse details', photos: 'Building photos', prevPhoto: 'Previous photo', nextPhoto: 'Next photo',
+        timetable: 'Timetable label', noCode: 'No map code', tips: 'Tips for your first visit',
+        placeArea: 'Gyeongsan Campus', mapZone: zone => 'Gyeongsan Campus · Zone ' + zone,
         comments: 'Messages', localMode: 'Saved in this browser', cloudMode: 'Live shared messages',
         nickname: 'Nickname (optional)', comment: 'Message (100 characters max)', send: 'Post message', anonymous: 'Anonymous',
         empty: 'No messages yet.', loading: 'Loading messages…', loadError: 'Could not load messages. Reopen the building to retry.',
         sendError: 'Could not post the message. Try again.', sent: 'Message posted.', sending: 'Posting…', wait: seconds => 'Wait ' + seconds + 's'
       }
-    };
-
-    const SAMPLE_TIPS = {
-      teaching: ['가기 전에 수업시간표의 건물명과 강의실 번호를 확인하세요.', '出发前核对课表上的楼栋名和教室号。', 'Check the building name and room number on your timetable before you leave.'],
-      library: ['방문 전에 열람실 이용 안내와 운영시간을 확인하세요.', '去自习前可先核对阅览室的使用说明和开放时间。', 'Check reading room access and hours before your visit.'],
-      life: ['첫 방문 전 공지에서 출입구 위치와 운영시간을 확인하세요.', '第一次去之前，可先看相关公告里的入口位置和开放时间。', 'Check the relevant notice for the entrance and opening hours before your first visit.'],
-      landmark: ['친구와 만날 때는 지도에 표시된 한국어 이름을 함께 보내세요.', '约同学碰面时，可以把地图上的韩文地名一起发给对方。', 'When meeting a friend, share the Korean place name from the map.']
     };
 
     // The four-character example is HFRR (hall code, floor code, room). These patterns are display rules.
@@ -471,6 +500,8 @@
 
     const $ = id => document.getElementById(id);
     const CATEGORIES = ['all', 'teaching', 'library', 'life', 'landmark'];
+    const SHORTCUTS = ['seongsan-hall', 'dodu-square', 'W2-2'];
+    const PIN_HIT_SIZE = 36;
     const LANGUAGE_INDEX = { ko: 0, zh: 1, en: 2 };
     const STORAGE_PREFIX = 'daegu-campus-2027/';
     const CLOUD = Boolean(SUPABASE_URL.trim() && SUPABASE_ANON_KEY.trim());
@@ -495,6 +526,7 @@
     let photoRequest = 0;
     let map, markerLayer, overlay, mapBounds, campusViewBounds, coordinatePopup;
     let isFitView = true;
+    let isFilledOverview = false;
     let mapFailure = '';
     let returnFocus = null;
     let resultItems = [];
@@ -628,6 +660,7 @@
       $('nickname').placeholder = t('nickname');
       $('comment').placeholder = t('comment');
       $('results').hidden ? updateRoomSummary() : showSearch(searchFor(query.value));
+      renderShortcuts();
       renderFilters();
       updateMarkers();
       renderRules();
@@ -652,6 +685,27 @@
       const { room, matches } = searchFor(query.value);
       const building = bestMatch(matches) || matches.find(item => item.building.id === activeBuilding?.id)?.building;
       showRoom(room, building);
+    }
+
+    function renderShortcuts() {
+      const group = $('shortcuts');
+      if (!group.children.length) {
+        for (const id of SHORTCUTS) {
+          const button = element('button', 'shortcut');
+          button.type = 'button';
+          button.dataset.place = id;
+          const icon = element('span', 'icon icon-flag');
+          icon.setAttribute('aria-hidden', 'true');
+          button.append(icon, document.createElement('span'));
+          group.append(button);
+        }
+      }
+      for (const button of group.children) {
+        const building = byId.get(button.dataset.place);
+        const label = building.shortcut?.[LANGUAGE_INDEX[language]] ?? building.name[language];
+        button.lastElementChild.textContent = label;
+        button.setAttribute('aria-pressed', activeBuilding === building);
+      }
     }
 
     function renderFilters() {
@@ -696,7 +750,12 @@
       } else if (search.room && !bestMatch(search.matches)) {
         list.append(element('p', 'no-results', t(resultItems.length ? 'roomAmbiguous' : 'roomUnknown')));
       } else if (!resultItems.length) {
-        list.append(element('p', 'no-results', t('noResults')));
+        const message = element('p', 'no-results empty-search');
+        const tiger = element('span', 'tiger-icon');
+        tiger.setAttribute('aria-hidden', 'true');
+        tiger.append(element('span', 'tiger-face'));
+        message.append(tiger, t('noResults'));
+        list.append(message);
       }
       resultItems.forEach((building, index) => {
         const result = element('button', 'result');
@@ -726,7 +785,7 @@
       resultIndex = -1;
     }
 
-    function selectResult(building, room) {
+    function selectResult(building, room, trigger = query) {
       clearTimeout(searchTimer);
       hideResults();
       if (!room || bestMatch(searchFor(query.value).matches) !== building) {
@@ -735,7 +794,7 @@
       $('clear-search').hidden = false;
       showRoom(room, building);
       query.blur();
-      openBuilding(building, query);
+      openBuilding(building, trigger);
     }
 
     function onQueryInput() {
@@ -766,9 +825,16 @@
       return L.point(padding, padding);
     }
 
+    function campusOverviewZoom(fillMobile) {
+      const fitted = map.getBoundsZoom(campusViewBounds, false, campusViewPadding().multiplyBy(2));
+      if (!fillMobile || desktop.matches || CALIBRATE) return fitted;
+      const artworkHeight = campusViewBounds.getNorth() - campusViewBounds.getSouth();
+      const fillZoom = Math.log2(map.getSize().y * .92 / artworkHeight);
+      return Math.max(fitted, Math.min(fitted + 1.15, fillZoom));
+    }
+
     function pinLabelZoom() {
-      const overviewZoom = map.getBoundsZoom(campusViewBounds, false, campusViewPadding().multiplyBy(2));
-      return Math.max(-2, overviewZoom + .375);
+      return Math.max(-2, campusOverviewZoom(true) + .375);
     }
 
     function updatePinLabels() {
@@ -779,12 +845,13 @@
       mapElement.classList.toggle('show-pin-names', showLabels && zoom >= 0);
     }
 
-    function fitCampus() {
+    function fitCampus(fillMobile = false) {
       if (!map) return;
       map.stop();
       map.invalidateSize({ pan: false });
-      map.fitBounds(campusViewBounds, { padding: campusViewPadding(), animate: false });
+      map.setView(campusViewBounds.getCenter(), campusOverviewZoom(fillMobile), { animate: false });
       isFitView = true;
+      isFilledOverview = fillMobile;
       updatePinLabels();
     }
 
@@ -810,7 +877,7 @@
       root.setAttribute('aria-hidden', 'true');
       const icon = L.divIcon({
         html: root, className: 'map-pin ' + building.category,
-        iconSize: [30, 30], iconAnchor: [15, 15]
+        iconSize: [PIN_HIT_SIZE, PIN_HIT_SIZE], iconAnchor: [PIN_HIT_SIZE / 2, PIN_HIT_SIZE / 2]
       });
       // The grid children position the dot at the image coordinate.
       root.style.display = 'contents';
@@ -827,13 +894,29 @@
       return { marker, bubble };
     }
 
+    function mobileOverviewPins(places) {
+      if (desktop.matches || CALIBRATE || map.getZoom() >= pinLabelZoom()) return new Set(places);
+      const rank = building => building === activeBuilding ? 3 : SHORTCUTS.includes(building.id) ? 2 : Number(Boolean(building.spotlight));
+      const ordered = [...places].sort((a, b) => rank(b) - rank(a));
+      const occupied = [];
+      const visible = new Set();
+      for (const building of ordered) {
+        const point = map.project(latLng(building.yx));
+        if (occupied.some(other => point.distanceTo(other) < PIN_HIT_SIZE - 3)) continue;
+        occupied.push(point);
+        visible.add(building);
+      }
+      return visible;
+    }
+
     function updateMarkers() {
       const visible = BUILDINGS.filter(building => filter === 'all' || filter === building.category);
       $('place-count').textContent = t('count')(visible.length, BUILDINGS.length);
       if (!map) return;
+      const visiblePins = mobileOverviewPins(visible);
       for (const building of BUILDINGS) {
         const { marker, bubble } = markers.get(building.id);
-        if (filter !== 'all' && filter !== building.category) {
+        if (!visiblePins.has(building)) {
           markerLayer.removeLayer(marker);
           continue;
         }
@@ -880,7 +963,7 @@
       $('map').classList.toggle('calibrating', CALIBRATE);
       $('calibration').hidden = !CALIBRATE;
       for (const building of BUILDINGS) markers.set(building.id, createMarker(building));
-      fitCampus();
+      fitCampus(true);
       overlay = L.imageOverlay(CAMPUS_IMAGE, mapBounds, { alt: t('mapImageAlt') });
       overlay.once('error', () => {
         const embedded = $('embedded-map').textContent.trim();
@@ -890,6 +973,7 @@
       overlay.addTo(map);
       map.on('zoomend', () => {
         updatePinLabels();
+        updateMarkers();
         updateMapStatus();
       });
       map.on('dragstart zoomstart', () => { isFitView = false; });
@@ -904,10 +988,10 @@
         const widthChanged = mapSize.x !== nextSize.x;
         mapSize = nextSize;
         map.invalidateSize({ pan: false, debounceMoveend: true });
-        if (isFitView) fitCampus();
+        if (isFitView) fitCampus(isFilledOverview);
         else if (activeBuilding && widthChanged) focusBuilding(activeBuilding);
         updatePinLabels();
-        if (widthChanged) updateMarkers();
+        updateMarkers();
       }).observe($('map'));
       desktop.addEventListener('change', updateMarkers);
       updateMapStatus();
@@ -951,6 +1035,20 @@
       coordinatePopup = L.popup({ maxWidth: 260 }).setLatLng(point).setContent(box).openOn(map);
     }
 
+    function renderSheetToggle() {
+      const expanded = $('sheet').classList.contains('is-expanded');
+      const toggle = $('sheet-toggle');
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.setAttribute('aria-label', t(expanded ? 'collapse' : 'expand'));
+      toggle.textContent = expanded ? '↓' : '↑';
+    }
+
+    function setSheetExpanded(expanded) {
+      $('sheet').classList.toggle('is-expanded', expanded);
+      if (!expanded) $('sheet-scroll').scrollTop = 0;
+      renderSheetToggle();
+    }
+
     function openBuilding(building, trigger) {
       const same = activeBuilding === building;
       if (filter !== 'all' && filter !== building.category) filter = 'all';
@@ -960,18 +1058,17 @@
         photoIndex = 0;
         formState = '';
         $('comment').value = '';
+        setSheetExpanded(false);
       }
       hideResults();
+      renderShortcuts();
       renderFilters();
       updateMarkers();
       renderBuilding();
       $('stage').classList.add('has-sheet');
       $('sheet').classList.add('is-open');
       $('sheet').inert = false;
-      if (!same) {
-        $('sheet-scroll').scrollTop = 0;
-        openComments();
-      }
+      if (!same) openComments();
       focusBuilding(building);
       if (trigger === query) $('sheet-close').focus({ preventScroll: true });
     }
@@ -986,6 +1083,8 @@
       $('stage').classList.remove('has-sheet');
       $('sheet').classList.remove('is-open');
       $('sheet').inert = true;
+      setSheetExpanded(false);
+      renderShortcuts();
       updateMarkers();
       if (restore && returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
       returnFocus = null;
@@ -996,53 +1095,58 @@
       $('building-category').textContent = t(building.category);
       $('building-title').textContent = building.name[language];
       $('building-ko').textContent = building.name.ko;
+      $('building-ko').hidden = language === 'ko';
       $('building-code').textContent = building.code || t('noCode');
       $('building-code').classList.toggle('code', Boolean(building.code));
+      $('building-intro').textContent = building.intro?.[LANGUAGE_INDEX[language]] ??
+        (building.code ? t('mapZone')(building.code.split('-')[0]) : t('placeArea'));
       $('building-alias').textContent = building.lms.join(' · ');
       $('alias-line').hidden = !building.lms.length;
-      const tips = building.tips.length ? building.tips : [SAMPLE_TIPS[building.category]];
-      $('building-tips').replaceChildren(...tips.map(tip => {
-        const item = element('li');
-        if (!building.tipsVerified || !building.tips.length) item.append(element('span', '', t('sample')));
-        item.append(tip[LANGUAGE_INDEX[language]]);
-        return item;
-      }));
+      const tips = building.tipsVerified ? building.tips : [];
+      $('tips-section').hidden = !tips.length;
+      $('building-tips').replaceChildren(...tips.map(tip => element('li', '', tip[LANGUAGE_INDEX[language]])));
+      renderSheetToggle();
       renderPhoto();
     }
 
-    function renderPhoto() {
+    function renderPhoto(direction = 1) {
       const building = activeBuilding;
       const request = ++photoRequest;
+      const gallery = $('photo');
       const photo = $('photo-image');
-      const configured = building.photos[photoIndex];
-      const total = building.photos.length || 2;
-      const path = configured || './photos/' + building.id.toLowerCase() + '-' + (photoIndex + 1) + '.jpg';
-      $('photo-path').textContent = path;
-      $('photo-index').textContent = (photoIndex + 1) + ' / ' + total;
-      $('photo-prev').hidden = total <= 1;
-      $('photo-next').hidden = total <= 1;
-      $('photo-fallback').hidden = false;
-      photo.hidden = true;
-      if (!configured) {
+      const total = building.photos.length;
+      gallery.hidden = true;
+      if (!total) {
         photo.removeAttribute('src');
         return;
       }
-      photo.alt = building.name[language];
-      const loader = new Image();
-      loader.onload = () => {
-        if (request !== photoRequest) return;
-        photo.src = configured;
-        photo.hidden = false;
-        $('photo-fallback').hidden = true;
-      };
-      loader.src = configured;
+      function load(index, remaining) {
+        const source = building.photos[index];
+        const loader = new Image();
+        loader.onload = () => {
+          if (request !== photoRequest) return;
+          photoIndex = index;
+          photo.src = source;
+          photo.alt = building.name[language];
+          $('photo-index').textContent = (index + 1) + ' / ' + total;
+          $('photo-prev').hidden = total <= 1;
+          $('photo-next').hidden = total <= 1;
+          gallery.hidden = false;
+        };
+        loader.onerror = () => {
+          if (request === photoRequest && remaining > 1) load((index + direction + total) % total, remaining - 1);
+        };
+        loader.src = source;
+      }
+      load(photoIndex, total);
     }
 
     function movePhoto(delta) {
       if (!activeBuilding) return;
-      const total = activeBuilding.photos.length || 2;
+      const total = activeBuilding.photos.length;
+      if (!total) return;
       photoIndex = (photoIndex + delta + total) % total;
-      renderPhoto();
+      renderPhoto(delta);
     }
 
     function localComments(id) {
@@ -1218,6 +1322,10 @@
       document.querySelectorAll('[data-language]').forEach(button => {
         button.addEventListener('click', () => setLanguage(button.dataset.language));
       });
+      $('shortcuts').addEventListener('click', event => {
+        const button = event.target.closest('button[data-place]');
+        if (button) selectResult(byId.get(button.dataset.place), '', button);
+      });
       $('filters').addEventListener('click', event => {
         const button = event.target.closest('button[data-category]');
         if (button) setFilter(button.dataset.category);
@@ -1297,6 +1405,29 @@
         fitCampus();
       });
       $('sheet-close').addEventListener('click', closeBuilding);
+      const sheet = $('sheet');
+      $('sheet-toggle').addEventListener('click', () => setSheetExpanded(!sheet.classList.contains('is-expanded')));
+      let sheetTouch;
+      sheet.addEventListener('touchstart', event => {
+        sheetTouch = null;
+        if (desktop.matches || event.touches.length !== 1 || event.target.closest('input, textarea, button')) return;
+        const { clientX, clientY } = event.touches[0];
+        sheetTouch = { clientX, clientY, atTop: $('sheet-scroll').scrollTop <= 1 };
+      }, { passive: true });
+      sheet.addEventListener('touchend', event => {
+        if (!sheetTouch) return;
+        const { clientX, clientY } = event.changedTouches[0];
+        const dy = clientY - sheetTouch.clientY;
+        if (Math.abs(dy) > 44 && Math.abs(dy) > Math.abs(clientX - sheetTouch.clientX) * 1.25) {
+          if (dy < 0 && !sheet.classList.contains('is-expanded')) {
+            setSheetExpanded(true);
+          } else if (dy > 0 && sheetTouch.atTop && sheet.classList.contains('is-expanded')) {
+            setSheetExpanded(false);
+          }
+        }
+        sheetTouch = null;
+      }, { passive: true });
+      sheet.addEventListener('touchcancel', () => { sheetTouch = null; }, { passive: true });
       $('photo-prev').addEventListener('click', () => movePhoto(-1));
       $('photo-next').addEventListener('click', () => movePhoto(1));
       let photoTouch;
