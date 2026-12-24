@@ -94,8 +94,7 @@
     .pin-dot { grid-area: 1 / 1; width: 14px; height: 14px; background: var(--pin); border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 1px var(--pin); }
     .pin-label { grid-area: 1 / 1; display: none; align-self: start; transform: translateY(-6px); max-width: 132px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 4px 8px; border: 1px solid var(--pin); border-radius: 99px; background: white; color: var(--pin); font-size: .72rem; font-weight: 760; line-height: 1.15; pointer-events: none; }
     .wide-label { display: none; }
-    .map-pin:hover .pin-label, .map-pin:focus-visible .pin-label, .map-pin.is-selected .pin-label,
-    #map.show-spotlights .spotlight .pin-label { display: block; }
+    #map.show-pin-labels .pin-label { display: block; }
     .map-pin.is-selected .pin-label { background: var(--green); color: white; border-color: var(--green); }
     .map-pin.is-selected .pin-dot { width: 18px; height: 18px; background: var(--green); box-shadow: 0 0 0 2px var(--green); }
     .map-pin.is-selected, .map-pin:focus-visible, .map-pin:hover { z-index: 9999 !important; }
@@ -169,8 +168,10 @@
       .sheet-top { padding: 8px 14px 4px 19px; }
       .sheet-scroll { padding-inline: 19px; }
       .stage.has-sheet .map-tools { right: calc(clamp(345px, 32vw, 420px) + 18px); }
-      .wide-label { display: inline; }
-      .compact-label { display: none; }
+      #map.show-pin-names .wide-label,
+      .map-pin:is(:hover, :focus-visible, .is-selected) .wide-label { display: inline; }
+      #map.show-pin-names .compact-label,
+      .map-pin:is(:hover, :focus-visible, .is-selected) .compact-label { display: none; }
     }
     @media (max-width: 779px) {
       body { background: white; }
@@ -492,7 +493,7 @@
     let activeBuilding = null;
     let photoIndex = 0;
     let photoRequest = 0;
-    let map, markerLayer, overlay, mapBounds, coordinatePopup;
+    let map, markerLayer, overlay, mapBounds, campusViewBounds, coordinatePopup;
     let isFitView = true;
     let mapFailure = '';
     let returnFocus = null;
@@ -760,23 +761,38 @@
       return [MAP_SIZE.height - y, x];
     }
 
+    function campusViewPadding() {
+      const padding = map.getSize().x < 650 ? 7 : 25;
+      return L.point(padding, padding);
+    }
+
+    function pinLabelZoom() {
+      const overviewZoom = map.getBoundsZoom(campusViewBounds, false, campusViewPadding().multiplyBy(2));
+      return Math.max(-2, overviewZoom + .375);
+    }
+
+    function updatePinLabels() {
+      const zoom = map.getZoom();
+      const showLabels = zoom >= pinLabelZoom();
+      const mapElement = map.getContainer();
+      mapElement.classList.toggle('show-pin-labels', showLabels);
+      mapElement.classList.toggle('show-pin-names', showLabels && zoom >= 0);
+    }
+
     function fitCampus() {
       if (!map) return;
       map.stop();
       map.invalidateSize({ pan: false });
-      const size = map.getSize();
-      const pad = size.x < 650 ? 7 : 25;
-      // Keep the campus artwork centered while allowing the decorative image margins to clip.
-      const displayBounds = L.latLngBounds(latLng([2450, 45]), latLng([85, 3190]));
-      map.fitBounds(displayBounds, { padding: [pad, pad], animate: false });
+      map.fitBounds(campusViewBounds, { padding: campusViewPadding(), animate: false });
       isFitView = true;
+      updatePinLabels();
     }
 
     function focusBuilding(building) {
       if (!map) return;
       const point = latLng(building.yx);
-      const size = map.getSize();
-      const zoom = Math.min(map.getMaxZoom(), Math.max(map.getZoom(), desktop.matches ? -0.35 : -1));
+      const detailZoom = Math.max(desktop.matches ? -0.35 : -1, pinLabelZoom() + .05);
+      const zoom = Math.min(map.getMaxZoom(), Math.max(map.getZoom(), detailZoom));
       const sheet = $('sheet');
       const shift = desktop.matches ? [sheet.offsetWidth / 2, 0] : [0, sheet.offsetHeight / 2];
       const center = map.unproject(map.project(point, zoom).add(shift), zoom);
@@ -831,7 +847,6 @@
         bubble.children[1].textContent = building.code && !selected ? building.code + ' ' + label : label;
         pin.setAttribute('aria-label', label + (building.code ? ' · ' + building.code : ''));
         pin.setAttribute('aria-pressed', String(selected));
-        pin.title = label + (building.code ? ' · ' + building.code : '');
         pin.classList.toggle('is-selected', selected);
         pin.classList.toggle('spotlight', Boolean(building.spotlight) && (desktop.matches || MOBILE_WIDE_LABELS.has(building.id)));
         marker.setZIndexOffset(selected ? 2500 : building.spotlight ? 200 : 0);
@@ -855,12 +870,13 @@
         return;
       }
       mapBounds = L.latLngBounds([0, 0], [MAP_SIZE.height, MAP_SIZE.width]);
+      // Fit the campus artwork while allowing the decorative image margins to clip.
+      campusViewBounds = L.latLngBounds(latLng([2450, 45]), latLng([85, 3190]));
       map = L.map('map', {
         crs: L.CRS.Simple, minZoom: -5, maxZoom: 1.5, zoomSnap: .05, zoomDelta: .5,
         zoomControl: false, attributionControl: false, touchZoom: true, trackResize: false
       });
       markerLayer = L.layerGroup().addTo(map);
-      $('map').classList.add('show-spotlights');
       $('map').classList.toggle('calibrating', CALIBRATE);
       $('calibration').hidden = !CALIBRATE;
       for (const building of BUILDINGS) markers.set(building.id, createMarker(building));
@@ -872,7 +888,10 @@
         overlay.setUrl('data:image/jpeg;base64,' + embedded);
       });
       overlay.addTo(map);
-      map.on('zoomend', updateMapStatus);
+      map.on('zoomend', () => {
+        updatePinLabels();
+        updateMapStatus();
+      });
       map.on('dragstart zoomstart', () => { isFitView = false; });
       map.on('click', event => {
         if (CALIBRATE) showCoordinates(event.latlng);
@@ -887,6 +906,7 @@
         map.invalidateSize({ pan: false, debounceMoveend: true });
         if (isFitView) fitCampus();
         else if (activeBuilding && widthChanged) focusBuilding(activeBuilding);
+        updatePinLabels();
         if (widthChanged) updateMarkers();
       }).observe($('map'));
       desktop.addEventListener('change', updateMarkers);
