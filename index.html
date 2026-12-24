@@ -6,9 +6,11 @@
   <meta name="theme-color" content="#ffffff">
   <title>대구대학교 캠퍼스 생활지도</title>
   <script>
-    // Leave both values empty for the local preview. Use a public anon or publishable key.
-    const SUPABASE_URL = '';
-    const SUPABASE_ANON_KEY = '';
+    // Public client config only. Never put a service_role key here.
+    const SUPABASE_URL = 'https://nbfeexrmcowriaughdjx.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5iZmVleHJtY293cmlhdWdoZGp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwODk0MjcsImV4cCI6MjExMzY2NTQyN30.GJAvoC0xI-YUyVqXq9TpRh80gSDxRIPdBK0PI2UOgco';
+    // 上传完照片后改为 false 即可关闭云端同步并退回仅本地保存
+    const CLOUD_SYNC_ENABLED = true;
     const CAMPUS_IMAGE = './du_campus_map_web.jpg';
     const MAP_SIZE = { width: 3200, height: 2513 };
   </script>
@@ -552,7 +554,7 @@
     const PIN_HIT_SIZE = 36;
     const LANGUAGE_INDEX = { ko: 0, zh: 1, en: 2 };
     const STORAGE_PREFIX = 'daegu-campus-2027/';
-    const CLOUD = Boolean(SUPABASE_URL.trim() && SUPABASE_ANON_KEY.trim());
+    const CLOUD = CLOUD_SYNC_ENABLED && Boolean(SUPABASE_URL.trim() && SUPABASE_ANON_KEY.trim());
     const CALIBRATE = new URLSearchParams(location.search).get('calibrate') === '1';
     const COMMENTS_LIMIT = 50;
     const COOLDOWN_MS = 5000;
