@@ -82,7 +82,7 @@
     .shortcut { display: inline-flex; align-items: center; gap: 6px; justify-content: center; min-height: 33px; padding: 4px 10px; border: 0; border-radius: 9px; background: var(--soft); color: var(--ink); font-size: .77rem; font-weight: 670; line-height: 1.2; }
     .shortcut:hover, .shortcut[aria-pressed="true"] { background: var(--quiet); color: var(--deep); }
     .shortcut .icon-flag { width: 13px; height: 14px; color: var(--green); }
-    .filters { display: flex; gap: 7px; padding: 11px 0 1px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; padding: 11px 0 1px; }
     .filter { flex: none; padding: 0 13px; min-height: 39px; display: flex; gap: 7px; align-items: center; border: 1px solid var(--line); border-radius: 99px; background: white; color: var(--ink); font-size: .82rem; font-weight: 630; }
     .filter[aria-pressed="true"] { border-color: var(--green); background: var(--quiet); color: var(--deep); }
     .key-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pin, var(--green)); flex: none; }
@@ -226,6 +226,20 @@
     .map-pin.route-endpoint .pin-dot, .map-pin.route-endpoint .pin-label { opacity: 0; }
     .parking-dot { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 50%; background: #ffe34c; border: 1.5px solid #252525; }
     .parking-badge { background: #ffec78; color: #252525; border: 1px solid #aa9200; white-space: nowrap; }
+    .shuttle-dot { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 50%; background: #1d5fa8; border: 1.5px solid white; box-shadow: 0 0 0 1px #1d5fa8; }
+    .filter.shuttle[aria-pressed="true"] { background: #e5f0ff; border-color: #1d5fa8; color: #184e8d; }
+    .shuttle-badge { background: #e5f0ff; color: #164f91; border: 1px solid #a6c5ec; white-space: nowrap; }
+    .shuttle-pin { display: grid; place-items: center; }
+    .shuttle-pin span { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: #1d5fa8; color: white; border: 2px solid white; box-shadow: 0 0 0 1px #12447d; font: 800 .69rem var(--mono); }
+    #map:not(.show-pin-labels) .shuttle-pin span { width: 23px; height: 23px; font-size: .64rem; }
+    .shuttle-pin.route-endpoint span { opacity: 0; }
+    .shuttle-popup { gap: 5px; }
+    .shuttle-popup p { font-size: .82rem; line-height: 1.35; }
+    .shuttle-popup a { font-size: .78rem; }
+    .facility-status { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 640; max-width: calc(100% - 24px); padding: 7px 10px; background: white; border: 1px solid var(--line); border-radius: 8px; font-size: .75rem; color: var(--muted); text-align: center; pointer-events: none; }
+    .facility-details { margin-top: 14px; font-size: .83rem; color: var(--muted); }
+    .facility-details h3 { color: var(--ink); margin: 0 0 6px; }
+    .facility-details p { margin: 4px 0; line-height: 1.45; }
     .filter.parking[aria-pressed="true"] { background: #ffed85; border-color: #736000; color: #29240e; }
     .parking-pin { display: grid; place-items: center; }
     .parking-pin span { display: grid; place-items: center; width: 27px; height: 27px; background: #ffe34c; color: #1d1d1f; border-radius: 50%; border: 2px solid #252525; font: 800 .69rem var(--mono); box-shadow: 0 0 0 1px white; }
@@ -367,10 +381,12 @@
       <div id="calibration" class="calibration" data-t="calibration" hidden></div>
       <div id="parking-export" class="parking-export" hidden>
         <button id="parking-copy" type="button" data-t="parkingExport"></button>
+        <button id="shuttle-copy" type="button" data-t="shuttleExport"></button>
         <textarea id="parking-json" data-label="parkingExport" readonly hidden></textarea>
         <small id="parking-export-status" role="status"></small>
       </div>
       <p id="map-error" class="map-error" role="status" hidden></p>
+      <p id="facility-status" class="facility-status" role="status" hidden></p>
       <div class="parking-hint" id="parking-hint" hidden>
         <span class="parking-dot" aria-hidden="true"></span><span data-t="parkingNear"></span>
         <button id="parking-start-hint" type="button"></button><span aria-hidden="true">→</span>
@@ -458,6 +474,11 @@
               <h3 data-t="tips"></h3>
               <ul class="tips" id="building-tips"></ul>
             </div>
+            <section class="sheet-detail facility-details" aria-labelledby="facility-title">
+              <h3 id="facility-title" data-t="facilityTitle"></h3>
+              <p id="building-facilities"></p>
+              <p id="building-hours"></p>
+            </section>
           </section>
           <section class="comments sheet-detail" aria-labelledby="comments-title">
             <div class="comments-head">
@@ -502,7 +523,9 @@
       const [ko, zh, en] = names;
       return {
         id, code: /^[WE]\d-\d+$/.test(id) ? id : null, category, yx,
-        name: { ko, zh, en }, lms: [], aliases: [], photos: ['./photos/' + id.toLowerCase() + '-1.jpg'], tips: [], ...options
+        name: { ko, zh, en }, lms: [], aliases: [], facilities: [],
+        hours: { monFri: '', sat: '', sun: '', note: '' },
+        photos: ['./photos/' + id.toLowerCase() + '-1.jpg'], tips: [], ...options
       };
     }
 
@@ -584,6 +607,53 @@
       place("west-gate", "landmark", [1393, 760], ["서문", "西门", "West Gate"]),
     ];
 
+    // Keep the existing LMS codes and names. Append aliases for common college and hall abbreviations.
+    const BUILDING_ALIAS_ADDITIONS = {
+      'seongsan-hall': ['본관', '성산홀', '대학본부', '本馆', '行政楼'],
+      'W2-2': ['중도', '창파', '중앙도서관', '中央图书馆'],
+      'E1-4': ['중도', '24小时阅览馆'],
+      'W1-1': ['생과대', '과생대', '생1', '生命科学'],
+      'W1-2': ['생과대', '과생대', '생2', '生命科学'],
+      'W1-3': ['생과대', '과생대', '생3', '사범대', '사3', '사범대3', '师范'],
+      'E3-9': ['생과대', '과생대', '생5', '생6', '生命科学'],
+      'E3-10': ['생과대', '과생대', '생3', '생5', '生命科学'],
+      'E3-5': ['공대', '공과대', '공1', '공과대1', '工学'],
+      'E3-1': ['공대', '공과대', '공2', '공과대2', '工学'],
+      'E3-6': ['공대', '공과대', '공3', '공과대3', '工学'],
+      'E3-2': ['공대', '공과대', '공5', '공과대5', '工学'],
+      'E3-7': ['공대', '공과대', '공6', '공과대6', '工学'],
+      'E3-3': ['공대', '공과대', '공7', '공과대7', '工学'],
+      'W1-7': ['사범대', '사1', '사범대1', '师范'],
+      'W1-8': ['사범대', '사2', '사범대2', '师范'],
+      'E1-1': ['인문대', '인1', '인문대1', '人文'],
+      'E1-2': ['인문대', '인2', '인문대2', '人文'],
+      'E1-5': ['인문대', '인3', '인문대3', '人文'],
+      'E2-1': ['경영대', '경1', '경영대1', '经营'],
+      'E2-2': ['경영대', '경2', '경영대2', '经营'],
+      'E2-4': ['재활대', '재1', '재과대', '재과대1', '康复科学'],
+      'E2-3': ['재활대', '재2', '재과대', '재과대2', '康复科学'],
+      'W2-7': ['조형대', '미대', '디예1', '조예대', '设计艺术'],
+      'W2-8': ['조형대', '미대', '디예2', '조예대', '设计艺术'],
+      'W2-9': ['조형대', '미대', '디예3', '조예대', '设计艺术'],
+      'W1-4': ['조형대', '미대', '디예5', '조예대', '设计艺术'],
+      'W3-5': ['사과대', '사과1', '사회대', '社会科学'],
+      'W3-4': ['사과대', '사과2', '사회대', '社会科学'],
+      'W3-6': ['사과대', '사과3', '사회대', '社会科学'],
+      'biho-residence': ['비호', '기숙사', '비호기숙사', '宿舍'],
+      'hyangto-residence': ['기숙사', '宿舍'],
+      'E1-10': ['행복기숙사', '기숙사', '宿舍'],
+      'main-gate': ['정문'],
+      'west-gate': ['서문'],
+      'W3-3': ['법행대', '법행정대학', '公共人才']
+    };
+    for (const building of BUILDINGS) {
+      building.aliases = [...new Set([...building.aliases, ...(BUILDING_ALIAS_ADDITIONS[building.id] ?? [])])];
+      if (['W2-4', 'E1-9'].includes(building.id)) building.facilities.push('cafeteria');
+    }
+    // The 2025 official list does not identify a corresponding fourth hall for these groups.
+    // Offer the group instead of assigning an unverified building.
+    const UNMAPPED_ALIAS_GROUPS = Object.assign(Object.create(null), { '생4': '생과대', '공4': '공대', '디예4': '조형대' });
+
 
     // Approximate starter graph traced from the watercolor map. Both distance scale and access tags
     // need field calibration; the walk-only links below are demonstration cases.
@@ -627,6 +697,25 @@
     const parkingPlaces = SCOOTER_PARKING.map(point => ({
       ...point, yx: point.coords, code: point.id, category: 'parking', lms: [],
       aliases: ['停车', '滑板车', '电动滑板车', '주차', '킥보드', 'parking', 'scooter', 'GCOO']
+    }));
+
+    // 2026 school circular-bus notice; stop coordinates are initial visual estimates.
+    const SHUTTLE_STOPS = [
+      {"id":"B1","order":1,"name":{"ko":"비호생활관","zh":"飞虎生活馆","en":"Biho Residence Halls"},"coords":[560,1120],"nearBuilding":"biho-residence"},
+      {"id":"B2","order":2,"name":{"ko":"공공인재대학 오거리","zh":"公共人才大学五岔路口","en":"Public Affairs College Five-way"},"coords":[805,1105],"nearBuilding":"W3-3"},
+      {"id":"B3","order":3,"name":{"ko":"빛광장","zh":"光之广场","en":"Light Square"},"coords":[925,1270],"nearBuilding":"light-square"},
+      {"id":"B4","order":4,"name":{"ko":"서문","zh":"西门","en":"West Gate"},"coords":[1393,760],"nearBuilding":"west-gate"},
+      {"id":"B5","order":5,"name":{"ko":"사범 1관","zh":"师范 1 号馆","en":"Education Building 1"},"coords":[1160,1245],"nearBuilding":"W1-7"},
+      {"id":"B6","order":6,"name":{"ko":"인문 1관","zh":"人文 1 号馆","en":"Humanities Building 1"},"coords":[1585,1760],"nearBuilding":"E1-1"},
+      {"id":"B7","order":7,"name":{"ko":"재활과학 2관","zh":"康复科学 2 号馆","en":"Rehabilitation Sciences Building 2"},"coords":[1178,2160],"nearBuilding":"E2-3"},
+      {"id":"B8","order":8,"name":{"ko":"공학 5관","zh":"工学 5 号馆","en":"Engineering Building 5"},"coords":[1280,2500],"nearBuilding":"E3-2"},
+      {"id":"B9","order":9,"name":{"ko":"생명과학 3관","zh":"生命科学 3 号馆","en":"Life Sciences Building 3"},"coords":[930,2465],"nearBuilding":"E3-10"},
+      {"id":"B10","order":10,"name":{"ko":"평생교육관","zh":"终身教育馆","en":"Continuing Education Hall"},"coords":[760,1653],"nearBuilding":"W2-3"}
+    ];
+    const SHUTTLE_SERVICE = { start: '2026-11-02', end: '2026-12-14', hours: '08:30–17:30', interval: 10, source: 'BreakNews 2026-11-02', official: 'https://ecse.daegu.ac.kr/article/table_01/detail/226883?category_cd=&pageIndex=1&searchCondition=&searchKeyword=' };
+    const shuttlePlaces = SHUTTLE_STOPS.map(point => ({
+      ...point, yx: point.coords, code: point.id, category: 'shuttle', lms: [],
+      aliases: ['巴士', '巴士站', '校内巴士', '循环巴士', '公交', '公交站', '셔틀', '순환', '순환버스', '버스', '버스정류장', 'shuttle', 'bus', 'bus stop']
     }));
 
     const ROAD_NODES = [
@@ -1004,6 +1093,12 @@
         routeWalk: '도보', routeScooter: '전동보드', routePickStart: '출발지 검색 또는 지도에서 선택', routePickEnd: '도착지 검색 또는 지도에서 선택',
         routeEstimate: '예시 도로망 · 거리·통행 미검증', routeStraight: '직선 추정 · 연결 경로 없음', routeWalkEnds: '끝 구간 도보·끌고 이동', routeSame: '출발지와 도착지가 같습니다.',
         parking: '킥보드 주차', parkingNear: '가까운 주차구역', parkingNearBuilding: '인근 건물', parkingApprox: '초기 위치 · 현장 확인 필요', parkingExport: '주차 좌표 JSON 복사', parkingBadge: '주차구역', parkingCount: n => ' + 주차 ' + n, routeNaverReference: n => '네이버 도보 ' + n + 'm · 지도 경로 예시',
+        shuttle: '셔틀', shuttleBadge: '🚌 셔틀', shuttleCount: n => ' + 셔틀 ' + n, shuttleExport: '셔틀 좌표 JSON 복사',
+        shuttleOrder: n => '순환 노선 ' + n + '/10번 정류장', shuttleHours: hours => '평일 ' + hours + ' · 공휴일 제외',
+        shuttleInterval: n => '약 ' + n + '분 간격 · 무료', shuttlePeriod: (start, end) => start + ' ~ ' + end + ' 운행 공지 · 2027 일정 확인 필요',
+        shuttleOfficial: '학교 공지', shuttleSource: '자료 제공', printer: '프린터', microwave: '전자레인지', cafe: '카페', convenience: '편의점', cafeteria: '식당',
+        facilityTitle: '편의시설 및 운영시간', facilityHours: '운영시간', facilityPending: '추후 입력', weekday: '평일', saturday: '토요일', sunday: '일요일', facilityUnion: (n, multiple) => '선택 시설 ' + n + '곳' + (multiple ? ' · 합집합' : ''),
+        aliasUnmapped: '이 약칭의 정확한 건물 번호를 확인하지 못했습니다. 관련 건물을 선택하세요.',
         routeMinute: n => n + '분', routeDistance: n => n + ' m', routeCafeteria: '동편식당', routeDorm: '행복기숙사',
         roadEditor: '도로망 편집', roadEditorHelp: '빈 지도를 눌러 노드를 추가하고, 두 노드를 차례로 눌러 연결하세요. 선을 눌러 속성을 편집할 수 있습니다.',
         roadSummary: (nodes, edges) => '노드 ' + nodes + '개 · 도로 ' + edges + '개',
@@ -1046,6 +1141,12 @@
         routeWalk: '步行', routeScooter: '平衡车', routePickStart: '搜索起点或在地图选择', routePickEnd: '搜索终点或在地图选择',
         routeEstimate: '示例路网 · 距离和通行待核实', routeStraight: '直线估算 · 路网未连通', routeWalkEnds: '末端需步行/推车', routeSame: '起点与终点相同。',
         parking: '滑板车停车', parkingNear: '附近停车区', parkingNearBuilding: '附近楼栋', parkingApprox: '初版坐标 · 待现场核实', parkingExport: '复制停车坐标 JSON', parkingBadge: '停车区', parkingCount: n => ' + ' + n + ' 停车区', routeNaverReference: n => 'Naver 步行 ' + n + 'm · 图上路线为示例',
+        shuttle: '巴士站', shuttleBadge: '🚌 巴士站', shuttleCount: n => ' + ' + n + ' 巴士站', shuttleExport: '复制巴士站坐标 JSON',
+        shuttleOrder: n => '循环路线第 ' + n + '/10 站', shuttleHours: hours => '工作日 ' + hours + '（节假日除外）',
+        shuttleInterval: n => '约每 ' + n + ' 分钟 · 免费', shuttlePeriod: (start, end) => '公告运行期 ' + start + ' 至 ' + end + ' · 2027 班次待确认',
+        shuttleOfficial: '校方公告', shuttleSource: '提供的来源', printer: '打印', microwave: '微波炉', cafe: '咖啡店', convenience: '便利店', cafeteria: '食堂',
+        facilityTitle: '设施与营业时间', facilityHours: '营业时间', facilityPending: '待补充', weekday: '工作日', saturday: '周六', sunday: '周日', facilityUnion: (n, multiple) => '筛选 ' + n + ' 个点' + (multiple ? ' · 并集' : ''),
+        aliasUnmapped: '该简称暂无已核实的对应馆号，请从相关楼栋中选择。',
         routeMinute: n => n + ' 分钟', routeDistance: n => n + ' m', routeCafeteria: '东侧食堂', routeDorm: '幸福宿舍',
         roadEditor: '路网编辑', roadEditorHelp: '点空白地图新增节点，依次点两个节点连边。点路段可编辑通行和坡度。',
         roadSummary: (nodes, edges) => nodes + ' 个节点 · ' + edges + ' 条路段',
@@ -1087,6 +1188,12 @@
         routeWalk: 'Walk', routeScooter: 'Scooter', routePickStart: 'Search or select a start', routePickEnd: 'Search or select a destination',
         routeEstimate: 'Sample roads · access unverified', routeStraight: 'Straight-line estimate · no connected route', routeWalkEnds: 'Walk/push at ends', routeSame: 'Start and destination are the same.',
         parking: 'Scooter parking', parkingNear: 'Nearby parking', parkingNearBuilding: 'Nearby building', parkingApprox: 'Approximate location · check on site', parkingExport: 'Copy parking coordinates JSON', parkingBadge: 'Parking', parkingCount: n => ' + ' + n + ' parking', routeNaverReference: n => 'Naver walk: ' + n + ' m · sample map route',
+        shuttle: 'Shuttle', shuttleBadge: '🚌 Shuttle', shuttleCount: n => ' + ' + n + ' shuttle stops', shuttleExport: 'Copy shuttle coordinates JSON',
+        shuttleOrder: n => 'Loop stop ' + n + '/10', shuttleHours: hours => 'Weekdays ' + hours + ' (except holidays)',
+        shuttleInterval: n => 'About every ' + n + ' min · free', shuttlePeriod: (start, end) => 'Published period ' + start + ' to ' + end + ' · 2027 schedule pending',
+        shuttleOfficial: 'University notice', shuttleSource: 'Provided source', printer: 'Print', microwave: 'Microwave', cafe: 'Cafe', convenience: 'Convenience store', cafeteria: 'Cafeteria',
+        facilityTitle: 'Facilities & hours', facilityHours: 'Opening hours', facilityPending: 'To be added', weekday: 'Weekdays', saturday: 'Saturday', sunday: 'Sunday', facilityUnion: (n, multiple) => n + ' matching places' + (multiple ? ' · union' : ''),
+        aliasUnmapped: 'This abbreviation has no confirmed hall number. Choose from the related buildings.',
         routeMinute: n => n + ' min', routeDistance: n => n + ' m', routeCafeteria: 'East Cafeteria', routeDorm: 'Dormitory',
         roadEditor: 'Road editor', roadEditorHelp: 'Tap the map to add a node. Tap two nodes to connect them; tap an edge to edit its settings.',
         roadSummary: (nodes, edges) => nodes + ' nodes · ' + edges + ' edges',
@@ -1149,11 +1256,17 @@
     const desktop = matchMedia('(min-width: 780px)');
     const markers = new Map();
     const parkingMarkers = new Map();
+    const shuttleMarkers = new Map();
+    const facilityFilters = new Set();
     const byId = new Map(BUILDINGS.map(building => [building.id, building]));
     let parkingLayer;
     let parkingVisible = CALIBRATE && !ROAD_EDIT;
     let parkingPopup;
     let selectedParking = null;
+    let shuttleLayer;
+    let shuttleVisible = CALIBRATE && !ROAD_EDIT;
+    let shuttlePopup;
+    let selectedShuttle = null;
     const query = $('query');
     let language = 'ko';
     let filter = 'all';
@@ -1232,29 +1345,45 @@
       return value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
     }
 
-    const searchIndex = [...BUILDINGS, ...parkingPlaces].map(building => ({
+    const FACILITY_ALIASES = {
+      printer: ['打印', '打印机', '프린터', '인쇄', 'printer', 'print'],
+      microwave: ['微波炉', '전자레인지', 'microwave'],
+      cafe: ['咖啡店', '카페', 'cafe'], convenience: ['便利店', '편의점', 'convenience store'],
+      cafeteria: ['食堂', '학생식당', 'cafeteria']
+    };
+    const allPlaces = [...BUILDINGS, ...parkingPlaces, ...shuttlePlaces];
+    const searchIndex = allPlaces.map(building => ({
       building,
       official: [building.code, ...Object.values(building.name)].filter(Boolean).map(normalize),
-      alternatives: [...building.lms, ...building.aliases].map(normalize)
+      alternatives: [...building.lms, ...building.aliases,
+        ...(building.facilities ?? []).flatMap(key => FACILITY_ALIASES[key] ?? [])].map(normalize)
     }));
 
+    function matchesFacility(place) {
+      if (!facilityFilters.size) return true;
+      return facilityFilters.has(place.category) || (place.facilities ?? []).some(key => facilityFilters.has(key));
+    }
+
     function findBuildings(value) {
-      const key = normalize(value);
+      const input = normalize(value);
+      const key = normalize(UNMAPPED_ALIAS_GROUPS[input] ?? input);
       if (!key) return [];
       return searchIndex.flatMap(({ building, official, alternatives }) => {
+        if (!routeActive && !matchesFacility(building)) return [];
+        if (ROAD_EDIT && !byId.has(building.id)) return [];
         const names = [...official, ...alternatives];
         const score = official.includes(key) ? 1 : alternatives.includes(key) ? 2 :
           names.some(name => name.startsWith(key)) ? 3 : names.some(name => name.includes(key)) ? 4 : 0;
-        return score ? [{ building, score }] : [];
+        return score ? [{ building, score: UNMAPPED_ALIAS_GROUPS[input] ? 4 : score }] : [];
       }).sort((a, b) => a.score - b.score);
     }
 
     function searchFor(value) {
       const cleaned = value.normalize('NFKC').trim();
       const fullNameMatches = findBuildings(cleaned);
-      const buildingOnly = { matches: fullNameMatches, room: '', bare: false };
+      const buildingOnly = { matches: fullNameMatches, room: '', bare: false, unmapped: Boolean(UNMAPPED_ALIAS_GROUPS[normalize(cleaned)]) };
       // An exact building name may itself contain a number, for example 제145학생군사교육단.
-      if (fullNameMatches.some(item => item.score <= 2)) return buildingOnly;
+      if (buildingOnly.unmapped || fullNameMatches.some(item => item.score <= 2)) return buildingOnly;
 
       let unresolved;
       for (const token of [...cleaned.matchAll(/(?:^|[^\d])(\d{3,4}[A-Z]?)(?![A-Z\d])/gi)].reverse()) {
@@ -1264,8 +1393,8 @@
         const after = cleaned.slice(start + room.length).replace(/^\s*(?:호실?|号教室|号|教室)(?=$|[\s)）])/u, '');
         const buildingName = before + ' ' + after;
         const matches = findBuildings(buildingName);
-        const roomMatches = matches.filter(item => item.building.category !== 'parking');
-        const result = { matches: roomMatches, room, bare: !normalize(buildingName) };
+        const roomMatches = matches.filter(item => byId.has(item.building.id));
+        const result = { matches: roomMatches, room, bare: !normalize(buildingName), unmapped: Boolean(UNMAPPED_ALIAS_GROUPS[normalize(buildingName)]) };
         if (roomMatches.length) return result;
         unresolved ??= result;
       }
@@ -1332,7 +1461,9 @@
       drawRoute();
       renderRoadEditorControls();
       renderParkingLayer();
+      renderShuttleLayer();
       if (selectedParking && parkingPopup && map?.hasLayer(parkingPopup)) openParking(selectedParking, false);
+      if (selectedShuttle && shuttlePopup && map?.hasLayer(shuttlePopup)) openShuttle(selectedShuttle, false);
     }
 
     function renderRules() {
@@ -1467,6 +1598,7 @@
       renderShortcuts();
       updateMarkers();
       renderParkingLayer();
+      renderShuttleLayer();
       drawRoute(shouldFit);
     }
 
@@ -1486,7 +1618,7 @@
       routeEnd = null;
       routePick = 'start';
       if (active) closeBuilding();
-      if (map && parkingPopup && map.hasLayer(parkingPopup)) map.closePopup(parkingPopup);
+      if (map) map.closePopup();
       clearRouteSearch();
       updateRoute(false);
     }
@@ -1506,7 +1638,7 @@
       else routeEnd = building;
       routePick = !routeStart ? 'start' : 'end';
       closeBuilding();
-      if (map && parkingPopup && map.hasLayer(parkingPopup)) map.closePopup(parkingPopup);
+      if (map) map.closePopup();
       clearRouteSearch();
       if (filter !== 'all' && filter !== building.category) {
         filter = 'all';
@@ -1717,16 +1849,22 @@
           button.append(document.createElement('span'));
           group.append(button);
         }
-        const parkingButton = element('button', 'filter parking');
-        parkingButton.type = 'button';
-        parkingButton.id = 'parking-toggle';
-        parkingButton.append(element('span', 'parking-dot'), element('span', ''));
-        group.append(parkingButton);
+        for (const key of ['parking', 'shuttle', 'printer', 'microwave']) {
+          const button = element('button', 'filter ' + key);
+          button.type = 'button';
+          button.id = key + '-toggle';
+          button.dataset.facility = key;
+          if (key === 'parking' || key === 'shuttle') button.append(element('span', key + '-dot'));
+          button.append(element('span', ''));
+          group.append(button);
+        }
       }
       for (const button of group.children) {
-        if (button.id === 'parking-toggle') {
-          button.lastElementChild.textContent = t('parking');
-          button.setAttribute('aria-pressed', String(parkingVisible));
+        if (button.dataset.facility) {
+          const key = button.dataset.facility;
+          button.lastElementChild.textContent = t(key);
+          button.setAttribute('aria-pressed', String(key === 'parking' ? parkingVisible :
+            key === 'shuttle' ? shuttleVisible : facilityFilters.has(key)));
           button.hidden = ROAD_EDIT;
           button.disabled = CALIBRATE;
           continue;
@@ -1757,6 +1895,8 @@
       if (!visible) return;
       if (search.bare) {
         list.append(element('p', 'no-results', t('roomNeedsBuilding')));
+      } else if (search.unmapped) {
+        list.append(element('p', 'no-results', t('aliasUnmapped')));
       } else if (search.room && !bestMatch(search.matches)) {
         list.append(element('p', 'no-results', t(resultItems.length ? 'roomAmbiguous' : 'roomUnknown')));
       } else if (!resultItems.length) {
@@ -1764,7 +1904,7 @@
         const tiger = element('span', 'tiger-icon');
         tiger.setAttribute('aria-hidden', 'true');
         tiger.append(element('span', 'tiger-face'));
-        message.append(tiger, t('noResults'));
+        message.append(tiger, facilityFilters.size && !routeActive && !allPlaces.some(matchesFacility) ? t('facilityPending') : t('noResults'));
         list.append(message);
       }
       resultItems.forEach((building, index) => {
@@ -1783,8 +1923,11 @@
           sub.lang = 'ko';
           name.append(sub);
         }
-        result.append(name, element('span', building.category === 'parking' ? 'badge parking-badge' : 'badge code',
-          building.category === 'parking' ? building.id + ' · ' + t('parkingBadge') : building.code || t('noCode')));
+        const isParking = building.category === 'parking';
+        const isShuttle = building.category === 'shuttle';
+        result.append(name, element('span', isParking ? 'badge parking-badge' : isShuttle ? 'badge shuttle-badge' : 'badge code',
+          isParking ? building.id + ' · ' + t('parkingBadge') :
+            isShuttle ? building.id + ' · ' + t('shuttleBadge') : building.code || t('noCode')));
         list.append(result);
       });
     }
@@ -1803,12 +1946,13 @@
         setRouteEndpoint(routePick, building);
         return;
       }
-      if (building.category === 'parking') {
+      if (building.category === 'parking' || building.category === 'shuttle') {
         query.value = building.name[language];
         $('clear-search').hidden = false;
         showRoom('', null);
         query.blur();
-        openParking(building);
+        if (building.category === 'parking') openParking(building);
+        else openShuttle(building);
         return;
       }
       if (!room || bestMatch(searchFor(query.value).matches) !== building) {
@@ -1864,32 +2008,55 @@
     }
 
     function renderParkingLayer() {
-      if (!parkingLayer) return;
-      for (const point of parkingPlaces) {
-        const marker = parkingMarkers.get(point.id);
+      renderTransportLayer(parkingLayer, parkingMarkers, parkingPlaces, parkingVisible);
+    }
+
+    function renderShuttleLayer() {
+      renderTransportLayer(shuttleLayer, shuttleMarkers, shuttlePlaces, shuttleVisible);
+    }
+
+    function renderTransportLayer(layer, transportMarkers, places, visible) {
+      if (!layer) return;
+      for (const point of places) {
+        const marker = transportMarkers.get(point.id);
         const endpoint = routeActive && (routeStart === point || routeEnd === point);
-        if (parkingVisible || endpoint) {
-          if (!parkingLayer.hasLayer(marker)) marker.addTo(parkingLayer);
+        if (visible || endpoint) {
+          if (!layer.hasLayer(marker)) marker.addTo(layer);
           const pin = marker.getElement();
           pin?.setAttribute('aria-label', point.id + ' · ' + point.name[language]);
           pin?.classList.toggle('route-endpoint', endpoint);
           marker.setOpacity(routeResult && !endpoint ? .7 : 1);
-        } else parkingLayer.removeLayer(marker);
+        } else layer.removeLayer(marker);
       }
-      $('parking-toggle')?.setAttribute('aria-pressed', String(parkingVisible));
       updatePlaceCount();
     }
 
-    function toggleParking() {
+    function toggleFacility(key) {
       if (CALIBRATE || ROAD_EDIT) return;
-      parkingVisible = !parkingVisible;
+      const wasSearching = !$('results').hidden;
+      if (facilityFilters.has(key)) facilityFilters.delete(key);
+      else facilityFilters.add(key);
+      parkingVisible = facilityFilters.has('parking');
+      shuttleVisible = facilityFilters.has('shuttle');
       if (!parkingVisible && parkingPopup && map.hasLayer(parkingPopup)) map.closePopup(parkingPopup);
+      if (!shuttleVisible && shuttlePopup && map.hasLayer(shuttlePopup)) map.closePopup(shuttlePopup);
+      if (activeBuilding && !matchesFacility(activeBuilding) && !routeActive) closeBuilding();
+      renderFilters();
+      updateMarkers();
       renderParkingLayer();
+      renderShuttleLayer();
+      if (query.value.trim()) {
+        if (wasSearching) showSearch(searchFor(query.value));
+        else updateRoomSummary();
+      }
     }
 
     function openParking(point, focus = true) {
       if (!map || ROAD_EDIT) return;
       parkingVisible = true;
+      if (!CALIBRATE) facilityFilters.add('parking');
+      renderFilters();
+      updateMarkers();
       renderParkingLayer();
       closeBuilding();
       selectedParking = point;
@@ -1917,17 +2084,58 @@
       parkingPopup.setLatLng(latLng(point.yx)).setContent(box).openOn(map);
     }
 
-    function initParkingLayer() {
-      if (ROAD_EDIT) return;
-      parkingLayer = L.layerGroup().addTo(map);
-      for (const point of parkingPlaces) {
-        const icon = L.divIcon({ html: element('span', '', point.id), className: 'parking-pin',
+    function openShuttle(point, focus = true) {
+      if (!map || ROAD_EDIT) return;
+      shuttleVisible = true;
+      if (!CALIBRATE) facilityFilters.add('shuttle');
+      renderFilters();
+      updateMarkers();
+      renderShuttleLayer();
+      closeBuilding();
+      selectedShuttle = point;
+      const box = element('div', 'parking-popup shuttle-popup');
+      const service = SHUTTLE_SERVICE;
+      box.append(element('h3', '', point.id + ' · ' + t('shuttleBadge') + ' · ' + point.name[language]),
+        element('p', '', t('shuttleOrder')(point.order)),
+        element('p', '', t('shuttleHours')(service.hours)),
+        element('p', '', t('shuttleInterval')(service.interval)),
+        element('small', '', t('shuttlePeriod')(service.start, service.end)),
+        element('small', '', t('shuttleSource') + ' · ' + service.source),
+        element('small', '', t('parkingApprox')));
+      const link = element('a', '', t('shuttleOfficial'));
+      link.href = service.official;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      box.append(link);
+      if (!CALIBRATE) {
+        const actions = element('div', 'route-detail-actions');
+        for (const [role, key] of [['start', 'routeSetStart'], ['end', 'routeSetEnd']]) {
+          const button = element('button', '', t(key));
+          button.type = 'button';
+          button.addEventListener('click', () => setRouteEndpoint(role, point));
+          actions.append(button);
+        }
+        box.append(actions);
+      }
+      if (focus) {
+        isFitView = false;
+        map.stop();
+        map.setView(latLng(point.yx), Math.max(map.getZoom(), pinLabelZoom() + .1), { animate: false });
+      }
+      if (!shuttlePopup) shuttlePopup = L.popup({ maxWidth: 270, autoPan: true });
+      shuttlePopup.setLatLng(latLng(point.yx)).setContent(box).openOn(map);
+    }
+
+    function initTransportLayer(places, transportMarkers, category, openPoint) {
+      const layer = L.layerGroup().addTo(map);
+      for (const point of places) {
+        const icon = L.divIcon({ html: element('span', '', point.id), className: category + '-pin',
           iconSize: [38, 38], iconAnchor: [19, 19] });
         const marker = L.marker(latLng(point.yx), { icon, draggable: CALIBRATE, zIndexOffset: 800, autoPanOnFocus: false });
         marker.on('click', () => {
-          if (CALIBRATE) showCoordinates(marker.getLatLng(), point.id + ' · ' + t('parkingBadge') + ' [y, x]');
+          if (CALIBRATE) showCoordinates(marker.getLatLng(), point.id + ' · ' + t(category + 'Badge') + ' [y, x]');
           else if (routeActive) setRouteEndpoint(routePick, point);
-          else openParking(point, false);
+          else openPoint(point, false);
         });
         marker.on('dragend', () => {
           const position = marker.getLatLng();
@@ -1936,16 +2144,36 @@
           marker.setLatLng(latLng(point.coords));
           $('parking-export-status').textContent = '';
           $('parking-json').hidden = true;
-          showCoordinates(marker.getLatLng(), point.id + ' · ' + t('parkingBadge') + ' [y, x]');
+          showCoordinates(marker.getLatLng(), point.id + ' · ' + t(category + 'Badge') + ' [y, x]');
         });
-        parkingMarkers.set(point.id, marker);
+        transportMarkers.set(point.id, marker);
       }
+      return layer;
+    }
+
+    function initParkingLayer() {
+      if (ROAD_EDIT) return;
+      parkingLayer = initTransportLayer(parkingPlaces, parkingMarkers, 'parking', openParking);
       $('parking-export').hidden = !CALIBRATE;
       renderParkingLayer();
     }
 
+    function initShuttleLayer() {
+      if (ROAD_EDIT) return;
+      shuttleLayer = initTransportLayer(shuttlePlaces, shuttleMarkers, 'shuttle', openShuttle);
+      renderShuttleLayer();
+    }
+
     async function exportParkingCoordinates() {
-      const data = JSON.stringify({ SCOOTER_PARKING }, null, 2);
+      await exportTransportCoordinates({ SCOOTER_PARKING });
+    }
+
+    async function exportShuttleCoordinates() {
+      await exportTransportCoordinates({ SHUTTLE_STOPS });
+    }
+
+    async function exportTransportCoordinates(value) {
+      const data = JSON.stringify(value, null, 2);
       const output = $('parking-json');
       output.value = data;
       try {
@@ -2057,8 +2285,15 @@
 
     function updatePlaceCount() {
       const count = BUILDINGS.filter(building => filter === 'all' || filter === building.category).length;
-      $('place-count').textContent = t('count')(count, BUILDINGS.length) +
-        (parkingVisible ? t('parkingCount')(parkingPlaces.length) : '');
+      const filtering = facilityFilters.size > 0 && !routeActive;
+      $('place-count').textContent = filtering ? t('facilityUnion')(allPlaces.filter(matchesFacility).length, facilityFilters.size > 1) :
+        t('count')(count, BUILDINGS.length) + (parkingVisible ? t('parkingCount')(parkingPlaces.length) : '') +
+        (shuttleVisible ? t('shuttleCount')(shuttlePlaces.length) : '');
+      const pending = ['printer', 'microwave'].filter(key => facilityFilters.has(key) &&
+        !BUILDINGS.some(building => building.facilities.includes(key)));
+      const status = $('facility-status');
+      status.hidden = !filtering || !pending.length;
+      status.textContent = pending.map(key => t(key)).join(' · ') + ' · ' + t('facilityPending');
     }
 
     function updateMarkers() {
@@ -2087,7 +2322,8 @@
         pin.classList.toggle('route-endpoint', routeActive && (building === routeStart || building === routeEnd));
         pin.classList.toggle('spotlight', Boolean(building.spotlight) && (desktop.matches || MOBILE_WIDE_LABELS.has(building.id)));
         marker.setZIndexOffset(selected ? 2500 : building.spotlight ? 200 : 0);
-        marker.setOpacity(ROAD_EDIT ? .3 : routeActive && routeResult && !routeResult.same &&
+        const dimmed = !routeActive && facilityFilters.size && !matchesFacility(building) && !selected;
+        marker.setOpacity(ROAD_EDIT ? .3 : dimmed ? .18 : routeActive && routeResult && !routeResult.same &&
           building !== routeStart && building !== routeEnd ? .4 : 1);
       }
     }
@@ -2154,6 +2390,7 @@
       }).observe($('map'));
       desktop.addEventListener('change', updateMarkers);
       initParkingLayer();
+      initShuttleLayer();
       initRoadEditor();
       updateMapStatus();
     }
@@ -2266,6 +2503,13 @@
         (building.code ? t('mapZone')(building.code.split('-')[0]) : t('placeArea'));
       $('building-alias').textContent = building.lms.join(' · ');
       $('alias-line').hidden = !building.lms.length;
+      $('building-facilities').textContent = building.facilities.length ?
+        building.facilities.map(key => t(key)).join(' · ') : t('facilityPending');
+      const { monFri, sat, sun, note } = building.hours;
+      const hours = [monFri, sat, sun].some(Boolean) ?
+        [[t('weekday'), monFri], [t('saturday'), sat], [t('sunday'), sun]]
+          .map(([label, value]) => label + ' ' + (value || t('facilityPending'))).join(' · ') : t('facilityPending');
+      $('building-hours').textContent = t('facilityHours') + ' · ' + hours + (note ? ' · ' + note : '');
       const tips = building.tipsVerified ? building.tips : [];
       $('tips-section').hidden = !tips.length;
       $('building-tips').replaceChildren(...tips.map(tip => element('li', '', tip[LANGUAGE_INDEX[language]])));
@@ -2709,14 +2953,17 @@
         if (button) selectResult(byId.get(button.dataset.place), '', button);
       });
       $('filters').addEventListener('click', event => {
-        if (event.target.closest('#parking-toggle')) {
-          toggleParking();
+        const facility = event.target.closest('button[data-facility]');
+        if (facility) {
+          event.stopPropagation();
+          toggleFacility(facility.dataset.facility);
           return;
         }
         const button = event.target.closest('button[data-category]');
         if (button) setFilter(button.dataset.category);
       });
       $('parking-copy').addEventListener('click', exportParkingCoordinates);
+      $('shuttle-copy').addEventListener('click', exportShuttleCoordinates);
       for (const role of ['start', 'end']) {
         $('parking-' + role + '-hint').addEventListener('click', event => {
           const point = parkingPlaces.find(item => item.id === event.currentTarget.dataset.parking);
