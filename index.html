@@ -224,6 +224,23 @@
     .route-map-point.end span { border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); background: #9c4409; color: white; box-shadow: 0 0 0 2px #9c4409, 0 2px 5px #0003; }
     .route-map-point.end b { transform: rotate(45deg); }
     .map-pin.route-endpoint .pin-dot, .map-pin.route-endpoint .pin-label { opacity: 0; }
+    .parking-dot { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 50%; background: #ffe34c; border: 1.5px solid #252525; }
+    .parking-badge { background: #ffec78; color: #252525; border: 1px solid #aa9200; white-space: nowrap; }
+    .filter.parking[aria-pressed="true"] { background: #ffed85; border-color: #736000; color: #29240e; }
+    .parking-pin { display: grid; place-items: center; }
+    .parking-pin span { display: grid; place-items: center; width: 27px; height: 27px; background: #ffe34c; color: #1d1d1f; border-radius: 50%; border: 2px solid #252525; font: 800 .69rem var(--mono); box-shadow: 0 0 0 1px white; }
+    #map:not(.show-pin-labels) .parking-pin span { width: 23px; height: 23px; font-size: .64rem; }
+    .parking-pin.route-endpoint span { opacity: 0; }
+    .parking-popup { min-width: 165px; display: grid; gap: 7px; }
+    .parking-popup h3, .parking-popup p { margin: 0; }
+    .parking-popup h3 { font-size: .94rem; }
+    .parking-popup small { color: var(--muted); font-size: .72rem; }
+    .parking-popup .route-detail-actions { margin-top: 2px; }
+    .parking-hint { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 650; display: flex; align-items: center; gap: 6px; max-width: calc(100% - 24px); padding: 5px 8px; border: 1px solid var(--line); border-radius: 9px; background: white; box-shadow: 0 2px 8px #182b2210; white-space: nowrap; font-size: .74rem; color: var(--ink); }
+    .parking-hint button { min-height: 32px; border: 0; border-radius: 7px; background: #ffec78; color: #252525; padding: 4px 8px; font: 750 .75rem var(--mono); }
+    .parking-export { position: absolute; z-index: 645; top: 54px; left: 12px; display: grid; gap: 5px; max-width: calc(100% - 24px); background: white; border: 1px solid var(--line); border-radius: 8px; padding: 5px; }
+    .parking-export button { min-height: 36px; color: var(--deep); background: var(--quiet); border: 1px solid var(--green); border-radius: 6px; padding: 0 9px; font-size: .75rem; }
+    .parking-export textarea { width: min(330px, 75vw); height: 100px; font: .72rem var(--mono); }
     .road-editor { position: absolute; z-index: 690; left: 12px; bottom: 12px; width: min(380px, calc(100% - 72px)); max-height: 55%; overflow: auto; padding: 10px; background: white; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 2px 8px #0002; }
     .road-editor h2 { font-size: .92rem; margin: 0 0 5px; }
     .road-editor p { font-size: .73rem; line-height: 1.4; margin: 5px 0; color: var(--muted); }
@@ -264,7 +281,7 @@
       .shortcut { min-height: 33px; padding-inline: 5px; }
       .filters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; padding-top: 7px; }
       .filter { grid-column: span 2; justify-content: center; min-height: 34px; padding: 4px 5px; font-size: .74rem; line-height: 1.2; text-align: center; }
-      .filter:nth-child(n+4) { grid-column: span 3; }
+      .filter:nth-child(n+4) { grid-column: span 2; }
       .map-tools { bottom: 12px; right: 10px; }
       .pin-dot { width: 13px; height: 13px; }
       .spotlight .pin-dot { width: 15px; height: 15px; }
@@ -348,7 +365,17 @@
         <button id="reset-map" class="tool" type="button" data-label="reset"><span class="icon icon-reset" aria-hidden="true"></span></button>
       </div>
       <div id="calibration" class="calibration" data-t="calibration" hidden></div>
+      <div id="parking-export" class="parking-export" hidden>
+        <button id="parking-copy" type="button" data-t="parkingExport"></button>
+        <textarea id="parking-json" data-label="parkingExport" readonly hidden></textarea>
+        <small id="parking-export-status" role="status"></small>
+      </div>
       <p id="map-error" class="map-error" role="status" hidden></p>
+      <div class="parking-hint" id="parking-hint" hidden>
+        <span class="parking-dot" aria-hidden="true"></span><span data-t="parkingNear"></span>
+        <button id="parking-start-hint" type="button"></button><span aria-hidden="true">→</span>
+        <button id="parking-end-hint" type="button"></button>
+      </div>
       <section id="route-result" class="route-result" data-mode="walk" data-label="routeResult" inert aria-hidden="true">
         <div class="route-result-main">
           <div class="route-mode-group" role="group" data-label="routeMode">
@@ -560,10 +587,48 @@
 
     // Approximate starter graph traced from the watercolor map. Both distance scale and access tags
     // need field calibration; the walk-only links below are demonstration cases.
-    // TODO: 请用 Naver 地图实测大邱大学两点距离后校准。meters = pixel distance * METERS_PER_PIXEL.
-    const METERS_PER_PIXEL = 0.4;
+    // Approximate calibration on 2026-12-27: median 0.578 m/pixel from 77 long-distance
+    // pairs of 17 matching OSM building centers. Watercolor distortion means this is not a local survey.
+    // meters = pixel distance * METERS_PER_PIXEL; verify individual roads using Naver/field measurements.
+    // OpenStreetMap contributors: https://www.openstreetmap.org/copyright
+    const METERS_PER_PIXEL = 0.58;
+    // Naver walking search on 2026-12-27. Reference routes use Naver geometry, which differs from the illustrated graph.
+    const NAVER_HUMANITIES = '3AycUA,2zE3w9,' + encodeURIComponent('대구대학교 인문1관') + ',15439164,PLACE_POI';
+    const NAVER_WALK_REFERENCE = {
+      'E1-1|E1-10': { meters: 214, minutes: 3, destination: '3AycOJ,2zE130,' + encodeURIComponent('대구대학교행복기숙사') + ',1871571348,PLACE_POI' },
+      'E1-1|E1-9': { meters: 420, minutes: 7, destination: '3AyjCA,2zE6mp,' + encodeURIComponent('다무푸드빌 동편복지관 학생 식당') + ',384744423,PLACE_POI' }
+    };
     const WALK_METERS_PER_MIN = 75;
     const SCOOTER_METERS_PER_MIN = 220;
+    // GCOO 2026-12-27; user-confirmed zones, approximate watercolor coordinates. ?calibrate=1 for edits.
+    const SCOOTER_PARKING = [
+      {"id":"P1","coords":[910,760],"name":{"ko":"사회과학관 동측 주차구역","zh":"社会科学馆东侧停车区","en":"Scooter parking east of Social Sciences"},"nearBuilding":"W3-5","source":"GCOO 2026-12-27","note":"初版目视+地标换算，建议用 ?calibrate=1 微调"},
+      {"id":"P2","coords":[786,1150],"name":{"ko":"공공인재관 동측 주차구역","zh":"公共人才馆东侧停车区","en":"Scooter parking east of Public Affairs Hall"},"nearBuilding":"W3-3","source":"GCOO 2026-12-27","note":"初版目视+地标换算，建议用 ?calibrate=1 微调"},
+      {"id":"P3","coords":[884,1321],"name":{"ko":"빛광장 북측 주차구역","zh":"光之广场北侧停车区","en":"Scooter parking north of Light Square"},"nearBuilding":"light-square","source":"GCOO 2026-12-27","note":"初版目视+地标换算，建议用 ?calibrate=1 微调"},
+      {"id":"P4","coords":[1055,1220],"name":{"ko":"사범 2관 북측 주차구역","zh":"师范 2 号馆北侧停车区","en":"Scooter parking north of Education Building 2"},"nearBuilding":"W1-8","source":"GCOO 2026-12-27","note":"初版目视+地标换算，建议用 ?calibrate=1 微调"},
+      {"id":"P5","coords":[1125,1260],"name":{"ko":"사범 1관 동측 주차구역","zh":"师范 1 号馆东侧停车区","en":"Scooter parking east of Education Building 1"},"nearBuilding":"W1-7","source":"GCOO 2026-12-27","note":"初版目视+地标换算，建议用 ?calibrate=1 微调"},
+      {"id":"P6","coords":[1202,996],"name":{"ko":"문천관 남측 주차구역","zh":"文川馆南侧停车区","en":"Scooter parking south of Muncheon Hall"},"nearBuilding":"W1-9","source":"GCOO 2026-12-27","note":"初版目视+地标换算，已确认独立停车区，建议用 ?calibrate=1 微调"},
+      {"id":"P7","coords":[1545,940],"name":{"ko":"서문 동측 주차구역","zh":"西门东侧停车区","en":"Scooter parking east of West Gate"},"nearBuilding":"west-gate","source":"GCOO 2026-12-27","note":"初版目视+地标换算，已确认独立停车区，建议用 ?calibrate=1 微调"},
+      {"id":"P8","coords":[1210,1697],"name":{"ko":"중앙 남북대로 주차구역","zh":"中央南北大道停车区","en":"Scooter parking on central avenue"},"nearBuilding":"dodu-square","source":"GCOO 2026-12-27","note":"初版目视+地标换算，建议用 ?calibrate=1 微调"},
+      {"id":"P9","coords":[1309,1617],"name":{"ko":"벚꽃길 주차구역","zh":"樱花大道停车区","en":"Scooter parking on cherry-blossom road"},"nearBuilding":"W1-3","source":"GCOO 2026-12-27","note":"初版目视+地标换算，建议用 ?calibrate=1 微调"},
+      {"id":"P10","coords":[835,1810],"name":{"ko":"성산홀 서측 주차구역","zh":"城山馆西侧停车区","en":"Scooter parking west of Seongsan Hall"},"nearBuilding":"seongsan-hall","source":"GCOO 2026-12-27","note":"初版目视+地标换算，建议用 ?calibrate=1 微调"},
+      {"id":"P11","coords":[1450,1760],"name":{"ko":"인문 2관 서측 주차구역","zh":"人文 2 号馆西侧停车区","en":"Scooter parking west of Humanities Building 2"},"nearBuilding":"E1-2","source":"GCOO 2026-12-27","note":"初版目视+地标换算，建议用 ?calibrate=1 微调"},
+      {"id":"P12","coords":[1639,1720],"name":{"ko":"인문 1관 남측 주차구역","zh":"人文 1 号馆南侧停车区","en":"Scooter parking south of Humanities Building 1"},"nearBuilding":"E1-1","source":"GCOO 2026-12-27","note":"初版目视+地标换算，建议用 ?calibrate=1 微调"},
+      {"id":"P13","coords":[579,2233],"name":{"ko":"성산홀 북동 산길 북단 주차구역","zh":"城山馆东北山路北端停车区","en":"Scooter parking north end of hill road northeast of Seongsan Hall"},"nearBuilding":"seongsan-hall","source":"GCOO 2026-12-27","note":"初版目视+地标换算，已确认独立停车区，建议用 ?calibrate=1 微调"},
+      {"id":"P14","coords":[613,2188],"name":{"ko":"성산홀 북동 산길 중간 주차구역","zh":"城山馆东北山路中段停车区","en":"Scooter parking mid hill road northeast of Seongsan Hall"},"nearBuilding":"seongsan-hall","source":"GCOO 2026-12-27","note":"初版目视+地标换算，已确认独立停车区，建议用 ?calibrate=1 微调"},
+      {"id":"P15","coords":[703,2173],"name":{"ko":"성산홀 북동 산길 남단 주차구역","zh":"城山馆东北山路南段停车区","en":"Scooter parking south stretch of hill road northeast of Seongsan Hall"},"nearBuilding":"seongsan-hall","source":"GCOO 2026-12-27","note":"初版目视+地标换算，已确认独立停车区，建议用 ?calibrate=1 微调"},
+      {"id":"P16","coords":[1160,2262],"name":{"ko":"경영 2관 동측 주차구역","zh":"经营 2 号馆东侧停车区","en":"Scooter parking east of Business Building 2"},"nearBuilding":"E2-2","source":"GCOO 2026-12-27","note":"初版目视+地标换算，建议用 ?calibrate=1 微调"},
+      {"id":"P17","coords":[1227,2232],"name":{"ko":"재활과학 1관 북측 주차구역","zh":"康复科学 1 号馆北侧停车区","en":"Scooter parking north of Rehabilitation Sciences Building 1"},"nearBuilding":"E2-4","source":"GCOO 2026-12-27","note":"初版目视+地标换算，已确认独立停车区，建议用 ?calibrate=1 微调"},
+      {"id":"P18","coords":[1312,2280],"name":{"ko":"재활과학 1관 남측 주차구역","zh":"康复科学 1 号馆南侧停车区","en":"Scooter parking south of Rehabilitation Sciences Building 1"},"nearBuilding":"E2-4","source":"GCOO 2026-12-27","note":"初版目视+地标换算，建议用 ?calibrate=1 微调"},
+      {"id":"P19","coords":[1385,2370],"name":{"ko":"동편복지관 동측 주차구역","zh":"东侧福利馆东侧停车区","en":"Scooter parking east of East Welfare Hall"},"nearBuilding":"E1-9","source":"GCOO 2026-12-27","note":"初版目视+地标换算，建议用 ?calibrate=1 微调"},
+      {"id":"P20","coords":[1255,2198],"name":{"ko":"재활과학 2관 동측 주차구역","zh":"康复科学 2 号馆东侧停车区","en":"Scooter parking east of Rehabilitation Sciences Building 2"},"nearBuilding":"E2-3","source":"GCOO 2026-12-27","note":"初版目视+地标换算，已确认独立停车区，建议用 ?calibrate=1 微调"},
+      {"id":"P21","coords":[1225,1755],"name":{"ko":"교수학습지원관 서측(버거집 옆) 주차구역","zh":"教与学支持馆西侧（汉堡店旁）停车区","en":"Scooter parking west of Teaching & Learning Center (by burger shop)"},"nearBuilding":"E1-3","source":"GCOO 2026-12-27","note":"初版目视+地标换算，已确认独立停车区，建议用 ?calibrate=1 微调"}
+    ];
+    const parkingPlaces = SCOOTER_PARKING.map(point => ({
+      ...point, yx: point.coords, code: point.id, category: 'parking', lms: [],
+      aliases: ['停车', '滑板车', '电动滑板车', '주차', '킥보드', 'parking', 'scooter', 'GCOO']
+    }));
+
     const ROAD_NODES = [
       { id: 'gate-main', yx: [1865, 1305] },
       { id: 'gate-bend', yx: [1860, 1463] },
@@ -938,6 +1003,7 @@
         routeSetStart: '출발지 설정', routeSetEnd: '도착지 설정', routeSwap: '출발지와 도착지 바꾸기', routeClear: '경로 지우기', routeClose: '길찾기 닫기', routeResult: '경로 결과', routeMode: '이동 방법',
         routeWalk: '도보', routeScooter: '전동보드', routePickStart: '출발지 검색 또는 지도에서 선택', routePickEnd: '도착지 검색 또는 지도에서 선택',
         routeEstimate: '예시 도로망 · 거리·통행 미검증', routeStraight: '직선 추정 · 연결 경로 없음', routeWalkEnds: '끝 구간 도보·끌고 이동', routeSame: '출발지와 도착지가 같습니다.',
+        parking: '킥보드 주차', parkingNear: '가까운 주차구역', parkingNearBuilding: '인근 건물', parkingApprox: '초기 위치 · 현장 확인 필요', parkingExport: '주차 좌표 JSON 복사', parkingBadge: '주차구역', parkingCount: n => ' + 주차 ' + n, routeNaverReference: n => '네이버 도보 ' + n + 'm · 지도 경로 예시',
         routeMinute: n => n + '분', routeDistance: n => n + ' m', routeCafeteria: '동편식당', routeDorm: '행복기숙사',
         roadEditor: '도로망 편집', roadEditorHelp: '빈 지도를 눌러 노드를 추가하고, 두 노드를 차례로 눌러 연결하세요. 선을 눌러 속성을 편집할 수 있습니다.',
         roadSummary: (nodes, edges) => '노드 ' + nodes + '개 · 도로 ' + edges + '개',
@@ -979,6 +1045,7 @@
         routeSetStart: '设为起点', routeSetEnd: '设为终点', routeSwap: '互换起终点', routeClear: '清空路线', routeClose: '退出路线', routeResult: '路线结果', routeMode: '出行方式',
         routeWalk: '步行', routeScooter: '平衡车', routePickStart: '搜索起点或在地图选择', routePickEnd: '搜索终点或在地图选择',
         routeEstimate: '示例路网 · 距离和通行待核实', routeStraight: '直线估算 · 路网未连通', routeWalkEnds: '末端需步行/推车', routeSame: '起点与终点相同。',
+        parking: '滑板车停车', parkingNear: '附近停车区', parkingNearBuilding: '附近楼栋', parkingApprox: '初版坐标 · 待现场核实', parkingExport: '复制停车坐标 JSON', parkingBadge: '停车区', parkingCount: n => ' + ' + n + ' 停车区', routeNaverReference: n => 'Naver 步行 ' + n + 'm · 图上路线为示例',
         routeMinute: n => n + ' 分钟', routeDistance: n => n + ' m', routeCafeteria: '东侧食堂', routeDorm: '幸福宿舍',
         roadEditor: '路网编辑', roadEditorHelp: '点空白地图新增节点，依次点两个节点连边。点路段可编辑通行和坡度。',
         roadSummary: (nodes, edges) => nodes + ' 个节点 · ' + edges + ' 条路段',
@@ -1019,6 +1086,7 @@
         routeSetStart: 'Set start', routeSetEnd: 'Set destination', routeSwap: 'Swap endpoints', routeClear: 'Clear route', routeClose: 'Exit route', routeResult: 'Route result', routeMode: 'Travel mode',
         routeWalk: 'Walk', routeScooter: 'Scooter', routePickStart: 'Search or select a start', routePickEnd: 'Search or select a destination',
         routeEstimate: 'Sample roads · access unverified', routeStraight: 'Straight-line estimate · no connected route', routeWalkEnds: 'Walk/push at ends', routeSame: 'Start and destination are the same.',
+        parking: 'Scooter parking', parkingNear: 'Nearby parking', parkingNearBuilding: 'Nearby building', parkingApprox: 'Approximate location · check on site', parkingExport: 'Copy parking coordinates JSON', parkingBadge: 'Parking', parkingCount: n => ' + ' + n + ' parking', routeNaverReference: n => 'Naver walk: ' + n + ' m · sample map route',
         routeMinute: n => n + ' min', routeDistance: n => n + ' m', routeCafeteria: 'East Cafeteria', routeDorm: 'Dormitory',
         roadEditor: 'Road editor', roadEditorHelp: 'Tap the map to add a node. Tap two nodes to connect them; tap an edge to edit its settings.',
         roadSummary: (nodes, edges) => nodes + ' nodes · ' + edges + ' edges',
@@ -1080,7 +1148,12 @@
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const desktop = matchMedia('(min-width: 780px)');
     const markers = new Map();
+    const parkingMarkers = new Map();
     const byId = new Map(BUILDINGS.map(building => [building.id, building]));
+    let parkingLayer;
+    let parkingVisible = CALIBRATE && !ROAD_EDIT;
+    let parkingPopup;
+    let selectedParking = null;
     const query = $('query');
     let language = 'ko';
     let filter = 'all';
@@ -1159,7 +1232,7 @@
       return value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
     }
 
-    const searchIndex = BUILDINGS.map(building => ({
+    const searchIndex = [...BUILDINGS, ...parkingPlaces].map(building => ({
       building,
       official: [building.code, ...Object.values(building.name)].filter(Boolean).map(normalize),
       alternatives: [...building.lms, ...building.aliases].map(normalize)
@@ -1191,8 +1264,9 @@
         const after = cleaned.slice(start + room.length).replace(/^\s*(?:호실?|号教室|号|教室)(?=$|[\s)）])/u, '');
         const buildingName = before + ' ' + after;
         const matches = findBuildings(buildingName);
-        const result = { matches, room, bare: !normalize(buildingName) };
-        if (matches.length) return result;
+        const roomMatches = matches.filter(item => item.building.category !== 'parking');
+        const result = { matches: roomMatches, room, bare: !normalize(buildingName) };
+        if (roomMatches.length) return result;
         unresolved ??= result;
       }
       return unresolved ?? buildingOnly;
@@ -1257,6 +1331,8 @@
       renderRouteUI();
       drawRoute();
       renderRoadEditorControls();
+      renderParkingLayer();
+      if (selectedParking && parkingPopup && map?.hasLayer(parkingPopup)) openParking(selectedParking, false);
     }
 
     function renderRules() {
@@ -1305,6 +1381,7 @@
       query.placeholder = routeActive ? t(routePick === 'start' ? 'routePickStart' : 'routePickEnd') : t('searchPlaceholder');
       const result = $('route-result');
       const showResult = routeActive && Boolean(routeResult);
+      renderParkingHint(showResult);
       result.classList.toggle('is-open', showResult);
       result.inert = !showResult;
       result.setAttribute('aria-hidden', String(!showResult));
@@ -1315,13 +1392,22 @@
       }
       if (!showResult) return;
       $('route-mode-icon').textContent = routeTravelMode === 'walk' ? '🚶' : '🛴';
-      $('route-time').textContent = t('routeMinute')(Math.ceil(routeResult.minutes));
+      $('route-time').textContent = t('routeMinute')(routeResult.same ? 0 : Math.max(1, Math.round(routeResult.minutes)));
       $('route-distance').textContent = t('routeDistance')(Math.round(routeResult.meters));
       $('route-from').textContent = routeEndpointName(routeStart);
       $('route-to').textContent = routeEndpointName(routeEnd);
       const note = $('route-note');
       note.textContent = routeResult.same ? t('routeSame') : routeResult.direct ? t('routeStraight') :
         (routeResult.needsWalking ? t('routeWalkEnds') + ' · ' : '') + t('routeEstimate');
+      const reference = routeTravelMode === 'walk' ? NAVER_WALK_REFERENCE[[routeStart.id, routeEnd.id].sort().join('|')] : null;
+      if (!routeResult.direct && reference) {
+        const endpoints = routeStart.id === 'E1-1' ? [NAVER_HUMANITIES, reference.destination] : [reference.destination, NAVER_HUMANITIES];
+        const link = element('a', '', t('routeNaverReference')(reference.meters));
+        link.href = 'https://map.naver.com/p/directions/' + endpoints.join('/') + '/-/walk';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        note.replaceChildren(link);
+      }
       note.title = note.textContent;
     }
 
@@ -1380,6 +1466,7 @@
       renderRouteUI();
       renderShortcuts();
       updateMarkers();
+      renderParkingLayer();
       drawRoute(shouldFit);
     }
 
@@ -1399,6 +1486,7 @@
       routeEnd = null;
       routePick = 'start';
       if (active) closeBuilding();
+      if (map && parkingPopup && map.hasLayer(parkingPopup)) map.closePopup(parkingPopup);
       clearRouteSearch();
       updateRoute(false);
     }
@@ -1418,6 +1506,7 @@
       else routeEnd = building;
       routePick = !routeStart ? 'start' : 'end';
       closeBuilding();
+      if (map && parkingPopup && map.hasLayer(parkingPopup)) map.closePopup(parkingPopup);
       clearRouteSearch();
       if (filter !== 'all' && filter !== building.category) {
         filter = 'all';
@@ -1628,8 +1717,20 @@
           button.append(document.createElement('span'));
           group.append(button);
         }
+        const parkingButton = element('button', 'filter parking');
+        parkingButton.type = 'button';
+        parkingButton.id = 'parking-toggle';
+        parkingButton.append(element('span', 'parking-dot'), element('span', ''));
+        group.append(parkingButton);
       }
       for (const button of group.children) {
+        if (button.id === 'parking-toggle') {
+          button.lastElementChild.textContent = t('parking');
+          button.setAttribute('aria-pressed', String(parkingVisible));
+          button.hidden = ROAD_EDIT;
+          button.disabled = CALIBRATE;
+          continue;
+        }
         const category = button.dataset.category;
         button.lastElementChild.textContent = t(category);
         button.setAttribute('aria-pressed', category === filter);
@@ -1682,7 +1783,8 @@
           sub.lang = 'ko';
           name.append(sub);
         }
-        result.append(name, element('span', 'badge code', building.code || t('noCode')));
+        result.append(name, element('span', building.category === 'parking' ? 'badge parking-badge' : 'badge code',
+          building.category === 'parking' ? building.id + ' · ' + t('parkingBadge') : building.code || t('noCode')));
         list.append(result);
       });
     }
@@ -1699,6 +1801,14 @@
       hideResults();
       if (routeActive) {
         setRouteEndpoint(routePick, building);
+        return;
+      }
+      if (building.category === 'parking') {
+        query.value = building.name[language];
+        $('clear-search').hidden = false;
+        showRoom('', null);
+        query.blur();
+        openParking(building);
         return;
       }
       if (!room || bestMatch(searchFor(query.value).matches) !== building) {
@@ -1731,6 +1841,123 @@
 
     function latLng([y, x]) {
       return [MAP_SIZE.height - y, x];
+    }
+
+    function nearestParking(place) {
+      return parkingPlaces.reduce((nearest, point) =>
+        !nearest || roadDistance(place.yx, point.yx) < roadDistance(place.yx, nearest.yx) ? point : nearest, null);
+    }
+
+    function renderParkingHint(showResult) {
+      const hint = $('parking-hint');
+      const visible = showResult && routeTravelMode === 'scooter' && routeStart && routeEnd;
+      hint.hidden = !visible;
+      if (!visible) return;
+      for (const [role, endpoint] of [['start', routeStart], ['end', routeEnd]]) {
+        const point = nearestParking(endpoint);
+        const button = $('parking-' + role + '-hint');
+        button.dataset.parking = point.id;
+        button.textContent = point.id;
+        button.title = point.name[language];
+        button.setAttribute('aria-label', t(role === 'start' ? 'routeStart' : 'routeEnd') + ' · ' + point.name[language]);
+      }
+    }
+
+    function renderParkingLayer() {
+      if (!parkingLayer) return;
+      for (const point of parkingPlaces) {
+        const marker = parkingMarkers.get(point.id);
+        const endpoint = routeActive && (routeStart === point || routeEnd === point);
+        if (parkingVisible || endpoint) {
+          if (!parkingLayer.hasLayer(marker)) marker.addTo(parkingLayer);
+          const pin = marker.getElement();
+          pin?.setAttribute('aria-label', point.id + ' · ' + point.name[language]);
+          pin?.classList.toggle('route-endpoint', endpoint);
+          marker.setOpacity(routeResult && !endpoint ? .7 : 1);
+        } else parkingLayer.removeLayer(marker);
+      }
+      $('parking-toggle')?.setAttribute('aria-pressed', String(parkingVisible));
+      updatePlaceCount();
+    }
+
+    function toggleParking() {
+      if (CALIBRATE || ROAD_EDIT) return;
+      parkingVisible = !parkingVisible;
+      if (!parkingVisible && parkingPopup && map.hasLayer(parkingPopup)) map.closePopup(parkingPopup);
+      renderParkingLayer();
+    }
+
+    function openParking(point, focus = true) {
+      if (!map || ROAD_EDIT) return;
+      parkingVisible = true;
+      renderParkingLayer();
+      closeBuilding();
+      selectedParking = point;
+      const box = element('div', 'parking-popup');
+      box.append(element('h3', '', point.id + ' · ' + point.name[language]));
+      const nearby = byId.get(point.nearBuilding);
+      if (nearby) box.append(element('small', '', t('parkingNearBuilding') + ' · ' + nearby.name[language]));
+      box.append(element('small', '', point.source), element('small', '', t('parkingApprox')));
+      if (!CALIBRATE) {
+        const actions = element('div', 'route-detail-actions');
+        for (const [role, key] of [['start', 'routeSetStart'], ['end', 'routeSetEnd']]) {
+          const button = element('button', '', t(key));
+          button.type = 'button';
+          button.addEventListener('click', () => setRouteEndpoint(role, point));
+          actions.append(button);
+        }
+        box.append(actions);
+      }
+      if (focus) {
+        isFitView = false;
+        map.stop();
+        map.setView(latLng(point.yx), Math.max(map.getZoom(), pinLabelZoom() + .1), { animate: false });
+      }
+      if (!parkingPopup) parkingPopup = L.popup({ maxWidth: 260, autoPan: true });
+      parkingPopup.setLatLng(latLng(point.yx)).setContent(box).openOn(map);
+    }
+
+    function initParkingLayer() {
+      if (ROAD_EDIT) return;
+      parkingLayer = L.layerGroup().addTo(map);
+      for (const point of parkingPlaces) {
+        const icon = L.divIcon({ html: element('span', '', point.id), className: 'parking-pin',
+          iconSize: [38, 38], iconAnchor: [19, 19] });
+        const marker = L.marker(latLng(point.yx), { icon, draggable: CALIBRATE, zIndexOffset: 800, autoPanOnFocus: false });
+        marker.on('click', () => {
+          if (CALIBRATE) showCoordinates(marker.getLatLng(), point.id + ' · ' + t('parkingBadge') + ' [y, x]');
+          else if (routeActive) setRouteEndpoint(routePick, point);
+          else openParking(point, false);
+        });
+        marker.on('dragend', () => {
+          const position = marker.getLatLng();
+          point.coords[0] = Math.max(0, Math.min(MAP_SIZE.height - 1, Math.round(MAP_SIZE.height - position.lat)));
+          point.coords[1] = Math.max(0, Math.min(MAP_SIZE.width - 1, Math.round(position.lng)));
+          marker.setLatLng(latLng(point.coords));
+          $('parking-export-status').textContent = '';
+          $('parking-json').hidden = true;
+          showCoordinates(marker.getLatLng(), point.id + ' · ' + t('parkingBadge') + ' [y, x]');
+        });
+        parkingMarkers.set(point.id, marker);
+      }
+      $('parking-export').hidden = !CALIBRATE;
+      renderParkingLayer();
+    }
+
+    async function exportParkingCoordinates() {
+      const data = JSON.stringify({ SCOOTER_PARKING }, null, 2);
+      const output = $('parking-json');
+      output.value = data;
+      try {
+        await navigator.clipboard.writeText(data);
+        output.hidden = true;
+        $('parking-export-status').textContent = t('copied');
+      } catch {
+        output.hidden = false;
+        output.focus();
+        output.select();
+        $('parking-export-status').textContent = document.execCommand('copy') ? t('copied') : t('copyManual');
+      }
     }
 
     function campusViewPadding() {
@@ -1828,9 +2055,15 @@
       return visible;
     }
 
+    function updatePlaceCount() {
+      const count = BUILDINGS.filter(building => filter === 'all' || filter === building.category).length;
+      $('place-count').textContent = t('count')(count, BUILDINGS.length) +
+        (parkingVisible ? t('parkingCount')(parkingPlaces.length) : '');
+    }
+
     function updateMarkers() {
       const visible = BUILDINGS.filter(building => filter === 'all' || filter === building.category);
-      $('place-count').textContent = t('count')(visible.length, BUILDINGS.length);
+      updatePlaceCount();
       if (!map) return;
       const visiblePins = mobileOverviewPins(BUILDINGS.filter(building =>
         visible.includes(building) || building === routeStart || building === routeEnd));
@@ -1920,11 +2153,12 @@
         updateMarkers();
       }).observe($('map'));
       desktop.addEventListener('change', updateMarkers);
+      initParkingLayer();
       initRoadEditor();
       updateMapStatus();
     }
 
-    function showCoordinates(point) {
+    function showCoordinates(point, coordinateLabel = t('coord')) {
       if (!mapBounds.contains(point)) return;
       const y = MAP_SIZE.height - point.lat;
       const x = point.lng;
@@ -1935,7 +2169,7 @@
       const [dataY, dataX] = pixels(MAP_SIZE.height, MAP_SIZE.width);
       const coords = '[' + dataY + ', ' + dataX + ']';
       const box = element('div', 'coord-popup');
-      const label = element('label', '', t('coord'));
+      const label = element('label', '', coordinateLabel);
       const field = document.createElement('input');
       field.readOnly = true;
       field.value = coords;
@@ -2475,9 +2709,20 @@
         if (button) selectResult(byId.get(button.dataset.place), '', button);
       });
       $('filters').addEventListener('click', event => {
+        if (event.target.closest('#parking-toggle')) {
+          toggleParking();
+          return;
+        }
         const button = event.target.closest('button[data-category]');
         if (button) setFilter(button.dataset.category);
       });
+      $('parking-copy').addEventListener('click', exportParkingCoordinates);
+      for (const role of ['start', 'end']) {
+        $('parking-' + role + '-hint').addEventListener('click', event => {
+          const point = parkingPlaces.find(item => item.id === event.currentTarget.dataset.parking);
+          if (point) openParking(point);
+        });
+      }
       $('rules-open').addEventListener('click', () => $('rules-dialog').showModal());
       $('route-toggle').addEventListener('click', () => setRouteActive(!routeActive));
       for (const role of ['start', 'end']) {
