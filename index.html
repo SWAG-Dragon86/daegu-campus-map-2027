@@ -182,6 +182,60 @@
     .rules-steps li { display: grid; gap: 5px; align-content: start; text-align: center; padding: 10px 4px; background: var(--quiet); border-radius: 8px; }
     .rules-steps b { color: var(--green); font: 800 1.4rem var(--mono); }
     .rules-steps span { font-size: .76rem; overflow-wrap: anywhere; }
+    /* Route planning keeps the original map as the main surface. */
+    .route-toggle { min-height: 47px; border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; background: white; color: var(--deep); font-size: .83rem; font-weight: 740; white-space: nowrap; }
+    .route-toggle[aria-pressed="true"] { background: var(--quiet); border-color: var(--green); }
+    .route-panel { position: relative; height: 0; max-width: 768px; }
+    .route-panel.is-open { height: 44px; margin-top: 7px; }
+    .route-input-strip { position: absolute; top: 0; left: 0; right: 0; display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) 44px; gap: 4px; opacity: 0; transform: translateY(-5px); visibility: hidden; pointer-events: none; transition: transform 160ms cubic-bezier(.32,.72,0,1), opacity 160ms cubic-bezier(.32,.72,0,1), visibility 0s 160ms; }
+    .route-panel.is-open .route-input-strip { opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto; transition-delay: 0s; }
+    .route-slot, .route-strip-action { height: 44px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--soft); }
+    .route-slot { display: flex; align-items: center; gap: 6px; padding: 0 7px; min-width: 0; text-align: left; font-weight: 680; font-size: .81rem; }
+    .route-slot[aria-pressed="true"] { border-color: var(--green); background: var(--quiet); }
+    .route-slot span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .route-slot-mark { display: inline-grid; place-items: center; flex: none; width: 21px; height: 21px; border-radius: 50%; border: 1px solid var(--green); background: white; color: var(--green); font: 750 .72rem var(--mono); }
+    .route-slot-mark.end { background: var(--green); color: white; }
+    .route-strip-action { font-size: 19px; font-weight: 650; color: var(--deep); }
+    .route-strip-action:disabled { color: #8e8e93; background: white; cursor: default; }
+    .route-detail-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
+    .route-detail-actions button { min-height: 44px; border: 1px solid var(--green); border-radius: 9px; background: white; color: var(--deep); font-weight: 700; font-size: .85rem; white-space: nowrap; }
+    .route-detail-actions button:last-child { color: white; background: var(--green); }
+    .route-result { position: absolute; left: 12px; right: 12px; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 680; height: 88px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 14px; background: white; box-shadow: 0 4px 12px #182b2217; display: grid; grid-template-rows: 39px 17px 14px; gap: 2px; opacity: 0; transform: translateY(18px); visibility: hidden; pointer-events: none; transition: transform 160ms cubic-bezier(.32,.72,0,1), opacity 160ms cubic-bezier(.32,.72,0,1), visibility 0s 160ms; }
+    .route-result.is-open { opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto; transition-delay: 0s; }
+    .route-result-main { display: flex; gap: 5px; align-items: center; min-width: 0; }
+    .route-mode-group { display: flex; flex: none; background: var(--soft); border: 1px solid var(--line); border-radius: 9px; padding: 2px; }
+    .route-mode-group button { min-width: 45px; height: 31px; padding: 0 5px; border: 0; border-radius: 6px; color: var(--muted); background: transparent; font-size: .72rem; font-weight: 740; white-space: nowrap; }
+    .route-mode-group button[aria-pressed="true"] { background: white; color: var(--green); box-shadow: 0 1px 3px #00000014; }
+    .route-result[data-mode="scooter"] .route-mode-group button[aria-pressed="true"] { color: #1953a1; }
+    .route-measure { display: flex; flex: 1; min-width: 0; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
+    .route-mode-icon { font-size: 17px; flex: none; }
+    .route-measure-text { min-width: 0; display: grid; line-height: 1.08; }
+    .route-measure strong { color: var(--ink); font-size: 1.07rem; letter-spacing: -.03em; font-weight: 780; }
+    .route-measure small { color: var(--muted); font: 650 .72rem var(--mono); }
+    .route-mini-actions { display: flex; gap: 2px; flex: none; }
+    .route-mini-actions button { width: 37px; height: 38px; border: 0; border-radius: 8px; background: var(--soft); font-size: 19px; color: var(--deep); }
+    .route-result-places { min-width: 0; display: flex; gap: 5px; align-items: center; font-size: .74rem; font-weight: 680; line-height: 16px; }
+    .route-result-places span:not(.route-result-arrow) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .route-result-arrow { color: var(--muted); flex: none; }
+    .route-result-note { margin: 0; font-size: .67rem; line-height: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stage.has-route .map-tools { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 98px); }
+    .route-map-point { display: grid; place-items: center; pointer-events: none !important; }
+    .route-map-point span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid white; background: white; box-shadow: 0 0 0 2px var(--green), 0 2px 5px #0003; color: var(--green); font-size: .84rem; font-weight: 800; }
+    .route-map-point.end span { border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); background: #9c4409; color: white; box-shadow: 0 0 0 2px #9c4409, 0 2px 5px #0003; }
+    .route-map-point.end b { transform: rotate(45deg); }
+    .map-pin.route-endpoint .pin-dot, .map-pin.route-endpoint .pin-label { opacity: 0; }
+    .road-editor { position: absolute; z-index: 690; left: 12px; bottom: 12px; width: min(380px, calc(100% - 72px)); max-height: 55%; overflow: auto; padding: 10px; background: white; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 2px 8px #0002; }
+    .road-editor h2 { font-size: .92rem; margin: 0 0 5px; }
+    .road-editor p { font-size: .73rem; line-height: 1.4; margin: 5px 0; color: var(--muted); }
+    .road-editor-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    .road-editor-actions button { min-height: 40px; padding: 4px; border-radius: 8px; border: 1px solid var(--line); background: var(--soft); color: var(--deep); font-size: .73rem; font-weight: 680; }
+    .road-editor-actions button:disabled { color: #8e8e93; cursor: default; }
+    .road-editor textarea { width: 100%; min-height: 100px; font: .7rem var(--mono); }
+    #map.road-editing { cursor: crosshair; }
+    #map.road-editing .map-pin { pointer-events: none; }
+    .road-node-marker { display: grid; place-items: center; }
+    .road-node-marker span { width: 15px; height: 15px; border: 2px solid white; border-radius: 50%; background: #255eb6; box-shadow: 0 0 0 1px #255eb6; }
+    .road-node-marker.is-active span { background: #b14d19; box-shadow: 0 0 0 3px #b14d19; }
     @media (min-width: 780px) {
       .stage { margin-inline: clamp(15px, 3.2vw, 42px); border: 1px solid var(--line); border-radius: 17px; }
       .footer { background: transparent; }
@@ -190,6 +244,8 @@
       .sheet-top { padding: 8px 14px 4px 19px; }
       .sheet-scroll { padding-inline: 19px; }
       .stage.has-sheet .map-tools { right: calc(clamp(345px, 32vw, 420px) + 18px); }
+      .route-result { width: min(430px, calc(100% - 24px)); right: auto; left: 50%; transform: translate(-50%, 18px); }
+      .route-result.is-open { transform: translate(-50%, 0); }
       #map.show-pin-names .wide-label,
       .map-pin:is(:hover, :focus-visible, .is-selected) .wide-label { display: inline; }
       #map.show-pin-names .compact-label,
@@ -224,9 +280,18 @@
       .sheet .photo { flex: none; margin-top: 14px; }
       .rules-btn { width: 47px; padding-inline: 0; }
       .rules-btn > .rules-text { display: none; }
+      .route-toggle { min-width: 46px; padding-inline: 6px; }
+      .route-input-strip, .route-result { transition-duration: 240ms, 240ms, 0s; transition-delay: 0s, 0s, 240ms; }
+      .route-panel.is-open .route-input-strip, .route-result.is-open { transition-delay: 0s; }
+    }
+    @media (max-width: 350px) {
+      .route-mode-icon { display: none; }
+      .route-mini-actions button { width: 32px; }
+      .route-slot { font-size: .73rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       .sheet, .sheet.is-open, .pin-dot { transition: none; }
+      .route-input-strip, .route-result { transition: none; }
     }
   </style>
 </head>
@@ -256,8 +321,21 @@
             <div class="results" id="results" role="listbox" data-label="results" hidden></div>
           </div>
           <button class="rules-btn" id="rules-open" type="button" data-label="rulesTitle" aria-haspopup="dialog"><span class="question" aria-hidden="true">?</span><span class="rules-text" data-t="rulesButton"></span></button>
+          <button class="route-toggle" id="route-toggle" type="button" aria-pressed="false" aria-expanded="false" aria-controls="route-panel" data-t="route"></button>
         </div>
         <div id="room-summary" class="room-summary" aria-live="polite" hidden></div>
+        <div id="route-panel" class="route-panel" inert aria-hidden="true">
+          <div class="route-input-strip" role="group" data-label="route">
+            <button id="route-start-control" class="route-slot" type="button" aria-pressed="false">
+              <span class="route-slot-mark" data-t="routeStartMark" aria-hidden="true"></span><span id="route-start-label"></span>
+            </button>
+            <button id="route-swap-top" class="route-strip-action" type="button" data-label="routeSwap" disabled>⇄</button>
+            <button id="route-end-control" class="route-slot" type="button" aria-pressed="false">
+              <span class="route-slot-mark end" data-t="routeEndMark" aria-hidden="true"></span><span id="route-end-label"></span>
+            </button>
+            <button id="route-clear" class="route-strip-action" type="button" data-label="routeClear" disabled>×</button>
+          </div>
+        </div>
         <div id="shortcuts" class="shortcuts" role="group" data-label="shortcuts"></div>
         <div id="filters" class="filters" role="group" data-label="filters"></div>
       </div>
@@ -271,6 +349,38 @@
       </div>
       <div id="calibration" class="calibration" data-t="calibration" hidden></div>
       <p id="map-error" class="map-error" role="status" hidden></p>
+      <section id="route-result" class="route-result" data-mode="walk" data-label="routeResult" inert aria-hidden="true">
+        <div class="route-result-main">
+          <div class="route-mode-group" role="group" data-label="routeMode">
+            <button type="button" data-route-mode="walk" aria-pressed="true" data-t="routeWalk"></button>
+            <button type="button" data-route-mode="scooter" aria-pressed="false" data-t="routeScooter"></button>
+          </div>
+          <div class="route-measure" aria-live="polite">
+            <span id="route-mode-icon" class="route-mode-icon" aria-hidden="true">🚶</span>
+            <div class="route-measure-text"><strong id="route-time"></strong><small id="route-distance"></small></div>
+          </div>
+          <div class="route-mini-actions">
+            <button id="route-swap-mini" type="button" data-label="routeSwap">⇄</button>
+            <button id="route-close" type="button" data-label="routeClose">×</button>
+          </div>
+        </div>
+        <div class="route-result-places">
+          <span id="route-from"></span><span class="route-result-arrow" aria-hidden="true">→</span><span id="route-to"></span>
+        </div>
+        <p id="route-note" class="route-result-note" role="status"></p>
+      </section>
+      <section id="road-editor" class="road-editor" aria-labelledby="road-editor-title" hidden>
+        <h2 id="road-editor-title" data-t="roadEditor"></h2>
+        <p data-t="roadEditorHelp"></p>
+        <p id="road-editor-status" aria-live="polite"></p>
+        <div class="road-editor-actions">
+          <button id="road-slope" type="button" disabled></button>
+          <button id="road-access" type="button" disabled></button>
+          <button id="road-undo" type="button" data-t="roadUndo" disabled></button>
+          <button id="road-export" type="button" data-t="roadExport"></button>
+        </div>
+        <textarea id="road-json" data-label="roadExport" readonly hidden></textarea>
+      </section>
       <aside id="sheet" class="sheet" aria-labelledby="building-title" inert>
         <span class="sheet-handle" aria-hidden="true"></span>
         <div class="sheet-top">
@@ -313,6 +423,10 @@
             </div>
             <p class="building-intro" id="building-intro"></p>
             <p class="alias-line" id="alias-line" hidden><span data-t="timetable"></span> <strong id="building-alias" lang="ko"></strong></p>
+            <div id="route-detail-actions" class="route-detail-actions" role="group" data-label="route">
+              <button type="button" id="route-set-start" data-t="routeSetStart"></button>
+              <button type="button" id="route-set-end" data-t="routeSetEnd"></button>
+            </div>
             <div class="sheet-detail" id="tips-section" hidden>
               <h3 data-t="tips"></h3>
               <ul class="tips" id="building-tips"></ul>
@@ -383,7 +497,7 @@
         tips: [["첫 방문 전에 도서관 홈페이지에서 운영시간과 출입 방법을 확인하세요.","第一次去之前，可先到图书馆网站核对开放时间和入馆方式。","Before your first visit, check the library website for hours and entry instructions."]]
       }),
       place("W2-3", "teaching", [710, 1653], ["DGB평생교육관", "DGB 终身教育馆", "DGB Continuing Education Hall"]),
-      place("W2-4", "life", [1008, 1308], ["웅지관", "雄志馆", "Ungji Hall"], { aliases: ["학생회관"], spotlight: true }),
+      place("W2-4", "life", [1008, 1308], ["웅지관", "雄志馆", "Ungji Hall"], { aliases: ["학생회관","학생식당","웅지관 학생식당","食堂","学生食堂","Student Cafeteria"], spotlight: true, roadNodeId: "light-plaza" }),
       place("W2-5", "life", [840, 1315], ["진로취업관", "职业发展与就业馆", "Career & Employment Center"]),
       place("W2-7", "teaching", [828, 1145], ["디자인예술 1관", "设计艺术 1 号馆", "Design & Arts Building 1"], { lms: ["조예대1"], aliases: ["조형예술대학 1호관"] }),
       place("W2-8", "teaching", [693, 1280], ["디자인예술 2관", "设计艺术 2 号馆", "Design & Arts Building 2"], { lms: ["조예대2"], aliases: ["조형예술대학 2호관"] }),
@@ -398,16 +512,16 @@
       place("W3-7", "teaching", [745, 683], ["교수연구동", "教师研究楼", "Faculty Research Building"], { aliases: ["종합연구동"] }),
       place("W3-8", "landmark", [803, 408], ["기독교교육관(영광교회·유치원)", "基督教教育馆（荣光教会·幼儿园）", "Christian Education Hall (Yeonggwang Church & Kindergarten)"], { aliases: ["기독교교육관","영광교회","영광유치원"] }),
       place("W3-9", "life", [498, 763], ["기술창업HUB센터", "科技创业 HUB 中心", "Tech Startup HUB Center"]),
-      place("E1-1", "teaching", [1525, 1760], ["인문 1관", "人文 1 号馆", "Humanities Building 1"], { lms: ["인문대1"], aliases: ["인문대학 1호관","인문1호관"], spotlight: true, tips: [["수업시간표의 인문대1 표기와 출입구 건물명을 대조해 보세요.","第一次上课前，可把课表的「인문대1」和入口楼牌核对一下。","Before class, match the timetable label 인문대1 with the name on the entrance."]] }),
+      place("E1-1", "teaching", [1525, 1760], ["인문 1관", "人文 1 号馆", "Humanities Building 1"], { lms: ["인문대1"], aliases: ["인문대학 1호관","인문1호관"], spotlight: true, roadNodeId: "humanities-front", tips: [["수업시간표의 인문대1 표기와 출입구 건물명을 대조해 보세요.","第一次上课前，可把课表的「인문대1」和入口楼牌核对一下。","Before class, match the timetable label 인문대1 with the name on the entrance."]] }),
       place("E1-2", "teaching", [1415, 1828], ["인문 2관", "人文 2 号馆", "Humanities Building 2"], { lms: ["인문대2"], aliases: ["인문대학 2호관","인문2호관"] }),
       place("E1-3", "teaching", [1300, 1900], ["교수학습지원관", "教与学支持馆", "Teaching & Learning Support Hall"], { lms: ["교수학습"], aliases: ["교수학습지원"] }),
-      place("E1-4", "library", [1540, 1898], ["창파도서관 24시간열람관", "昌波图书馆 24 小时阅览馆", "Changpa Library 24-Hour Reading Hall"], { aliases: ["24시간열람관","열람관","자유열람관"] }),
+      place("E1-4", "library", [1540, 1898], ["창파도서관 24시간열람관", "昌波图书馆 24 小时阅览馆", "Changpa Library 24-Hour Reading Hall"], { aliases: ["24시간열람관","열람관","자유열람관"], roadNodeId: "study-foot" }),
       place("E1-5", "teaching", [1455, 1995], ["인문 3관", "人文 3 号馆", "Humanities Building 3"], { aliases: ["인문대학 교수연구동","인문3호관"] }),
       place("E1-6", "life", [1365, 2078], ["체육관", "体育馆", "Gymnasium"]),
       place("E1-7", "teaching", [1703, 2365], ["산학협력관", "产学合作馆", "Industry–University Cooperation Hall"]),
       place("E1-8", "life", [1515, 2273], ["검도관", "剑道馆", "Kendo Hall"]),
-      place("E1-9", "life", [1400, 2270], ["복지관(동편)", "福利馆（东侧）", "Student Welfare Hall (East)"], { aliases: ["복지관","동편복지관","동편 복지관"], spotlight: true }),
-      place("E1-10", "life", [1828, 1883], ["행복기숙사", "幸福宿舍", "Haengbok Residence Hall"], { spotlight: true }),
+      place("E1-9", "life", [1400, 2270], ["복지관(동편)", "福利馆（东侧）", "Student Welfare Hall (East)"], { aliases: ["복지관","동편복지관","동편 복지관","동편학생식당","동편복지관 학생식당","학생식당","食堂","东侧食堂","East Cafeteria"], spotlight: true, roadNodeId: "east-welfare" }),
+      place("E1-10", "life", [1828, 1883], ["행복기숙사", "幸福宿舍", "Haengbok Residence Hall"], { spotlight: true, roadNodeId: "dorm-entrance" }),
       place("E2-1", "teaching", [1080, 1953], ["경영 1관", "经营 1 号馆", "Business Building 1"], { lms: ["경영대"], aliases: ["경영대학관","경영대1"] }),
       place("E2-2", "teaching", [1050, 2100], ["경영 2관", "经营 2 号馆", "Business Building 2"], { aliases: ["경영대학 교수연구동","경영대2"] }),
       place("E2-3", "teaching", [1178, 2095], ["재활과학 2관", "康复科学 2 号馆", "Rehabilitation Sciences Building 2"], { lms: ["재과대2"], aliases: ["재활과학대학 2호관"] }),
@@ -439,9 +553,373 @@
       }),
       place("athletic-field-1", "landmark", [1195, 755], ["제1운동장", "第一运动场", "Athletic Field 1"], { aliases: ["1운동장"] }),
       place("athletic-field-2", "landmark", [1113, 2393], ["제2운동장", "第二运动场", "Athletic Field 2"], { aliases: ["2운동장"] }),
-      place("main-gate", "landmark", [1883, 1305], ["정문", "正门", "Main Gate"]),
+      place("main-gate", "landmark", [1883, 1305], ["정문", "正门", "Main Gate"], { roadNodeId: "gate-main" }),
       place("west-gate", "landmark", [1393, 760], ["서문", "西门", "West Gate"]),
     ];
+
+
+    // Approximate starter graph traced from the watercolor map. Both distance scale and access tags
+    // need field calibration; the walk-only links below are demonstration cases.
+    // TODO: 请用 Naver 地图实测大邱大学两点距离后校准。meters = pixel distance * METERS_PER_PIXEL.
+    const METERS_PER_PIXEL = 0.4;
+    const WALK_METERS_PER_MIN = 75;
+    const SCOOTER_METERS_PER_MIN = 220;
+    const ROAD_NODES = [
+      { id: 'gate-main', yx: [1865, 1305] },
+      { id: 'gate-bend', yx: [1860, 1463] },
+      { id: 'south-roundabout', yx: [1703, 1495] },
+      { id: 'avenue-south', yx: [1595, 1568] },
+      { id: 'avenue-humanities', yx: [1485, 1615] },
+      { id: 'avenue-middle', yx: [1370, 1665] },
+      { id: 'avenue-cross', yx: [1225, 1718] },
+      { id: 'avenue-north', yx: [1115, 1760] },
+      { id: 'main-plaza', yx: [995, 1795] },
+      { id: 'administration-drive', yx: [955, 1868] },
+      { id: 'administration-door', yx: [875, 1860] },
+      { id: 'west-gate', yx: [1378, 770] },
+      { id: 'west-field', yx: [1295, 650] },
+      { id: 'west-road-north', yx: [1158, 508] },
+      { id: 'west-entrance', yx: [1013, 188] },
+      { id: 'west-south-bend', yx: [1605, 968] },
+      { id: 'west-bottom', yx: [1790, 1130] },
+      { id: 'water-centre', yx: [1758, 830] },
+      { id: 'west-stadium-north', yx: [1053, 878] },
+      { id: 'west-stadium-south', yx: [1295, 925] },
+      { id: 'west-academic-south', yx: [1370, 1168] },
+      { id: 'west-inner', yx: [1448, 1253] },
+      { id: 'west-lower', yx: [1560, 1298] },
+      { id: 'west-south-junction', yx: [1658, 1415] },
+      { id: 'west-cross', yx: [1080, 958] },
+      { id: 'west-education', yx: [1095, 1173] },
+      { id: 'west-labs', yx: [1120, 1380] },
+      { id: 'west-east-road', yx: [1165, 1578] },
+      { id: 'west-faculty-front', yx: [1270, 1190] },
+      { id: 'west-bio-south', yx: [1413, 1418] },
+      { id: 'northwest-chapel', yx: [865, 425] },
+      { id: 'northwest-west', yx: [830, 645] },
+      { id: 'northwest-middle', yx: [820, 775] },
+      { id: 'northwest-cross', yx: [810, 940] },
+      { id: 'northwest-south', yx: [975, 908] },
+      { id: 'northwest-hub', yx: [573, 808] },
+      { id: 'northwest-bend', yx: [675, 848] },
+      { id: 'faculty-west', yx: [740, 1023] },
+      { id: 'residence-west', yx: [480, 938] },
+      { id: 'residence-centre', yx: [423, 1045] },
+      { id: 'residence-east', yx: [500, 1168] },
+      { id: 'residence-upper', yx: [425, 1330] },
+      { id: 'residence-hill', yx: [355, 1480] },
+      { id: 'arts-north', yx: [625, 1228] },
+      { id: 'arts-bend', yx: [678, 1335] },
+      { id: 'arts-east', yx: [753, 1438] },
+      { id: 'west-plaza', yx: [1013, 1075] },
+      { id: 'light-plaza', yx: [965, 1285] },
+      { id: 'library-west', yx: [978, 1425] },
+      { id: 'library-south', yx: [1048, 1555] },
+      { id: 'library-east', yx: [985, 1688] },
+      { id: 'library-north', yx: [850, 1613] },
+      { id: 'dgb-front', yx: [808, 1693] },
+      { id: 'humanities-west', yx: [1625, 1670] },
+      { id: 'humanities-front', yx: [1605, 1750] },
+      { id: 'humanities-south', yx: [1690, 1788] },
+      { id: 'humanities-east', yx: [1675, 2000] },
+      { id: 'gym-south', yx: [1635, 2180] },
+      { id: 'southeast-junction', yx: [1605, 2440] },
+      { id: 'dorm-entrance', yx: [1743, 1875] },
+      { id: 'study-foot', yx: [1575, 1900] },
+      { id: 'humanities-north', yx: [1425, 1805] },
+      { id: 'humanities-inner', yx: [1400, 1890] },
+      { id: 'humanities-east-lane', yx: [1548, 2000] },
+      { id: 'gym-front', yx: [1323, 2105] },
+      { id: 'east-welfare', yx: [1325, 2243] },
+      { id: 'business-west', yx: [1063, 1928] },
+      { id: 'business-cross', yx: [1028, 2053] },
+      { id: 'east-cross', yx: [1023, 2223] },
+      { id: 'east-field-north', yx: [973, 2383] },
+      { id: 'east-road-middle', yx: [1185, 2275] },
+      { id: 'east-road-south', yx: [1340, 2355] },
+      { id: 'east-bend', yx: [1463, 2423] },
+      { id: 'engineering-west', yx: [1370, 2508] },
+      { id: 'engineering-middle', yx: [1370, 2655] },
+      { id: 'engineering-east', yx: [1323, 2803] },
+      { id: 'engineering-end', yx: [1360, 2975] },
+      { id: 'startup-drive', yx: [1363, 3120] },
+      { id: 'engineering-south', yx: [1565, 2700] },
+      { id: 'east-farm', yx: [993, 2600] },
+      { id: 'east-science-bend', yx: [868, 2558] },
+      { id: 'east-science-north', yx: [838, 2725] },
+      { id: 'east-science-lower', yx: [1095, 2675] },
+      { id: 'dual-training', yx: [1183, 2798] },
+      { id: 'east-engineering-top', yx: [1265, 2713] },
+      { id: 'south-dorm-drive', yx: [1870, 1603] },
+      { id: 'south-east-bend', yx: [1998, 2048] },
+      { id: 'south-east-road', yx: [1843, 2453] },
+      { id: 'south-cooperation', yx: [1698, 2628] },
+    ];
+    // Undirected edges. Omitted slopeFactor = 1.0, omitted scooterAllowed = true.
+    // The two scooterAllowed:false edges are sample stairs to verify detours and access fallback.
+    const ROAD_EDGES = [
+      { from: 'gate-main', to: 'gate-bend' },
+      { from: 'gate-bend', to: 'south-roundabout' },
+      { from: 'south-roundabout', to: 'avenue-south' },
+      { from: 'avenue-south', to: 'avenue-humanities' },
+      { from: 'avenue-humanities', to: 'avenue-middle' },
+      { from: 'avenue-middle', to: 'avenue-cross' },
+      { from: 'avenue-cross', to: 'avenue-north' },
+      { from: 'avenue-north', to: 'main-plaza' },
+      { from: 'main-plaza', to: 'administration-drive' },
+      { from: 'administration-drive', to: 'administration-door' },
+      { from: 'west-entrance', to: 'west-road-north' },
+      { from: 'west-road-north', to: 'west-field' },
+      { from: 'west-field', to: 'west-gate' },
+      { from: 'west-gate', to: 'west-south-bend' },
+      { from: 'west-south-bend', to: 'west-bottom' },
+      { from: 'west-bottom', to: 'gate-main' },
+      { from: 'west-south-bend', to: 'water-centre' },
+      { from: 'west-field', to: 'west-stadium-north' },
+      { from: 'west-stadium-north', to: 'west-cross' },
+      { from: 'west-cross', to: 'west-education' },
+      { from: 'west-education', to: 'west-labs' },
+      { from: 'west-labs', to: 'west-east-road' },
+      { from: 'west-east-road', to: 'avenue-cross' },
+      { from: 'west-gate', to: 'west-stadium-south' },
+      { from: 'west-stadium-south', to: 'west-stadium-north' },
+      { from: 'west-stadium-south', to: 'west-academic-south' },
+      { from: 'west-academic-south', to: 'west-inner' },
+      { from: 'west-inner', to: 'west-lower' },
+      { from: 'west-lower', to: 'west-south-junction' },
+      { from: 'west-south-junction', to: 'south-roundabout' },
+      { from: 'west-lower', to: 'west-south-bend' },
+      { from: 'west-inner', to: 'west-bio-south' },
+      { from: 'west-bio-south', to: 'avenue-humanities' },
+      { from: 'west-education', to: 'west-faculty-front' },
+      { from: 'west-faculty-front', to: 'west-academic-south' },
+      { from: 'west-faculty-front', to: 'west-labs' },
+      { from: 'west-labs', to: 'west-bio-south' },
+      { from: 'northwest-chapel', to: 'northwest-west' },
+      { from: 'northwest-west', to: 'northwest-middle' },
+      { from: 'northwest-middle', to: 'northwest-cross' },
+      { from: 'northwest-cross', to: 'faculty-west' },
+      { from: 'faculty-west', to: 'arts-north' },
+      { from: 'arts-north', to: 'arts-bend' },
+      { from: 'arts-bend', to: 'arts-east' },
+      { from: 'arts-east', to: 'library-north' },
+      { from: 'library-north', to: 'dgb-front' },
+      { from: 'dgb-front', to: 'administration-door' },
+      { from: 'northwest-cross', to: 'northwest-south' },
+      { from: 'northwest-south', to: 'west-cross' },
+      { from: 'west-cross', to: 'west-plaza' },
+      { from: 'west-plaza', to: 'light-plaza' },
+      { from: 'light-plaza', to: 'library-west' },
+      { from: 'library-west', to: 'library-south' },
+      { from: 'library-south', to: 'library-east' },
+      { from: 'library-east', to: 'main-plaza' },
+      { from: 'northwest-south', to: 'west-plaza' },
+      { from: 'west-plaza', to: 'faculty-west' },
+      { from: 'light-plaza', to: 'arts-east' },
+      { from: 'light-plaza', to: 'west-education' },
+      { from: 'library-west', to: 'library-north' },
+      { from: 'library-south', to: 'west-east-road' },
+      { from: 'library-east', to: 'library-north' },
+      { from: 'library-east', to: 'administration-door' },
+      { from: 'northwest-middle', to: 'northwest-bend' },
+      { from: 'northwest-bend', to: 'northwest-hub' },
+      { from: 'northwest-hub', to: 'residence-west' },
+      { from: 'residence-west', to: 'residence-centre' },
+      { from: 'residence-centre', to: 'residence-east' },
+      { from: 'residence-east', to: 'arts-north' },
+      { from: 'residence-east', to: 'residence-upper', slopeFactor: 1.25 },
+      { from: 'residence-upper', to: 'residence-hill', slopeFactor: 1.2 },
+      { from: 'residence-hill', to: 'arts-bend', slopeFactor: 1.2 },
+      { from: 'residence-east', to: 'faculty-west', slopeFactor: 1.15 },
+      { from: 'avenue-south', to: 'humanities-west' },
+      { from: 'humanities-west', to: 'humanities-front' },
+      { from: 'humanities-front', to: 'humanities-south' },
+      { from: 'humanities-south', to: 'humanities-east' },
+      { from: 'humanities-east', to: 'gym-south' },
+      { from: 'gym-south', to: 'southeast-junction' },
+      { from: 'avenue-middle', to: 'humanities-north' },
+      { from: 'humanities-north', to: 'humanities-inner' },
+      { from: 'humanities-inner', to: 'humanities-east-lane' },
+      { from: 'humanities-east-lane', to: 'humanities-east' },
+      { from: 'humanities-front', to: 'humanities-north' },
+      { from: 'humanities-inner', to: 'gym-front' },
+      { from: 'humanities-east-lane', to: 'gym-south' },
+      { from: 'humanities-east', to: 'dorm-entrance' },
+      { from: 'humanities-front', to: 'dorm-entrance', slopeFactor: 1.15, scooterAllowed: false },
+      { from: 'study-foot', to: 'humanities-east', slopeFactor: 1.25, scooterAllowed: false },
+      { from: 'gate-bend', to: 'south-dorm-drive' },
+      { from: 'south-dorm-drive', to: 'south-east-bend' },
+      { from: 'south-east-bend', to: 'south-east-road' },
+      { from: 'south-east-road', to: 'south-cooperation' },
+      { from: 'south-cooperation', to: 'southeast-junction' },
+      { from: 'dorm-entrance', to: 'south-east-bend' },
+      { from: 'gym-south', to: 'south-cooperation' },
+      { from: 'main-plaza', to: 'business-west' },
+      { from: 'business-west', to: 'business-cross' },
+      { from: 'business-cross', to: 'east-cross' },
+      { from: 'east-cross', to: 'east-field-north' },
+      { from: 'east-field-north', to: 'east-farm' },
+      { from: 'east-farm', to: 'east-science-bend' },
+      { from: 'east-science-bend', to: 'east-science-north' },
+      { from: 'avenue-north', to: 'business-west' },
+      { from: 'business-west', to: 'humanities-north' },
+      { from: 'business-cross', to: 'gym-front' },
+      { from: 'gym-front', to: 'east-welfare' },
+      { from: 'gym-front', to: 'humanities-east-lane' },
+      { from: 'east-cross', to: 'east-road-middle' },
+      { from: 'east-road-middle', to: 'east-road-south' },
+      { from: 'east-road-south', to: 'east-bend' },
+      { from: 'east-bend', to: 'southeast-junction' },
+      { from: 'east-road-middle', to: 'gym-front' },
+      { from: 'east-road-south', to: 'east-welfare' },
+      { from: 'east-welfare', to: 'gym-south' },
+      { from: 'east-bend', to: 'engineering-west' },
+      { from: 'engineering-west', to: 'engineering-middle' },
+      { from: 'engineering-middle', to: 'engineering-east' },
+      { from: 'engineering-east', to: 'engineering-end' },
+      { from: 'engineering-end', to: 'startup-drive' },
+      { from: 'southeast-junction', to: 'engineering-south' },
+      { from: 'engineering-south', to: 'engineering-end' },
+      { from: 'engineering-west', to: 'engineering-south' },
+      { from: 'engineering-middle', to: 'engineering-south' },
+      { from: 'east-farm', to: 'east-science-lower' },
+      { from: 'east-science-lower', to: 'dual-training' },
+      { from: 'dual-training', to: 'east-engineering-top' },
+      { from: 'east-engineering-top', to: 'engineering-middle' },
+      { from: 'east-science-north', to: 'east-science-lower' },
+      { from: 'dual-training', to: 'engineering-east' },
+      { from: 'east-engineering-top', to: 'engineering-east' },
+      { from: 'east-field-north', to: 'engineering-west' },
+      { from: 'east-road-south', to: 'engineering-west' },
+    ];
+
+    function roadDistance(a, b) {
+      return Math.hypot(a[0] - b[0], a[1] - b[1]) * METERS_PER_PIXEL;
+    }
+
+    function buildRoadGraph(nodes, edges, mode) {
+      const byNode = new Map(nodes.map(node => [node.id, node]));
+      const adjacent = new Map(nodes.map(node => [node.id, []]));
+      for (const edge of edges) {
+        if (!byNode.has(edge.from) || !byNode.has(edge.to) || edge.from === edge.to) continue;
+        if (mode === 'scooter' && edge.scooterAllowed === false) continue;
+        const meters = roadDistance(byNode.get(edge.from).yx, byNode.get(edge.to).yx);
+        const slope = Number.isFinite(edge.slopeFactor) && edge.slopeFactor > 0 ? edge.slopeFactor : 1;
+        const minutes = mode === 'walk' ? meters * slope / WALK_METERS_PER_MIN : meters / SCOOTER_METERS_PER_MIN;
+        adjacent.get(edge.from).push({ to: edge.to, meters, minutes, edge });
+        adjacent.get(edge.to).push({ to: edge.from, meters, minutes, edge });
+      }
+      return { byNode, adjacent };
+    }
+
+    // Dijkstra on estimated travel time. The goal can be one node or a set of usable access nodes.
+    function shortestRoadPath(graph, startId, isGoal) {
+      if (!graph.byNode.has(startId)) return null;
+      const distances = new Map([[startId, 0]]);
+      const previous = new Map();
+      const frontier = new Set([startId]);
+      const settled = new Set();
+      while (frontier.size) {
+        let current = null;
+        for (const id of frontier) {
+          if (current === null || distances.get(id) < distances.get(current)) current = id;
+        }
+        frontier.delete(current);
+        if (isGoal(current)) {
+          const nodeIds = [current];
+          const steps = [];
+          let cursor = current;
+          let meters = 0;
+          while (cursor !== startId) {
+            const step = previous.get(cursor);
+            steps.unshift(step.edge);
+            meters += step.meters;
+            cursor = step.from;
+            nodeIds.unshift(cursor);
+          }
+          return { nodeIds, points: nodeIds.map(id => graph.byNode.get(id).yx), meters, minutes: distances.get(current), edges: steps };
+        }
+        settled.add(current);
+        for (const step of graph.adjacent.get(current)) {
+          if (settled.has(step.to)) continue;
+          const next = distances.get(current) + step.minutes;
+          if (next >= (distances.get(step.to) ?? Infinity)) continue;
+          distances.set(step.to, next);
+          previous.set(step.to, { from: current, ...step });
+          frontier.add(step.to);
+        }
+      }
+      return null;
+    }
+
+    function buildingRoadNode(building, nodes) {
+      if (building.roadNodeId) {
+        const specified = nodes.find(node => node.id === building.roadNodeId);
+        if (specified) return specified;
+      }
+      let nearest = null;
+      let distance = Infinity;
+      for (const node of nodes) {
+        const candidate = roadDistance(building.yx, node.yx);
+        if (candidate < distance) {
+          nearest = node;
+          distance = candidate;
+        }
+      }
+      return nearest;
+    }
+
+    function directRouteEstimate(start, end, mode) {
+      const meters = roadDistance(start.yx, end.yx);
+      const speed = mode === 'walk' ? WALK_METERS_PER_MIN : SCOOTER_METERS_PER_MIN;
+      return {
+        mode, meters, minutes: meters / speed, direct: true, needsWalking: false, roadEdges: [],
+        segments: [{ mode: 'estimate', points: [start.yx, end.yx] }]
+      };
+    }
+
+    function planRoadRoute(start, end, mode, nodes = ROAD_NODES, edges = ROAD_EDGES) {
+      if (start.id === end.id) return { mode, meters: 0, minutes: 0, direct: false, needsWalking: false, same: true, roadEdges: [], segments: [] };
+      const startNode = buildingRoadNode(start, nodes);
+      const endNode = buildingRoadNode(end, nodes);
+      if (!startNode || !endNode) return directRouteEstimate(start, end, mode);
+      const walking = buildRoadGraph(nodes, edges, 'walk');
+      const startStub = roadDistance(start.yx, startNode.yx);
+      const endStub = roadDistance(endNode.yx, end.yx);
+      if (mode === 'walk') {
+        const path = shortestRoadPath(walking, startNode.id, id => id === endNode.id);
+        if (!path) return directRouteEstimate(start, end, mode);
+        const connectors = startStub + endStub;
+        return {
+          mode, meters: path.meters + connectors, minutes: path.minutes + connectors / WALK_METERS_PER_MIN,
+          direct: false, needsWalking: false, roadEdges: path.edges,
+          segments: [{ mode: 'walk', points: [start.yx, ...path.points, end.yx] }]
+        };
+      }
+
+      const riding = buildRoadGraph(nodes, edges, 'scooter');
+      const canRideFrom = id => riding.adjacent.get(id).length > 0;
+      const startAccess = shortestRoadPath(walking, startNode.id, canRideFrom);
+      const endAccess = shortestRoadPath(walking, endNode.id, canRideFrom);
+      if (!startAccess || !endAccess) return directRouteEstimate(start, end, mode);
+      const rideStart = startAccess.nodeIds.at(-1);
+      const rideEnd = endAccess.nodeIds.at(-1);
+      const path = shortestRoadPath(riding, rideStart, id => id === rideEnd);
+      if (!path) return directRouteEstimate(start, end, mode);
+
+      const walkingMeters = startStub + endStub + startAccess.meters + endAccess.meters;
+      const walkingMinutes = (startStub + endStub) / WALK_METERS_PER_MIN + startAccess.minutes + endAccess.minutes;
+      return {
+        mode, meters: path.meters + walkingMeters, minutes: path.minutes + walkingMinutes,
+        direct: false, needsWalking: walkingMeters > 0.5, roadEdges: path.edges,
+        accessEdges: [...startAccess.edges, ...endAccess.edges],
+        segments: [
+          { mode: 'access', points: [start.yx, ...startAccess.points] },
+          { mode: 'scooter', points: path.points },
+          { mode: 'access', points: [...endAccess.points].reverse().concat([end.yx]) }
+        ]
+      };
+    }
 
     const UI = {
       ko: {
@@ -456,6 +934,16 @@
         hall: value => value + '호관', prefix: value => '건물 코드 ' + value, floor: value => Number(value) + '층',
         floorCode: value => '층 코드 ' + value, room: value => value + '호',
         shortcuts: '장소 바로가기', filters: '장소 분류', all: '전체', teaching: '강의동', library: '도서관·열람실', life: '기숙사·생활시설', landmark: '캠퍼스 명소',
+        route: '길찾기', routeStart: '출발지', routeEnd: '도착지', routeStartMark: 'A', routeEndMark: 'B',
+        routeSetStart: '출발지 설정', routeSetEnd: '도착지 설정', routeSwap: '출발지와 도착지 바꾸기', routeClear: '경로 지우기', routeClose: '길찾기 닫기', routeResult: '경로 결과', routeMode: '이동 방법',
+        routeWalk: '도보', routeScooter: '전동보드', routePickStart: '출발지 검색 또는 지도에서 선택', routePickEnd: '도착지 검색 또는 지도에서 선택',
+        routeEstimate: '예시 도로망 · 거리·통행 미검증', routeStraight: '직선 추정 · 연결 경로 없음', routeWalkEnds: '끝 구간 도보·끌고 이동', routeSame: '출발지와 도착지가 같습니다.',
+        routeMinute: n => n + '분', routeDistance: n => n + ' m', routeCafeteria: '동편식당', routeDorm: '행복기숙사',
+        roadEditor: '도로망 편집', roadEditorHelp: '빈 지도를 눌러 노드를 추가하고, 두 노드를 차례로 눌러 연결하세요. 선을 눌러 속성을 편집할 수 있습니다.',
+        roadSummary: (nodes, edges) => '노드 ' + nodes + '개 · 도로 ' + edges + '개',
+        roadSelectedNode: id => '연결 시작: ' + id, roadSelectedEdge: (a, b) => a + ' ↔ ' + b,
+        roadFlat: '평지 ×1', roadSlope: n => '오르막 ×' + n, roadRideAllowed: '전동보드 허용', roadWalkOnly: '도보 전용',
+        roadUndo: '실행 취소', roadExport: 'JSON 복사', roadCopied: 'JSON 복사 완료', roadCopyManual: 'JSON을 선택해 복사하세요.',
         map: '경산캠퍼스 지도', tools: '지도 조작', zoomIn: '확대', zoomOut: '축소', reset: '전체 지도 보기',
         count: (visible, total) => visible === total ? '장소 ' + total + '곳' : visible + ' / ' + total + '곳',
         source: '2025 캠퍼스 지도', motto: '사랑·빛·자유', mapCdn: 'Leaflet을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요.',
@@ -487,6 +975,16 @@
         hall: value => value + ' 号馆', prefix: value => '馆代码 ' + value, floor: value => Number(value) + ' 楼',
         floorCode: value => '楼层代码 ' + value, room: value => value + ' 号教室',
         shortcuts: '常用地点', filters: '地点分类', all: '全部', teaching: '教学楼', library: '图书馆与自习', life: '宿舍与生活设施', landmark: '校园地标',
+        route: '路线', routeStart: '起点', routeEnd: '终点', routeStartMark: '起', routeEndMark: '终',
+        routeSetStart: '设为起点', routeSetEnd: '设为终点', routeSwap: '互换起终点', routeClear: '清空路线', routeClose: '退出路线', routeResult: '路线结果', routeMode: '出行方式',
+        routeWalk: '步行', routeScooter: '平衡车', routePickStart: '搜索起点或在地图选择', routePickEnd: '搜索终点或在地图选择',
+        routeEstimate: '示例路网 · 距离和通行待核实', routeStraight: '直线估算 · 路网未连通', routeWalkEnds: '末端需步行/推车', routeSame: '起点与终点相同。',
+        routeMinute: n => n + ' 分钟', routeDistance: n => n + ' m', routeCafeteria: '东侧食堂', routeDorm: '幸福宿舍',
+        roadEditor: '路网编辑', roadEditorHelp: '点空白地图新增节点，依次点两个节点连边。点路段可编辑通行和坡度。',
+        roadSummary: (nodes, edges) => nodes + ' 个节点 · ' + edges + ' 条路段',
+        roadSelectedNode: id => '连接起点：' + id, roadSelectedEdge: (a, b) => a + ' ↔ ' + b,
+        roadFlat: '平路 ×1', roadSlope: n => '上坡 ×' + n, roadRideAllowed: '允许平衡车', roadWalkOnly: '仅步行',
+        roadUndo: '撤销', roadExport: '复制 JSON', roadCopied: '已复制 JSON', roadCopyManual: '请选择并复制 JSON。',
         map: '庆山校区地图', tools: '地图控制', zoomIn: '放大', zoomOut: '缩小', reset: '回到全图',
         count: (visible, total) => visible === total ? total + ' 个地点' : visible + ' / ' + total + ' 个地点',
         source: '2025 校园地图', motto: '爱·光·自由', mapCdn: 'Leaflet 加载失败。请检查网络后重新打开网页。',
@@ -517,6 +1015,16 @@
         hall: value => 'Building ' + value, prefix: value => 'Building code ' + value, floor: value => 'Floor ' + Number(value),
         floorCode: value => 'Floor code ' + value, room: value => 'Room ' + value,
         shortcuts: 'Quick places', filters: 'Place categories', all: 'All', teaching: 'Academic', library: 'Libraries & study', life: 'Housing & services', landmark: 'Landmarks',
+        route: 'Route', routeStart: 'Start', routeEnd: 'Destination', routeStartMark: 'A', routeEndMark: 'B',
+        routeSetStart: 'Set start', routeSetEnd: 'Set destination', routeSwap: 'Swap endpoints', routeClear: 'Clear route', routeClose: 'Exit route', routeResult: 'Route result', routeMode: 'Travel mode',
+        routeWalk: 'Walk', routeScooter: 'Scooter', routePickStart: 'Search or select a start', routePickEnd: 'Search or select a destination',
+        routeEstimate: 'Sample roads · access unverified', routeStraight: 'Straight-line estimate · no connected route', routeWalkEnds: 'Walk/push at ends', routeSame: 'Start and destination are the same.',
+        routeMinute: n => n + ' min', routeDistance: n => n + ' m', routeCafeteria: 'East Cafeteria', routeDorm: 'Dormitory',
+        roadEditor: 'Road editor', roadEditorHelp: 'Tap the map to add a node. Tap two nodes to connect them; tap an edge to edit its settings.',
+        roadSummary: (nodes, edges) => nodes + ' nodes · ' + edges + ' edges',
+        roadSelectedNode: id => 'Connecting from ' + id, roadSelectedEdge: (a, b) => a + ' ↔ ' + b,
+        roadFlat: 'Flat ×1', roadSlope: n => 'Uphill ×' + n, roadRideAllowed: 'Scooter allowed', roadWalkOnly: 'Walk only',
+        roadUndo: 'Undo', roadExport: 'Copy JSON', roadCopied: 'JSON copied', roadCopyManual: 'Select and copy the JSON.',
         map: 'Gyeongsan campus map', tools: 'Map controls', zoomIn: 'Zoom in', zoomOut: 'Zoom out', reset: 'Fit campus on map',
         count: (visible, total) => visible === total ? total + ' places' : visible + ' / ' + total + ' places',
         source: '2025 campus map', motto: 'Love · Light · Freedom', mapCdn: 'Leaflet could not load. Check your internet connection and reopen the page.',
@@ -551,11 +1059,13 @@
     const $ = id => document.getElementById(id);
     const CATEGORIES = ['all', 'teaching', 'library', 'life', 'landmark'];
     const SHORTCUTS = ['seongsan-hall', 'dodu-square', 'W2-2'];
+    const ROUTE_SHORTCUTS = ['main-gate', 'E1-10', 'E1-9'];
     const PIN_HIT_SIZE = 36;
     const LANGUAGE_INDEX = { ko: 0, zh: 1, en: 2 };
     const STORAGE_PREFIX = 'daegu-campus-2027/';
     const CLOUD = CLOUD_SYNC_ENABLED && Boolean(SUPABASE_URL.trim() && SUPABASE_ANON_KEY.trim());
     const CALIBRATE = new URLSearchParams(location.search).get('calibrate') === '1';
+    const ROAD_EDIT = new URLSearchParams(location.search).get('road-edit') === '1';
     const COMMENTS_LIMIT = 50;
     const COOLDOWN_MS = 5000;
     const SUPABASE_SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js';
@@ -581,6 +1091,20 @@
     let photoSources = [];
     let localPhotoUrls = [];
     let photoListState = '';
+    let routeActive = false;
+    let routeStart = null;
+    let routeEnd = null;
+    let routeTravelMode = 'walk';
+    let routePick = 'start';
+    let routeResult = null;
+    let routeLayer;
+    let roadEditorLayer;
+    let editableRoadNodes = [];
+    let editableRoadEdges = [];
+    let roadEditorNode = null;
+    let roadEditorEdge = null;
+    let roadHistory = [];
+    let roadCopyStatus = '';
     let photoDatabasePromise;
     let uploadInProgress = false;
     let uploadState = null;
@@ -730,6 +1254,9 @@
       }
       updateMapStatus();
       renderForm();
+      renderRouteUI();
+      drawRoute();
+      renderRoadEditorControls();
     }
 
     function renderRules() {
@@ -747,10 +1274,331 @@
       showRoom(room, building);
     }
 
+
+    function routeEndpointName(building) {
+      return building.shortcut?.[LANGUAGE_INDEX[language]] ?? building.name[language];
+    }
+
+    function renderRouteUI() {
+      const disabled = ROAD_EDIT || CALIBRATE || !map;
+      const toggle = $('route-toggle');
+      toggle.hidden = ROAD_EDIT || CALIBRATE;
+      toggle.disabled = disabled;
+      toggle.setAttribute('aria-pressed', String(routeActive));
+      toggle.setAttribute('aria-expanded', String(routeActive));
+      $('route-detail-actions').hidden = disabled;
+      const panel = $('route-panel');
+      panel.classList.toggle('is-open', routeActive);
+      panel.inert = !routeActive;
+      panel.setAttribute('aria-hidden', String(!routeActive));
+
+      for (const [role, building] of [['start', routeStart], ['end', routeEnd]]) {
+        const control = $('route-' + role + '-control');
+        const label = building ? routeEndpointName(building) : t(role === 'start' ? 'routeStart' : 'routeEnd');
+        $('route-' + role + '-label').textContent = label;
+        control.title = label;
+        control.setAttribute('aria-label', t(role === 'start' ? 'routeStart' : 'routeEnd') + ' ' + label);
+        control.setAttribute('aria-pressed', String(routePick === role));
+      }
+      $('route-swap-top').disabled = !routeStart || !routeEnd;
+      $('route-clear').disabled = !routeStart && !routeEnd;
+      query.placeholder = routeActive ? t(routePick === 'start' ? 'routePickStart' : 'routePickEnd') : t('searchPlaceholder');
+      const result = $('route-result');
+      const showResult = routeActive && Boolean(routeResult);
+      result.classList.toggle('is-open', showResult);
+      result.inert = !showResult;
+      result.setAttribute('aria-hidden', String(!showResult));
+      $('stage').classList.toggle('has-route', showResult);
+      result.dataset.mode = routeTravelMode;
+      for (const button of result.querySelectorAll('[data-route-mode]')) {
+        button.setAttribute('aria-pressed', String(button.dataset.routeMode === routeTravelMode));
+      }
+      if (!showResult) return;
+      $('route-mode-icon').textContent = routeTravelMode === 'walk' ? '🚶' : '🛴';
+      $('route-time').textContent = t('routeMinute')(Math.ceil(routeResult.minutes));
+      $('route-distance').textContent = t('routeDistance')(Math.round(routeResult.meters));
+      $('route-from').textContent = routeEndpointName(routeStart);
+      $('route-to').textContent = routeEndpointName(routeEnd);
+      const note = $('route-note');
+      note.textContent = routeResult.same ? t('routeSame') : routeResult.direct ? t('routeStraight') :
+        (routeResult.needsWalking ? t('routeWalkEnds') + ' · ' : '') + t('routeEstimate');
+      note.title = note.textContent;
+    }
+
+    function addRoutePoint(building, role) {
+      if (!building) return;
+      const shape = document.createElement('span');
+      shape.append(element('b', '', t(role === 'start' ? 'routeStartMark' : 'routeEndMark')));
+      const icon = L.divIcon({
+        html: shape, className: 'route-map-point ' + role, iconSize: [36, 36],
+        iconAnchor: role === 'end' ? [18, 32] : [18, 18]
+      });
+      L.marker(latLng(building.yx), { icon, interactive: false, keyboard: false, zIndexOffset: 5200 }).addTo(routeLayer);
+    }
+
+    function fitRoute() {
+      if (!map || !routeResult || routeResult.same) return;
+      const bounds = L.latLngBounds([latLng(routeStart.yx), latLng(routeEnd.yx)]);
+      for (const segment of routeResult.segments) {
+        for (const point of segment.points) bounds.extend(latLng(point));
+      }
+      isFitView = false;
+      map.stop();
+      map.invalidateSize({ pan: false });
+      map.fitBounds(bounds, {
+        paddingTopLeft: [24, 120],
+        paddingBottomRight: [24, 120],
+        animate: !reducedMotion.matches,
+        maxZoom: .6
+      });
+    }
+
+    function drawRoute(shouldFit = false) {
+      if (!routeLayer) return;
+      routeLayer.clearLayers();
+      if (!routeActive) return;
+      const segments = (routeResult?.segments ?? []).filter(segment => segment.points.length > 1 &&
+        segment.points.some(point => roadDistance(point, segment.points[0]) > 0));
+      const baseOptions = { interactive: false, lineCap: 'round', lineJoin: 'round' };
+      for (const segment of segments) {
+        L.polyline(segment.points.map(latLng), { ...baseOptions, color: '#ffffff', weight: 7, opacity: .9 }).addTo(routeLayer);
+      }
+      for (const segment of segments) {
+        const color = segment.mode === 'scooter' ? '#1953a1' : segment.mode === 'estimate' ? '#6e6e73' : '#1f6f4a';
+        L.polyline(segment.points.map(latLng), {
+          ...baseOptions, color, weight: 4, opacity: 1,
+          dashArray: segment.mode === 'access' || segment.mode === 'estimate' ? '3 8' : null
+        }).addTo(routeLayer);
+      }
+      addRoutePoint(routeStart, 'start');
+      if (routeEnd !== routeStart) addRoutePoint(routeEnd, 'end');
+      if (shouldFit && routeResult) fitRoute();
+    }
+
+    function updateRoute(shouldFit = true) {
+      routeResult = routeActive && routeStart && routeEnd ? planRoadRoute(routeStart, routeEnd, routeTravelMode) : null;
+      renderRouteUI();
+      renderShortcuts();
+      updateMarkers();
+      drawRoute(shouldFit);
+    }
+
+    function clearRouteSearch() {
+      clearTimeout(searchTimer);
+      query.value = '';
+      $('clear-search').hidden = true;
+      hideResults();
+      showRoom('', null);
+      query.blur();
+    }
+
+    function setRouteActive(active) {
+      if (active && (!map || CALIBRATE || ROAD_EDIT)) return;
+      routeActive = active;
+      routeStart = null;
+      routeEnd = null;
+      routePick = 'start';
+      if (active) closeBuilding();
+      clearRouteSearch();
+      updateRoute(false);
+    }
+
+    function clearRoute() {
+      routeStart = null;
+      routeEnd = null;
+      routePick = 'start';
+      clearRouteSearch();
+      updateRoute(false);
+    }
+
+    function setRouteEndpoint(role, building) {
+      if (!building || !map || CALIBRATE || ROAD_EDIT) return;
+      if (!routeActive) setRouteActive(true);
+      if (role === 'start') routeStart = building;
+      else routeEnd = building;
+      routePick = !routeStart ? 'start' : 'end';
+      closeBuilding();
+      clearRouteSearch();
+      if (filter !== 'all' && filter !== building.category) {
+        filter = 'all';
+        renderFilters();
+      }
+      updateRoute(true);
+      if (!routeResult && !map.getBounds().contains(latLng(building.yx))) {
+        isFitView = false;
+        map.panTo(latLng(building.yx), { animate: !reducedMotion.matches });
+      }
+    }
+
+    function swapRouteEndpoints() {
+      if (!routeStart || !routeEnd) return;
+      [routeStart, routeEnd] = [routeEnd, routeStart];
+      routePick = 'end';
+      updateRoute(true);
+    }
+
+    function rememberRoadEdit() {
+      roadHistory.push({
+        nodes: editableRoadNodes.map(node => ({ id: node.id, yx: [...node.yx] })),
+        edges: editableRoadEdges.map(edge => ({ ...edge })),
+        node: roadEditorNode,
+        edge: roadEditorEdge
+      });
+      roadCopyStatus = '';
+      $('road-json').hidden = true;
+    }
+
+    function renderRoadEditorControls() {
+      if (!ROAD_EDIT || !roadEditorLayer) return;
+      const current = roadEditorEdge === null ? null : editableRoadEdges[roadEditorEdge];
+      const summary = [t('roadSummary')(editableRoadNodes.length, editableRoadEdges.length)];
+      if (current) summary.push(t('roadSelectedEdge')(current.from, current.to));
+      else if (roadEditorNode) summary.push(t('roadSelectedNode')(roadEditorNode));
+      if (roadCopyStatus) summary.push(t(roadCopyStatus));
+      $('road-editor-status').textContent = summary.join(' · ');
+      const slope = current?.slopeFactor ?? 1;
+      const allowed = current?.scooterAllowed !== false;
+      $('road-slope').textContent = slope === 1 ? t('roadFlat') : t('roadSlope')(slope);
+      $('road-access').textContent = t(allowed ? 'roadRideAllowed' : 'roadWalkOnly');
+      $('road-slope').disabled = !current;
+      $('road-access').disabled = !current;
+      $('road-slope').setAttribute('aria-pressed', String(slope !== 1));
+      $('road-access').setAttribute('aria-pressed', String(allowed));
+      $('road-undo').disabled = !roadHistory.length;
+    }
+
+    function drawRoadEditor() {
+      if (!roadEditorLayer) return;
+      roadEditorLayer.clearLayers();
+      const nodes = new Map(editableRoadNodes.map(node => [node.id, node]));
+      editableRoadEdges.forEach((edge, index) => {
+        const from = nodes.get(edge.from);
+        const to = nodes.get(edge.to);
+        if (!from || !to) return;
+        const walkOnly = edge.scooterAllowed === false;
+        const line = L.polyline([latLng(from.yx), latLng(to.yx)], {
+          color: walkOnly ? '#9c4409' : '#1f6f4a',
+          weight: index === roadEditorEdge ? 7 : 4,
+          opacity: .95, dashArray: walkOnly ? '6 7' : null, bubblingMouseEvents: false
+        }).addTo(roadEditorLayer);
+        line.on('click', () => {
+          roadEditorNode = null;
+          roadEditorEdge = index;
+          roadCopyStatus = '';
+          drawRoadEditor();
+        });
+      });
+      editableRoadNodes.forEach(node => {
+        const icon = L.divIcon({
+          html: element('span', ''),
+          className: 'road-node-marker' + (roadEditorNode === node.id ? ' is-active' : ''),
+          iconSize: [30, 30], iconAnchor: [15, 15]
+        });
+        const marker = L.marker(latLng(node.yx), { icon, zIndexOffset: 4000, title: node.id, autoPanOnFocus: false }).addTo(roadEditorLayer);
+        marker.on('click', () => selectRoadEditorNode(node.id));
+      });
+      renderRoadEditorControls();
+    }
+
+    function addRoadEditorNode(point) {
+      if (!roadEditorLayer || !mapBounds.contains(point)) return;
+      rememberRoadEdit();
+      const ids = new Set(editableRoadNodes.map(node => node.id));
+      let suffix = 1;
+      while (ids.has('r' + suffix)) suffix++;
+      const y = Math.max(0, Math.min(MAP_SIZE.height - 1, Math.round(MAP_SIZE.height - point.lat)));
+      const x = Math.max(0, Math.min(MAP_SIZE.width - 1, Math.round(point.lng)));
+      editableRoadNodes.push({ id: 'r' + suffix, yx: [y, x] });
+      roadEditorNode = null;
+      roadEditorEdge = null;
+      drawRoadEditor();
+    }
+
+    function selectRoadEditorNode(id) {
+      roadCopyStatus = '';
+      if (!roadEditorNode || roadEditorNode === id) {
+        roadEditorNode = roadEditorNode === id ? null : id;
+        roadEditorEdge = null;
+      } else {
+        const from = roadEditorNode;
+        const existing = editableRoadEdges.findIndex(edge =>
+          (edge.from === from && edge.to === id) || (edge.from === id && edge.to === from));
+        if (existing >= 0) roadEditorEdge = existing;
+        else {
+          rememberRoadEdit();
+          editableRoadEdges.push({ from, to: id, slopeFactor: 1, scooterAllowed: true });
+          roadEditorEdge = editableRoadEdges.length - 1;
+        }
+        roadEditorNode = null;
+      }
+      drawRoadEditor();
+    }
+
+    function editRoadEdge(field) {
+      if (roadEditorEdge === null) return;
+      const edge = editableRoadEdges[roadEditorEdge];
+      if (!edge) return;
+      rememberRoadEdit();
+      if (field === 'slope') edge.slopeFactor = (edge.slopeFactor ?? 1) === 1 ? 1.25 : 1;
+      else edge.scooterAllowed = edge.scooterAllowed === false;
+      drawRoadEditor();
+    }
+
+    function undoRoadEdit() {
+      const entry = roadHistory.pop();
+      if (!entry) return;
+      editableRoadNodes = entry.nodes;
+      editableRoadEdges = entry.edges;
+      roadEditorNode = entry.node;
+      roadEditorEdge = entry.edge;
+      roadCopyStatus = '';
+      $('road-json').hidden = true;
+      drawRoadEditor();
+    }
+
+    function roadEditorJSON() {
+      return JSON.stringify({
+        ROAD_NODES: editableRoadNodes,
+        ROAD_EDGES: editableRoadEdges.map(edge => ({
+          from: edge.from, to: edge.to, slopeFactor: edge.slopeFactor ?? 1,
+          scooterAllowed: edge.scooterAllowed !== false
+        }))
+      }, null, 2);
+    }
+
+    async function copyRoadEditorJSON() {
+      const text = roadEditorJSON();
+      const output = $('road-json');
+      output.value = text;
+      try {
+        await navigator.clipboard.writeText(text);
+        output.hidden = true;
+        roadCopyStatus = 'roadCopied';
+      } catch {
+        output.hidden = false;
+        output.focus();
+        output.select();
+        roadCopyStatus = document.execCommand('copy') ? 'roadCopied' : 'roadCopyManual';
+      }
+      renderRoadEditorControls();
+    }
+
+    function initRoadEditor() {
+      if (!ROAD_EDIT || !map) return;
+      editableRoadNodes = ROAD_NODES.map(node => ({ id: node.id, yx: [...node.yx] }));
+      editableRoadEdges = ROAD_EDGES.map(edge => ({ ...edge }));
+      roadEditorLayer = L.layerGroup().addTo(map);
+      $('road-editor').hidden = false;
+      $('map').classList.add('road-editing');
+      drawRoadEditor();
+    }
+
     function renderShortcuts() {
       const group = $('shortcuts');
-      if (!group.children.length) {
-        for (const id of SHORTCUTS) {
+      const ids = routeActive ? ROUTE_SHORTCUTS : SHORTCUTS;
+      if ([...group.children].map(button => button.dataset.place).join() !== ids.join()) {
+        group.replaceChildren();
+        for (const id of ids) {
           const button = element('button', 'shortcut');
           button.type = 'button';
           button.dataset.place = id;
@@ -762,9 +1610,10 @@
       }
       for (const button of group.children) {
         const building = byId.get(button.dataset.place);
-        const label = building.shortcut?.[LANGUAGE_INDEX[language]] ?? building.name[language];
+        const label = routeActive && building.id === 'E1-10' ? t('routeDorm') :
+          routeActive && building.id === 'E1-9' ? t('routeCafeteria') : routeEndpointName(building);
         button.lastElementChild.textContent = label;
-        button.setAttribute('aria-pressed', activeBuilding === building);
+        button.setAttribute('aria-pressed', routeActive ? building === routeStart || building === routeEnd : activeBuilding === building);
       }
     }
 
@@ -848,6 +1697,10 @@
     function selectResult(building, room, trigger = query) {
       clearTimeout(searchTimer);
       hideResults();
+      if (routeActive) {
+        setRouteEndpoint(routePick, building);
+        return;
+      }
       if (!room || bestMatch(searchFor(query.value).matches) !== building) {
         query.value = building.name.ko + (room ? ' ' + room : '');
       }
@@ -943,10 +1796,15 @@
       root.style.display = 'contents';
       const marker = L.marker(latLng(building.yx), { icon, autoPanOnFocus: false });
       marker.on('click', event => {
+        if (ROAD_EDIT) return;
         if (CALIBRATE) {
           const original = event.originalEvent;
           showCoordinates(typeof original?.clientX === 'number' && original.detail !== 0 ?
             map.mouseEventToLatLng(original) : event.latlng);
+          return;
+        }
+        if (routeActive) {
+          setRouteEndpoint(routePick, building);
           return;
         }
         openBuilding(building, marker.getElement());
@@ -955,14 +1813,15 @@
     }
 
     function mobileOverviewPins(places) {
-      if (desktop.matches || CALIBRATE || map.getZoom() >= pinLabelZoom()) return new Set(places);
-      const rank = building => building === activeBuilding ? 3 : SHORTCUTS.includes(building.id) ? 2 : Number(Boolean(building.spotlight));
+      if (desktop.matches || CALIBRATE || ROAD_EDIT || map.getZoom() >= pinLabelZoom()) return new Set(places);
+      const rank = building => building === routeStart || building === routeEnd ? 4 : building === activeBuilding ? 3 :
+        SHORTCUTS.includes(building.id) ? 2 : Number(Boolean(building.spotlight));
       const ordered = [...places].sort((a, b) => rank(b) - rank(a));
       const occupied = [];
       const visible = new Set();
       for (const building of ordered) {
         const point = map.project(latLng(building.yx));
-        if (occupied.some(other => point.distanceTo(other) < PIN_HIT_SIZE - 3)) continue;
+        if (rank(building) !== 4 && occupied.some(other => point.distanceTo(other) < PIN_HIT_SIZE - 3)) continue;
         occupied.push(point);
         visible.add(building);
       }
@@ -973,7 +1832,8 @@
       const visible = BUILDINGS.filter(building => filter === 'all' || filter === building.category);
       $('place-count').textContent = t('count')(visible.length, BUILDINGS.length);
       if (!map) return;
-      const visiblePins = mobileOverviewPins(visible);
+      const visiblePins = mobileOverviewPins(BUILDINGS.filter(building =>
+        visible.includes(building) || building === routeStart || building === routeEnd));
       for (const building of BUILDINGS) {
         const { marker, bubble } = markers.get(building.id);
         if (!visiblePins.has(building)) {
@@ -991,8 +1851,11 @@
         pin.setAttribute('aria-label', label + (building.code ? ' · ' + building.code : ''));
         pin.setAttribute('aria-pressed', String(selected));
         pin.classList.toggle('is-selected', selected);
+        pin.classList.toggle('route-endpoint', routeActive && (building === routeStart || building === routeEnd));
         pin.classList.toggle('spotlight', Boolean(building.spotlight) && (desktop.matches || MOBILE_WIDE_LABELS.has(building.id)));
         marker.setZIndexOffset(selected ? 2500 : building.spotlight ? 200 : 0);
+        marker.setOpacity(ROAD_EDIT ? .3 : routeActive && routeResult && !routeResult.same &&
+          building !== routeStart && building !== routeEnd ? .4 : 1);
       }
     }
 
@@ -1020,10 +1883,11 @@
         zoomControl: false, attributionControl: false, touchZoom: true, trackResize: false
       });
       markerLayer = L.layerGroup().addTo(map);
-      $('map').classList.toggle('calibrating', CALIBRATE);
-      $('calibration').hidden = !CALIBRATE;
+      routeLayer = L.layerGroup().addTo(map);
+      $('map').classList.toggle('calibrating', CALIBRATE && !ROAD_EDIT);
+      $('calibration').hidden = !CALIBRATE || ROAD_EDIT;
       for (const building of BUILDINGS) markers.set(building.id, createMarker(building));
-      fitCampus(true);
+      fitCampus(!ROAD_EDIT);
       overlay = L.imageOverlay(CAMPUS_IMAGE, mapBounds, { alt: t('mapImageAlt') });
       overlay.once('error', () => {
         const embedded = $('embedded-map').textContent.trim();
@@ -1038,7 +1902,8 @@
       });
       map.on('dragstart zoomstart', () => { isFitView = false; });
       map.on('click', event => {
-        if (CALIBRATE) showCoordinates(event.latlng);
+        if (ROAD_EDIT) addRoadEditorNode(event.latlng);
+        else if (CALIBRATE) showCoordinates(event.latlng);
         else hideResults();
       });
       let mapSize = map.getSize();
@@ -1049,11 +1914,13 @@
         mapSize = nextSize;
         map.invalidateSize({ pan: false, debounceMoveend: true });
         if (isFitView) fitCampus(isFilledOverview);
+        else if (widthChanged && routeResult) fitRoute();
         else if (activeBuilding && widthChanged) focusBuilding(activeBuilding);
         updatePinLabels();
         updateMarkers();
       }).observe($('map'));
       desktop.addEventListener('change', updateMarkers);
+      initRoadEditor();
       updateMapStatus();
     }
 
@@ -1612,6 +2479,28 @@
         if (button) setFilter(button.dataset.category);
       });
       $('rules-open').addEventListener('click', () => $('rules-dialog').showModal());
+      $('route-toggle').addEventListener('click', () => setRouteActive(!routeActive));
+      for (const role of ['start', 'end']) {
+        $('route-' + role + '-control').addEventListener('click', () => {
+          routePick = role;
+          renderRouteUI();
+        });
+        $('route-set-' + role).addEventListener('click', () => setRouteEndpoint(role, activeBuilding));
+      }
+      $('route-swap-top').addEventListener('click', swapRouteEndpoints);
+      $('route-swap-mini').addEventListener('click', swapRouteEndpoints);
+      $('route-clear').addEventListener('click', clearRoute);
+      $('route-close').addEventListener('click', () => setRouteActive(false));
+      document.querySelectorAll('[data-route-mode]').forEach(button => {
+        button.addEventListener('click', () => {
+          routeTravelMode = button.dataset.routeMode;
+          updateRoute();
+        });
+      });
+      $('road-slope').addEventListener('click', () => editRoadEdge('slope'));
+      $('road-access').addEventListener('click', () => editRoadEdge('access'));
+      $('road-undo').addEventListener('click', undoRoadEdit);
+      $('road-export').addEventListener('click', copyRoadEditorJSON);
       $('rules-dialog').addEventListener('click', event => {
         if (event.target !== $('rules-dialog')) return;
         const rect = event.target.getBoundingClientRect();
@@ -1675,6 +2564,7 @@
       document.addEventListener('keydown', event => {
         if (event.key !== 'Escape' || $('rules-dialog').open) return;
         if (map && coordinatePopup && map.hasLayer(coordinatePopup)) map.closePopup();
+        else if (routeActive) setRouteActive(false);
         else closeBuilding();
       });
 
