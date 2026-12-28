@@ -249,6 +249,24 @@
     .facility-record .source-links { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 7px; font-size: .72rem; }
     .facility-record .source-links a { color: var(--deep); text-underline-offset: 2px; }
     .facility-record .checked { font-size: .7rem; }
+    .facility-student { margin: 7px 0 10px; }
+    .facility-current { background: var(--pale, #e8f3ec); border-radius: 8px; padding: 9px; color: var(--ink); overflow-wrap: anywhere; }
+    .facility-current strong { color: var(--deep); }
+    .facility-current p, .facility-history p { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .facility-current .checked { color: var(--muted); }
+    .facility-edit-toggle, .facility-refresh { background: white; border: 1px solid var(--line); color: var(--deep); border-radius: 8px; min-height: 38px; font-weight: 700; padding: 6px 10px; }
+    .facility-edit-toggle { width: 100%; margin-top: 8px; }
+    .facility-history { margin-top: 9px; color: var(--muted); }
+    .facility-history summary { cursor: pointer; color: var(--deep); font-weight: 650; min-height: 30px; }
+    .facility-history article { border-top: 1px solid var(--line); padding: 6px 0; }
+    .facility-edit-form { display: grid; gap: 9px; margin: 10px 0 0; padding: 10px; background: #f5f5f7; border-radius: 8px; color: var(--ink); }
+    .facility-edit-form label { display: grid; gap: 4px; font-size: .78rem; font-weight: 650; }
+    .facility-edit-form input, .facility-edit-form textarea, .facility-edit-form select { width: 100%; min-width: 0; padding: 8px; font: inherit; font-size: 16px; font-weight: 400; color: var(--ink); border: 1px solid var(--line); border-radius: 7px; background: white; }
+    .facility-edit-form textarea { resize: vertical; min-height: 62px; }
+    .facility-edit-form button { border: 0; border-radius: 8px; min-height: 44px; padding: 8px; background: var(--green); color: white; font-weight: 700; }
+    .facility-edit-form button:disabled { opacity: .55; }
+    .facility-edit-form .facility-editor-help { margin: 0; font-size: .74rem; color: var(--muted); }
+    .facility-edit-status { margin: 4px 0; color: var(--deep); font-size: .76rem; }
     .result .facility-match { color: var(--deep); }
     .map-pin.facility-match .pin-dot { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--pin); }
     .map-pin.facility-match .pin-label { display: flex; }
@@ -680,67 +698,67 @@
     const naverFacilitySource = query => ({ label: ['네이버지도 매장 정보','Naver 地图商家信息','Naver Map business listing'], url: 'https://map.naver.com/p/search/' + encodeURIComponent(query) });
     const CAMPUS_FACILITIES = {
       'W2-4': [
-        { type: 'printer', status: 'reference', name: ['웅지관 복사실','雄志馆复印室','Ungji Hall copy room'], location: ['2층','2楼','2F'],
+        { id: 'W2-4-copy', type: 'printer', status: 'reference', name: ['웅지관 복사실','雄志馆复印室','Ungji Hall copy room'], location: ['2층','2楼','2F'],
           schedules: [{ label: 'archived', monFri: '08:30–19:00', sat: '-', sun: '-' }],
           note: ['2018년 학교 등록 정보이며 현재 운영 여부와 시간은 현장 확인이 필요합니다.','校方2018年登记资料，当前营业状态和时段待现场核实。','Listed by the university in 2018; current operation and hours need confirmation.'], sources: [oldDirectorySource('501084')] },
-        { type: 'cafeteria', name: ['웅지관 학생식당','雄志馆学生食堂','Ungji Hall student cafeteria'], location: ['1층','1楼','1F'],
+        { id: 'W2-4-cafeteria', type: 'cafeteria', name: ['웅지관 학생식당','雄志馆学生食堂','Ungji Hall student cafeteria'], location: ['1층','1楼','1F'],
           schedules: [{ label: 'published', monFri: '08:00–19:00', sat: '10:00–14:00' }],
           note: ['한식뷔페는 평일 11:00–14:00, 토요일 미운영 (소진 시 조기마감).','韩式自助餐工作日11:00–14:00，周六停供，售完可能提前结束。','Korean buffet weekdays 11:00–14:00; unavailable Saturday, may end early.'], sources: [FACILITY_SOURCES.dining] }
       ],
       'W2-2': [
-        { type: 'printer', status: 'reference', name: ['창파도서관 복사실','昌波图书馆复印室','Changpa Library copy room'], location: ['중앙도서관 1층 (기존 목록)','中央图书馆1楼（旧目录）','Central Library 1F (older listing)'],
+        { id: 'W2-2-copy', type: 'printer', status: 'reference', name: ['창파도서관 복사실','昌波图书馆复印室','Changpa Library copy room'], location: ['중앙도서관 1층 (기존 목록)','中央图书馆1楼（旧目录）','Central Library 1F (older listing)'],
           schedules: [], note: ['2018년 편의시설 목록에 등록되어 있으나 현재 운영 여부와 시간은 확인되지 않았습니다.','2018年校方目录有登记，当前是否仍营业及时间待核实。','Listed in the 2018 directory; current service and hours are unconfirmed.'], sources: [FACILITY_SOURCES.directory] }
       ],
       'E2-1': [
-        { type: 'printer', status: 'reference', name: ['경상대 무인 복사실','经营学院自助复印室','Business College self-service copy room'], location: ['경상대학 1층 · 경영1관 위치 참고','旧称经商学院1楼 · 经营1馆位置参考','Former Business College building 1F; E2-1 reference'],
+        { id: 'E2-1-copy', type: 'printer', status: 'reference', name: ['경상대 무인 복사실','经营学院自助复印室','Business College self-service copy room'], location: ['경상대학 1층 · 경영1관 위치 참고','旧称经商学院1楼 · 经营1馆位置参考','Former Business College building 1F; E2-1 reference'],
           schedules: [{ label: 'archived', monFri: '08:30–17:30', sat: '-', sun: '-' }],
           note: ['2018년 학교 등록 정보입니다. 현재 건물 번호와 운영 여부를 확인하세요.','校方2018年登记，E2-1为位置参考，具体馆号和现况待确认。','2018 university listing; confirm current hall number and operation.'], sources: [oldDirectorySource('501087')] }
       ],
       'E1-9': [
-        { type: 'cafeteria', name: ['동편복지관 학생식당','东侧福利馆学生食堂','East Welfare Hall student cafeteria'], location: ['1층','1楼','1F'],
+        { id: 'E1-9-cafeteria', type: 'cafeteria', name: ['동편복지관 학생식당','东侧福利馆学生食堂','East Welfare Hall student cafeteria'], location: ['1층','1楼','1F'],
           schedules: [{ label: 'semester', monFri: '08:00–19:30', sat: '11:00–14:00' }, { label: 'seasonal', monFri: '08:30–19:00', sat: '11:00–14:00' }], sources: [FACILITY_SOURCES.dining] },
-        { type: 'cafeteria', aliases: ['안다미로','Andamiro'], name: ['동편복지관 교직원식당 안다미로','东侧福利馆教职工食堂 Andamiro','East Welfare Hall staff cafeteria (Andamiro)'], location: ['2층','2楼','2F'],
+        { id: 'E1-9-andamiro', type: 'cafeteria', aliases: ['안다미로','Andamiro'], name: ['동편복지관 교직원식당 안다미로','东侧福利馆教职工食堂 Andamiro','East Welfare Hall staff cafeteria (Andamiro)'], location: ['2층','2楼','2F'],
           schedules: [{ label: 'published', general: '11:30–18:30' }],
           note: ['별도 식사 시간: 조식 08:30–11:00, 중식 11:30–14:00. 이용 대상과 요일은 학교 안내 확인.','校方另列早餐08:30–11:00、午餐11:30–14:00。学生用餐资格及开放日期请确认。','The guide separately lists breakfast 08:30–11:00 and lunch 11:30–14:00. Confirm eligibility and operating days.'], sources: [FACILITY_SOURCES.dining] },
-        { type: 'convenience', aliases: ['이마트24','emart24'], name: ['이마트24 대구대복지관점','emart24 大邱大福利馆店','emart24 DU Welfare Hall'], location: ['1층','1楼','1F'],
+        { id: 'E1-9-emart24', type: 'convenience', aliases: ['이마트24','emart24'], name: ['이마트24 대구대복지관점','emart24 大邱大福利馆店','emart24 DU Welfare Hall'], location: ['1층','1楼','1F'],
           schedules: [{ label: 'mapHours', monFri: '08:00–22:00', sat: '08:00–22:00', sun: '08:00–22:00' }],
           note: ['네이버 매장 정보 기준 매일 운영.','Naver 商家信息标注每日营业。','The Naver listing shows daily hours.'], sources: [FACILITY_SOURCES.history, naverFacilitySource('이마트24 대구대복지관점')] },
-        { type: 'printer', status: 'reference', name: ['동편복지관 복사실','东侧福利馆复印室','East Welfare Hall copy room'], location: ['동편복지관 내부 · 층 확인 필요','东侧福利馆内 · 楼层待确认','Inside East Welfare Hall; floor unconfirmed'],
+        { id: 'E1-9-copy', type: 'printer', status: 'reference', name: ['동편복지관 복사실','东侧福利馆复印室','East Welfare Hall copy room'], location: ['동편복지관 내부 · 층 확인 필요','东侧福利馆内 · 楼层待确认','Inside East Welfare Hall; floor unconfirmed'],
           schedules: [], note: ['2018년 학교 목록은 2층으로 표기했으며 다른 공개 자료에는 1층으로 표시됩니다. 현재 운영과 위치를 현장 확인해야 합니다.','2018年校方目录记为2楼，其他公开资料标为1楼。楼层及当前服务状态需现场核实。','2018 university directory lists 2F, while another public description lists 1F. Verify floor and current service on site.'], sources: [FACILITY_SOURCES.directory, { label: ['시설 설명 참고','设施资料参考','Facility description'], url: 'https://www.namu.moe/w/%EB%8C%80%EA%B5%AC%EB%8C%80%ED%95%99%EA%B5%90/%EB%B3%B5%EC%A7%80%EC%8B%9C%EC%84%A4' }] }
       ],
       'E1-10': [
-        { type: 'convenience', aliases: ['이마트24','emart24'], name: ['이마트24 R대구대기숙사점','emart24 R 大邱大宿舍店','emart24 R DU Residence'], location: ['정문 버스정류장 옆, 행복기숙사 편의시설동','正门公交站旁，幸福宿舍配套设施楼','Residence amenities building next to main-gate bus stop'],
+        { id: 'E1-10-emart24', type: 'convenience', aliases: ['이마트24','emart24'], name: ['이마트24 R대구대기숙사점','emart24 R 大邱大宿舍店','emart24 R DU Residence'], location: ['정문 버스정류장 옆, 행복기숙사 편의시설동','正门公交站旁，幸福宿舍配套设施楼','Residence amenities building next to main-gate bus stop'],
           schedules: [{ label: 'mapHours', monFri: '00:00–24:00', sat: '00:00–24:00', sun: '00:00–24:00' }],
           note: ['00:00–08:00 무인 운영.','00:00–08:00 无人值守模式。','Unstaffed operation 00:00–08:00.'], sources: [FACILITY_SOURCES.history, naverFacilitySource('이마트24 R대구대기숙사점')] },
-        { type: 'microwave', name: ['라이트하우스 공용 조리실 전자레인지','灯塔宿舍公共厨房微波炉','Lighthouse residence kitchen microwave'], location: ['기숙사 공용 조리·휴게 공간','宿舍公共厨房及休息区','Residence common kitchen / lounge'],
+        { id: 'E1-10-microwave', type: 'microwave', name: ['라이트하우스 공용 조리실 전자레인지','灯塔宿舍公共厨房微波炉','Lighthouse residence kitchen microwave'], location: ['기숙사 공용 조리·휴게 공간','宿舍公共厨房及休息区','Residence common kitchen / lounge'],
           schedules: [{ label: 'published', monFri: '06:00–24:00', sat: '06:00–24:00', sun: '06:00–24:00' }],
           note: ['공식 시설 사진과 2026년 조리실 규정 확인. 기숙사생 전용, 정확한 층은 안내실 문의.','官方设施照片及2026年厨房公告可核对。仅住宿生使用，具体楼层请询问宿舍管理室。','Official facilities photos and 2026 kitchen notice. Residents only; ask the residence desk for the floor.'], sources: [FACILITY_SOURCES.lighthouse, FACILITY_SOURCES.kitchen, FACILITY_SOURCES.dormAccess] },
-        { type: 'cafeteria', aliases: ['스텔라','Stella'], name: ['스텔라 푸드코트','Stella 美食广场','Stella Food Court'], location: ['행복기숙사 편의시설동 2층','幸福宿舍配套设施楼2楼','Residence amenities building 2F'],
+        { id: 'E1-10-stella', type: 'cafeteria', aliases: ['스텔라','Stella'], name: ['스텔라 푸드코트','Stella 美食广场','Stella Food Court'], location: ['행복기숙사 편의시설동 2층','幸福宿舍配套设施楼2楼','Residence amenities building 2F'],
           schedules: [], note: ['네이버에 2026-12-27~2027-01-02 휴무로 표시. 평상시 운영시간 미확인.','Naver 标注2026-12-27至2027-01-02休息。常规营业时间暂未核实。','Naver lists closure Dec 27, 2026–Jan 2, 2027. Regular hours are unconfirmed.'], sources: [FACILITY_SOURCES.history, naverFacilitySource('대구대학교 스텔라 식당')] }
       ],
       'biho-residence': [
-        { type: 'cafeteria', aliases: ['다올','Daol'], name: ['다올 학생식당','다올（Daol）学生食堂','Daol student cafeteria'], location: ['커뮤니티하우스(후생관) 2층','Community House（后生馆）2楼','Community House (welfare building) 2F'],
+        { id: 'biho-daol', type: 'cafeteria', aliases: ['다올','Daol'], name: ['다올 학생식당','다올（Daol）学生食堂','Daol student cafeteria'], location: ['커뮤니티하우스(후생관) 2층','Community House（后生馆）2楼','Community House (welfare building) 2F'],
           schedules: [{ label: 'semester', monFri: '08:05–18:40', sat: '11:00–18:40', sun: '11:00–18:40' },
             { label: 'vacation', monFri: '11:00–18:30', sat: '-', sun: '-', note: ['금요일 14:00 종료','周五14:00结束','Friday closes 14:00'] }],
           note: ['생활관의 상세 공지를 우선 적용. 명절 휴무, 운영시간 변동 가능.','以宿舍详细指南为准，春节和中秋休息，时间可能调整。','Residence guide used for the detailed hours; closed on major Korean holidays, hours may change.'], sources: [FACILITY_SOURCES.dormDining] },
-        { type: 'convenience', aliases: ['CU','씨유'], name: ['CU 대구대비호생활관점','CU 大邱大比虎生活馆店','CU Biho Residence'], location: ['커뮤니티하우스(후생관) · 학교 안내 2층','Community House（后生馆）· 校方标注2楼','Community House; university lists 2F'],
+        { id: 'biho-cu', type: 'convenience', aliases: ['CU','씨유'], name: ['CU 대구대비호생활관점','CU 大邱大比虎生活馆店','CU Biho Residence'], location: ['커뮤니티하우스(후생관) · 학교 안내 2층','Community House（后生馆）· 校方标注2楼','Community House; university lists 2F'],
           schedules: [{ label: 'semester', monFri: '07:30–24:00', sat: '09:00–24:00', sun: '09:00–24:00' },
             { label: 'vacation', monFri: '09:30–18:30', sat: '-', sun: '-', note: ['금요일 17:30 종료','周五17:30结束','Friday closes 17:30'] }],
           note: ['네이버는 1층으로 표시하고 2026-12-28~31 10:00–18:00, 2027-01-01 휴무로 안내합니다. 층과 방학 시간은 현장 확인.','Naver 楼层标为1楼，并显示12月28–31日10:00–18:00、2027年1月1日休息。楼层和实际假期时间请现场确认。','Naver lists 1F and Dec 28–31 hours 10:00–18:00, closed Jan 1, 2027. Confirm floor and holiday hours locally.'], sources: [FACILITY_SOURCES.dormDining, naverFacilitySource('CU 대구대비호생활관점')] },
-        { type: 'microwave', name: ['신애5호관 공용 전자레인지','新爱5号馆公共微波炉','Shinae 5 residence microwave'], location: ['비호생활관 신애5호관 공용 조리·휴게 공간','比虎生活馆新爱5号馆公共厨房／休息区','Biho Residence Shinae 5 common kitchen / lounge'],
+        { id: 'biho-microwave', type: 'microwave', name: ['신애5호관 공용 전자레인지','新爱5号馆公共微波炉','Shinae 5 residence microwave'], location: ['비호생활관 신애5호관 공용 조리·휴게 공간','比虎生活馆新爱5号馆公共厨房／休息区','Biho Residence Shinae 5 common kitchen / lounge'],
           schedules: [{ label: 'published', monFri: '06:00–24:00', sat: '06:00–24:00', sun: '06:00–24:00' }],
           note: ['공식 시설 사진에서 전자레인지 확인. 기숙사생 전용, 해당 층은 관리실 문의.','官方设施照片可见微波炉。仅住宿生使用，具体楼层请询问管理室。','Microwaves visible in official photos. Residents only; ask the residence desk for the floor.'], sources: [FACILITY_SOURCES.dormPhotos, FACILITY_SOURCES.kitchen, FACILITY_SOURCES.dormAccess] }
       ],
       'hyangto-residence': [
-        { type: 'convenience', aliases: ['세븐일레븐','7-Eleven'], name: ['세븐일레븐 대구대기숙사점','7-Eleven 大邱大宿舍店','7-Eleven DU Residence'], location: ['신애·입지6호관(구 향토생활관) 지하 1층','新爱／立志6号馆（旧乡土生活馆）地下1楼','Shinae / Ipji 6 (former Hyangto Residence) B1'],
+        { id: 'hyangto-7eleven', type: 'convenience', aliases: ['세븐일레븐','7-Eleven'], name: ['세븐일레븐 대구대기숙사점','7-Eleven 大邱大宿舍店','7-Eleven DU Residence'], location: ['신애·입지6호관(구 향토생활관) 지하 1층','新爱／立志6号馆（旧乡土生活馆）地下1楼','Shinae / Ipji 6 (former Hyangto Residence) B1'],
           schedules: [{ label: 'semester', monFri: '09:00–01:00', sat: '09:30–00:00', sun: '09:30–00:00' }],
           note: ['방학 운영시간은 학교 페이지에 미기재. 01:00은 다음 날입니다.','校方未公布假期时段，01:00为次日凌晨。','Vacation hours are not published. 01:00 is the following day.'], sources: [FACILITY_SOURCES.dormDining, naverFacilitySource('세븐일레븐 대구대기숙사점')] },
-        { type: 'microwave', name: ['향토생활관 공용 전자레인지','乡土生活馆公共微波炉','Hyangto Residence kitchen microwave'], location: ['입지6·신애6호관 공용 조리 공간','立志6／新爱6号馆公共厨房','Ipji 6 / Shinae 6 common kitchen'],
+        { id: 'hyangto-microwave', type: 'microwave', name: ['향토생활관 공용 전자레인지','乡土生活馆公共微波炉','Hyangto Residence kitchen microwave'], location: ['입지6·신애6호관 공용 조리 공간','立志6／新爱6号馆公共厨房','Ipji 6 / Shinae 6 common kitchen'],
           schedules: [{ label: 'published', monFri: '06:00–24:00', sat: '06:00–24:00', sun: '06:00–24:00' }],
           note: ['공식 사진과 조리실 공지 확인. 기숙사생 전용, 정확한 층은 관리실 문의.','官方照片和厨房公告可核对。仅住宿生使用，具体楼层请询问管理室。','Official photo and kitchen notice. Residents only; ask the residence desk for the floor.'], sources: [FACILITY_SOURCES.dormPhotos, FACILITY_SOURCES.kitchen, FACILITY_SOURCES.dormAccess] }
       ],
       'E3-5': [
-        { type: 'convenience', aliases: ['DG마트','DG Mart'], name: ['DG마트','DG Mart 工学院商店','DG Mart engineering shop'], location: ['IT·공과대학 본부동 2층','IT／工学院本部楼2楼','IT / Engineering main building 2F'],
+        { id: 'E3-5-dgmart', type: 'convenience', aliases: ['DG마트','DG Mart'], name: ['DG마트','DG Mart 工学院商店','DG Mart engineering shop'], location: ['IT·공과대학 본부동 2층','IT／工学院本部楼2楼','IT / Engineering main building 2F'],
           schedules: [{ label: 'archived', monFri: '08:00–19:00', sat: '-', sun: '-', note: ['금요일 18:00 종료','周五18:00结束','Friday closes 18:00'] }],
           note: ['2025년 11월 학교 시설 목록에 있으며 시간은 2018년 상세 자료입니다. 현재 운영시간은 확인이 필요합니다.','校方2025年11月设施名单仍有登记；营业时间来自2018年详情，当前时段待核实。','Listed in the university’s Nov 2025 facility list; hours are from the 2018 entry and need confirmation.'], sources: [FACILITY_SOURCES.history, oldDirectorySource('500782')] }
       ]
@@ -1199,6 +1217,7 @@
         facilityTitle: '편의시설 및 운영시간', facilityHours: '운영시간', facilityPending: '추후 입력', weekday: '평일', saturday: '토요일', sunday: '일요일', facilityUnion: (n, multiple) => '선택 시설 ' + n + '곳' + (multiple ? ' · 합집합' : ''),
         facilityPublished: '공식 안내', facilitySemester: '학기 중', facilityVacation: '방학', facilitySeasonal: '계절학기', facilityArchived: '2018년 등록 시간 · 현황 미확인', facilityMapHours: '네이버 매장 안내', facilityClosed: '휴무', facilityUnknown: '미공개 / 확인 필요', facilityChecked: date => '자료 확인 ' + date,
         facilityReference: '기존 목록 · 현황 확인 필요',
+        facilityStudent: '학생 현장 제보', facilityLatest: '최신 현장 정보', facilityEdit: '현장 정보 추가·수정', facilityCancelEdit: '입력 닫기', facilityOriginal: '기존 공개 자료', facilityHistory: '최근 제보 기록', facilityNoUpdates: '아직 현장 제보가 없습니다.', facilityLocation: '위치·층', facilityNote: '추가 정보', facilityObserved: '현장 확인 날짜', facilityScope: '운영시간 적용 기간', facilityRegular: '평상시', facilityTemporary: '특정 날짜·임시', facilityHoursHint: '예: 평일 09:00–18:00, 토·일 휴무', facilityLocationHint: '예: 2층 동쪽 출입구 옆', facilityNoteHint: '예: 결제 방법, 이용 제한, 공지 사진 내용', facilityEditorHelp: '현장에서 확인한 항목만 입력하세요. 한 항목 이상 입력하면 공개 제보로 저장됩니다.', facilitySave: '현장 정보 공유', facilitySaved: '현장 정보가 저장되었습니다.', facilityRefresh: '다시 불러오기', facilityUpdateLoading: '현장 정보 불러오는 중…', facilityUpdateError: '현장 정보에 연결하지 못했습니다.', facilityUpdateSendError: '저장하지 못했습니다. 다시 시도하세요.', facilityEmptyUpdate: '운영시간, 위치 또는 추가 정보 중 하나를 입력하세요.', facilityStudentShared: '학생 제보 · 기기 간 공유', facilityStudentLocal: '학생 제보 · 이 기기에 저장',
         aliasUnmapped: '이 약칭의 정확한 건물 번호를 확인하지 못했습니다. 관련 건물을 선택하세요.',
         routeMinute: n => n + '분', routeDistance: n => n + ' m', routeCafeteria: '동편식당', routeDorm: '행복기숙사',
         roadEditor: '도로망 편집', roadEditorHelp: '빈 지도를 눌러 노드를 추가하고, 두 노드를 차례로 눌러 연결하세요. 선을 눌러 속성을 편집할 수 있습니다.',
@@ -1249,6 +1268,7 @@
         facilityTitle: '设施与营业时间', facilityHours: '营业时间', facilityPending: '待补充', weekday: '工作日', saturday: '周六', sunday: '周日', facilityUnion: (n, multiple) => '筛选 ' + n + ' 个点' + (multiple ? ' · 并集' : ''),
         facilityPublished: '校方公布', facilitySemester: '学期中', facilityVacation: '假期', facilitySeasonal: '季节学期', facilityArchived: '2018年登记时间 · 现况待核实', facilityMapHours: 'Naver 商家公布', facilityClosed: '休息', facilityUnknown: '未公布／待核实', facilityChecked: date => '资料核对 ' + date,
         facilityReference: '旧目录 · 现况待核实',
+        facilityStudent: '学生现场补充', facilityLatest: '最新现场信息', facilityEdit: '现场补充／更正', facilityCancelEdit: '收起填写', facilityOriginal: '原公开资料', facilityHistory: '近期提交记录', facilityNoUpdates: '暂无学生现场补充。', facilityLocation: '位置／楼层', facilityNote: '补充说明', facilityObserved: '现场核实日期', facilityScope: '营业时间适用时段', facilityRegular: '平时', facilityTemporary: '特定日期／临时', facilityHoursHint: '例如：工作日 09:00–18:00，周末休息', facilityLocationHint: '例如：2楼东侧入口旁', facilityNoteHint: '例如：支付方式、使用限制、公告内容', facilityEditorHelp: '填写现场已经确认的内容，至少填一项。提交后将公开显示。', facilitySave: '发布现场信息', facilitySaved: '现场信息已保存。', facilityRefresh: '重新加载', facilityUpdateLoading: '正在加载现场信息…', facilityUpdateError: '现场信息连接失败。', facilityUpdateSendError: '保存失败，请重试。', facilityEmptyUpdate: '请至少填写营业时间、位置或补充说明中的一项。', facilityStudentShared: '学生补充 · 跨设备共享', facilityStudentLocal: '学生补充 · 本机保存',
         aliasUnmapped: '该简称暂无已核实的对应馆号，请从相关楼栋中选择。',
         routeMinute: n => n + ' 分钟', routeDistance: n => n + ' m', routeCafeteria: '东侧食堂', routeDorm: '幸福宿舍',
         roadEditor: '路网编辑', roadEditorHelp: '点空白地图新增节点，依次点两个节点连边。点路段可编辑通行和坡度。',
@@ -1298,6 +1318,7 @@
         facilityTitle: 'Facilities & hours', facilityHours: 'Opening hours', facilityPending: 'To be added', weekday: 'Weekdays', saturday: 'Saturday', sunday: 'Sunday', facilityUnion: (n, multiple) => n + ' matching places' + (multiple ? ' · union' : ''),
         facilityPublished: 'University listing', facilitySemester: 'During semester', facilityVacation: 'Vacation', facilitySeasonal: 'Seasonal classes', facilityArchived: '2018 listed hours · current status unconfirmed', facilityMapHours: 'Naver business hours', facilityClosed: 'Closed', facilityUnknown: 'Unpublished / unconfirmed', facilityChecked: date => 'Source checked ' + date,
         facilityReference: 'Older listing · verify current status',
+        facilityStudent: 'Student field update', facilityLatest: 'Latest field information', facilityEdit: 'Add or correct information', facilityCancelEdit: 'Close form', facilityOriginal: 'Original public sources', facilityHistory: 'Recent submissions', facilityNoUpdates: 'No student updates yet.', facilityLocation: 'Location / floor', facilityNote: 'Additional information', facilityObserved: 'Date verified on site', facilityScope: 'Hours apply during', facilityRegular: 'Regular hours', facilityTemporary: 'Specific date / temporary', facilityHoursHint: 'e.g. weekdays 09:00–18:00, weekends closed', facilityLocationHint: 'e.g. 2F, next to the east entrance', facilityNoteHint: 'e.g. payment, access rules, notice details', facilityEditorHelp: 'Enter only details verified on site. Fill in at least one item. Submissions are public.', facilitySave: 'Share field information', facilitySaved: 'Field information saved.', facilityRefresh: 'Reload', facilityUpdateLoading: 'Loading field information…', facilityUpdateError: 'Could not load field information.', facilityUpdateSendError: 'Save failed. Please try again.', facilityEmptyUpdate: 'Enter opening hours, location or additional information.', facilityStudentShared: 'Student updates · shared across devices', facilityStudentLocal: 'Student updates · stored on this device',
         aliasUnmapped: 'This abbreviation has no confirmed hall number. Choose from the related buildings.',
         routeMinute: n => n + ' min', routeDistance: n => n + ' m', routeCafeteria: 'East Cafeteria', routeDorm: 'Dormitory',
         roadEditor: 'Road editor', roadEditorHelp: 'Tap the map to add a node. Tap two nodes to connect them; tap an edge to edit its settings.',
@@ -1377,6 +1398,18 @@
     let filter = 'all';
     let activeBuilding = null;
     let activeFacilityRecords = [];
+    const FACILITY_HISTORY_LIMIT = 5;
+    const facilityDrafts = new Map();
+    const facilityEditors = new Set();
+    const facilitySending = new Set();
+    const facilityFormStates = new Map();
+    let facilityCurrent = [];
+    let facilityHistory = new Map();
+    let facilityUpdateState = '';
+    let facilityUpdateRequest = 0;
+    let facilityUpdateSession = 0;
+    let facilityUpdateChannel;
+    let facilityRefreshTimer;
     let photoIndex = 0;
     let photoRequest = 0;
     let photoListRequest = 0;
@@ -2604,6 +2637,7 @@
       if (!same) {
         void loadPhotoList(building);
         openComments();
+        openFacilityUpdates(building);
       }
       if (matchingRecords.length) {
         setSheetExpanded(true);
@@ -2626,6 +2660,7 @@
       resetPhotoGallery();
       ++commentsRequest;
       stopRealtime();
+      stopFacilityUpdates();
       $('stage').classList.remove('has-sheet');
       $('sheet').classList.remove('is-open');
       $('sheet').inert = true;
@@ -2681,6 +2716,7 @@
       for (const record of ordered) {
         const card = element('article', 'facility-record');
         card.dataset.facilityType = record.type;
+        card.dataset.facilityId = record.id;
         card.append(element('h4', '', record.name[LANGUAGE_INDEX[language]]));
         if (record.status === 'reference') card.append(element('p', 'checked', t('facilityReference')));
         if (language !== 'ko') {
@@ -2688,6 +2724,12 @@
           koreanName.lang = 'ko';
           card.append(koreanName);
         }
+        const student = element('section', 'facility-student');
+        student.append(element('div', 'facility-current'));
+        const editor = element('div', 'facility-editor');
+        student.append(editor);
+        renderFacilityEditor(record, editor);
+        card.append(student, element('p', 'checked', t('facilityOriginal')));
         card.append(element('p', 'location', record.location[LANGUAGE_INDEX[language]]));
         if (!record.schedules.length) card.append(element('p', 'schedule', t('facilityHours') + ' · ' + t('facilityUnknown')));
         for (const schedule of record.schedules) {
@@ -2710,8 +2752,259 @@
           links.append(link);
         }
         card.append(links, element('p', 'checked', t('facilityChecked')(FACILITY_CHECKED_AT)));
+        const history = element('details', 'facility-history');
+        card.append(history);
         list.append(card);
       }
+      renderFacilityUpdatePanels(building);
+    }
+
+    const FACILITY_SCOPE_LABELS = {
+      regular: 'facilityRegular', semester: 'facilitySemester', vacation: 'facilityVacation',
+      seasonal: 'facilitySeasonal', temporary: 'facilityTemporary'
+    };
+
+    function campusToday() {
+      return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
+    }
+
+    function localFacilityReports(id) {
+      try {
+        const rows = JSON.parse(readStorage('facility-updates/' + id) || '[]');
+        return Array.isArray(rows) ? rows : [];
+      } catch { return []; }
+    }
+
+    function sortFacilityReports(rows) {
+      return [...rows].sort((a, b) => b.observed_on.localeCompare(a.observed_on) || b.created_at.localeCompare(a.created_at) || String(b.id).localeCompare(String(a.id)));
+    }
+
+    function currentFacilityFields(rows) {
+      const fields = new Map();
+      for (const row of sortFacilityReports(rows)) {
+        for (const [field, value] of [['hours:' + row.scope, row.hours], ['location', row.location], ['note', row.note]]) {
+          const key = row.facility_id + '/' + field;
+          if (value?.trim() && !fields.has(key)) fields.set(key, { ...row, field, value });
+        }
+      }
+      return [...fields.values()];
+    }
+
+    function facilityFieldLabel(field) {
+      if (field.startsWith('hours:')) return t('facilityHours') + ' · ' + t(FACILITY_SCOPE_LABELS[field.slice(6)]);
+      return t(field === 'location' ? 'facilityLocation' : 'facilityNote');
+    }
+
+    function facilityObservationMeta(row) {
+      return t('facilityObserved') + ' ' + row.observed_on + ' · ' + (row.nickname || t('anonymous'));
+    }
+
+    function renderFacilityUpdatePanels(building) {
+      if (activeBuilding !== building) return;
+      for (const card of $('facility-records').querySelectorAll('[data-facility-id]')) {
+        const id = card.dataset.facilityId;
+        const panel = card.querySelector('.facility-current');
+        const current = facilityCurrent.filter(row => row.facility_id === id);
+        const rows = facilityHistory.get(id) ?? [];
+        panel.replaceChildren(element('strong', '', t(current.length ? 'facilityLatest' : 'facilityStudent')),
+          element('p', 'checked', t(CLOUD ? 'facilityStudentShared' : 'facilityStudentLocal')));
+        for (const field of [...Object.keys(FACILITY_SCOPE_LABELS).map(scope => 'hours:' + scope), 'location', 'note']) {
+          const row = current.find(item => item.field === field);
+          if (!row) continue;
+          const line = element('p');
+          line.append(element('strong', '', facilityFieldLabel(field)), ' · ', row.value);
+          panel.append(line, element('p', 'checked', facilityObservationMeta(row)));
+        }
+        if (facilityUpdateState) {
+          panel.append(element('p', 'checked', t(facilityUpdateState)));
+          if (facilityUpdateState === 'facilityUpdateError') {
+            const retry = element('button', 'facility-refresh', t('facilityRefresh'));
+            retry.type = 'button';
+            retry.addEventListener('click', () => void loadFacilityUpdates(building));
+            panel.append(retry);
+          }
+        } else if (!current.length) panel.append(element('p', 'checked', t('facilityNoUpdates')));
+        const history = card.querySelector('.facility-history');
+        history.hidden = !rows.length;
+        history.replaceChildren(element('summary', '', t('facilityHistory') + ' (' + rows.length + ')'));
+        for (const row of rows) {
+          const item = element('article');
+          item.append(element('p', 'checked', facilityObservationMeta(row)));
+          for (const [field, value] of [['hours:' + row.scope, row.hours], ['location', row.location], ['note', row.note]]) {
+            if (value) item.append(element('p', '', facilityFieldLabel(field) + ' · ' + value));
+          }
+          history.append(item);
+        }
+      }
+    }
+
+    function facilityDraft(id) {
+      if (!facilityDrafts.has(id)) facilityDrafts.set(id, { observed_on: campusToday(), nickname: '', scope: 'regular', hours: '', location: '', note: '' });
+      return facilityDrafts.get(id);
+    }
+
+    function renderFacilityEditor(record, container) {
+      const id = record.id;
+      const open = facilityEditors.has(id);
+      container.replaceChildren();
+      const toggle = element('button', 'facility-edit-toggle', t(open ? 'facilityCancelEdit' : 'facilityEdit'));
+      toggle.type = 'button';
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.addEventListener('click', () => {
+        if (open) facilityEditors.delete(id); else facilityEditors.add(id);
+        renderFacilityEditor(record, container);
+      });
+      container.append(toggle);
+      const status = element('p', 'facility-edit-status');
+      status.setAttribute('role', 'status');
+      status.textContent = facilityFormStates.has(id) ? t(facilityFormStates.get(id)) : '';
+      status.hidden = !status.textContent;
+      container.append(status);
+      if (!open) return;
+      const draft = facilityDraft(id);
+      const form = element('form', 'facility-edit-form');
+      const busy = facilitySending.has(id);
+      form.append(element('p', 'facility-editor-help', t('facilityEditorHelp')));
+      function addField(name, label, tag, options = {}) {
+        const wrapper = element('label', '', t(label));
+        const field = document.createElement(tag);
+        field.name = name;
+        field.disabled = busy;
+        Object.assign(field, options);
+        if (tag === 'select') {
+          for (const [value, key] of Object.entries(FACILITY_SCOPE_LABELS)) {
+            const option = element('option', '', t(key)); option.value = value; field.append(option);
+          }
+        }
+        field.value = draft[name];
+        field.addEventListener('input', () => { draft[name] = field.value; });
+        field.addEventListener('change', () => { draft[name] = field.value; });
+        wrapper.append(field);
+        form.append(wrapper);
+      }
+      addField('observed_on', 'facilityObserved', 'input', { type: 'date', min: '2025-01-01', max: campusToday(), required: true });
+      addField('scope', 'facilityScope', 'select');
+      addField('hours', 'facilityHours', 'textarea', { maxLength: 160, placeholder: t('facilityHoursHint'), rows: 2 });
+      addField('location', 'facilityLocation', 'input', { type: 'text', maxLength: 120, placeholder: t('facilityLocationHint') });
+      addField('note', 'facilityNote', 'textarea', { maxLength: 240, placeholder: t('facilityNoteHint'), rows: 2 });
+      addField('nickname', 'nickname', 'input', { type: 'text', maxLength: 24, autocomplete: 'nickname' });
+      const submit = element('button', '', t(busy ? 'sending' : 'facilitySave'));
+      submit.type = 'submit'; submit.disabled = busy;
+      form.append(submit);
+      form.addEventListener('submit', event => { event.preventDefault(); void sendFacilityUpdate(record); });
+      container.append(form);
+    }
+
+    function refreshFacilityEditor(record) {
+      const card = [...$('facility-records').querySelectorAll('[data-facility-id]')].find(node => node.dataset.facilityId === record.id);
+      if (card) renderFacilityEditor(record, card.querySelector('.facility-editor'));
+    }
+
+    async function sendFacilityUpdate(record) {
+      const id = record.id;
+      const building = activeBuilding;
+      if (!building?.facilityDetails.includes(record) || facilitySending.has(id)) return;
+      const draft = facilityDraft(id);
+      const row = { facility_id: id, observed_on: draft.observed_on, scope: draft.scope,
+        nickname: draft.nickname.trim(), hours: draft.hours.trim(), location: draft.location.trim(), note: draft.note.trim() };
+      if (!row.hours && !row.location && !row.note) {
+        facilityFormStates.set(id, 'facilityEmptyUpdate'); refreshFacilityEditor(record); return;
+      }
+      if (!row.observed_on || row.observed_on < '2025-01-01' || row.observed_on > campusToday()) return;
+      facilitySending.add(id);
+      facilityFormStates.delete(id);
+      refreshFacilityEditor(record);
+      try {
+        if (CLOUD) {
+          const client = await cloudClient();
+          const { error } = await client.from('campus_facility_updates').insert(row);
+          if (error) throw error;
+        } else {
+          row.id = globalThis.crypto?.randomUUID?.() ?? String(Date.now()) + Math.random();
+          row.created_at = new Date().toISOString();
+          if (!writeStorage('facility-updates/' + id, JSON.stringify([row, ...localFacilityReports(id)]))) throw new Error('Storage unavailable');
+        }
+        facilityDrafts.delete(id);
+        facilityEditors.delete(id);
+        facilityFormStates.set(id, 'facilitySaved');
+        if (activeBuilding === building) void loadFacilityUpdates(building);
+      } catch {
+        facilityFormStates.set(id, 'facilityUpdateSendError');
+      } finally {
+        facilitySending.delete(id);
+        refreshFacilityEditor(record);
+      }
+    }
+
+    async function loadFacilityUpdates(building) {
+      if (!building?.facilityDetails.length || activeBuilding !== building) return;
+      const request = ++facilityUpdateRequest;
+      const ids = building.facilityDetails.map(record => record.id);
+      try {
+        let latest, history;
+        if (CLOUD) {
+          const client = await cloudClient();
+          const [currentResult, ...recentResults] = await Promise.all([
+            client.from('campus_facility_current').select('*').in('facility_id', ids),
+            ...ids.map(id => client.from('campus_facility_updates').select('*').eq('facility_id', id)
+              .order('observed_on', { ascending: false }).order('created_at', { ascending: false }).order('id', { ascending: false }).limit(FACILITY_HISTORY_LIMIT))
+          ]);
+          if (currentResult.error || recentResults.some(result => result.error)) throw new Error('Facility data unavailable');
+          latest = currentResult.data;
+          history = new Map(ids.map((id, index) => [id, recentResults[index].data]));
+        } else {
+          const all = ids.flatMap(localFacilityReports);
+          latest = currentFacilityFields(all);
+          history = new Map(ids.map(id => [id, sortFacilityReports(all.filter(row => row.facility_id === id)).slice(0, FACILITY_HISTORY_LIMIT)]));
+        }
+        if (request !== facilityUpdateRequest || activeBuilding !== building) return;
+        facilityCurrent = latest;
+        facilityHistory = history;
+        facilityUpdateState = '';
+      } catch {
+        if (request !== facilityUpdateRequest || activeBuilding !== building) return;
+        facilityUpdateState = 'facilityUpdateError';
+      }
+      renderFacilityUpdatePanels(building);
+    }
+
+    function stopFacilityUpdates() {
+      ++facilityUpdateRequest;
+      ++facilityUpdateSession;
+      clearInterval(facilityRefreshTimer);
+      facilityRefreshTimer = undefined;
+      if (facilityUpdateChannel) {
+        const { client, channel } = facilityUpdateChannel;
+        facilityUpdateChannel = undefined;
+        void client.removeChannel(channel);
+      }
+    }
+
+    async function openFacilityUpdates(building) {
+      stopFacilityUpdates();
+      facilityCurrent = [];
+      facilityHistory = new Map();
+      facilityUpdateState = CLOUD ? 'facilityUpdateLoading' : '';
+      renderFacilityUpdatePanels(building);
+      if (!building.facilityDetails.length) return;
+      void loadFacilityUpdates(building);
+      if (!CLOUD) return;
+      // Re-read while the detail is open in case a Realtime event was missed.
+      facilityRefreshTimer = setInterval(() => {
+        if (activeBuilding === building && !document.hidden) void loadFacilityUpdates(building);
+      }, 10000);
+      const session = facilityUpdateSession;
+      try {
+        const client = await cloudClient();
+        if (session !== facilityUpdateSession || activeBuilding !== building) return;
+        const ids = new Set(building.facilityDetails.map(record => record.id));
+        const channel = client.channel('facility-' + building.id + '-' + session);
+        facilityUpdateChannel = { client, channel };
+        const reload = () => { if (facilityUpdateChannel?.channel === channel && activeBuilding === building) void loadFacilityUpdates(building); };
+        channel.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'campus_facility_updates' }, payload => {
+          if (ids.has(payload.new.facility_id)) reload();
+        }).subscribe(status => { if (status === 'SUBSCRIBED') reload(); });
+      } catch { /* The read path displays the connection error. */ }
     }
 
     function releaseLocalPhotoUrls() {
@@ -3329,6 +3622,12 @@
         if (!CLOUD && activeBuilding && event.key === STORAGE_PREFIX + 'comments/' + activeBuilding.id) {
           void loadComments(activeBuilding);
         }
+        if (!CLOUD && activeBuilding?.facilityDetails.some(record => event.key === STORAGE_PREFIX + 'facility-updates/' + record.id)) {
+          void loadFacilityUpdates(activeBuilding);
+        }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && activeBuilding?.facilityDetails.length) void loadFacilityUpdates(activeBuilding);
       });
     });
   </script>
