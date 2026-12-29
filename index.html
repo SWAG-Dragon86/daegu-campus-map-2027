@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <title>대구대학교 캠퍼스 생활지도</title>
+  <link rel="icon" type="image/png" href="./assets/du-symbol.png">
   <script>
     // Public client config only. Never put a service_role key here.
     const SUPABASE_URL = 'https://nbfeexrmcowriaughdjx.supabase.co';
@@ -45,8 +46,14 @@
     .top-inner { width: min(100%, 1560px); margin-inline: auto; padding: 18px clamp(15px, 3.2vw, 42px) 13px; }
     .brand-row { display: flex; gap: 14px; align-items: center; justify-content: space-between; margin-bottom: 17px; }
     .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .brand-mark { display: grid; place-items: center; flex: none; width: 44px; height: 44px; color: white; background: var(--green); border-radius: 13px; }
-    .brand-mark .icon { transform: scale(1.15); }
+    .brand-mark { display: block; flex: none; width: 47px; height: 47px; object-fit: contain; }
+    .brand { margin-right: auto; }
+    .guide-actions { display: flex; align-items: center; flex: none; gap: 6px; order: 1; }
+    .languages { order: 2; }
+    .guide-link { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 6px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; font-size: .8rem; font-weight: 720; white-space: nowrap; text-decoration: none; color: var(--deep); background: white; }
+    .guide-link.primary { color: white; background: var(--green); border-color: var(--green); }
+    .guide-link:hover { background: var(--quiet); color: var(--deep); }
+    .guide-link svg { width: 17px; height: 17px; flex: none; }
     .brand p { margin: 0 0 3px; color: var(--green); font-size: .72rem; font-weight: 750; }
     .brand h1 { margin: 0; font-size: clamp(1.26rem, 2.8vw, 1.72rem); line-height: 1.14; letter-spacing: -.035em; }
     .languages { display: flex; flex: none; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); }
@@ -316,7 +323,13 @@
       .top-inner { padding-top: 10px; padding-bottom: 8px; }
       .brand-row { margin-bottom: 12px; gap: 8px; }
       .brand { gap: 7px; }
-      .brand-mark { width: 37px; height: 37px; border-radius: 10px; }
+      .brand-mark { width: 39px; height: 39px; }
+      .brand-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 8px; margin-bottom: 9px; }
+      .brand { margin-right: 0; }
+      .languages { order: 1; }
+      .guide-actions { order: 2; grid-column: 1 / -1; }
+      .guide-link { min-height: 36px; padding-inline: 10px; }
+      .guide-link.primary { flex: 1; }
       .brand h1 { font-size: clamp(.96rem, 4.4vw, 1.35rem); }
       .brand p { font-size: .66rem; }
       .languages { gap: 1px; padding: 2px; }
@@ -347,6 +360,7 @@
       .route-panel.is-open .route-input-strip, .route-result.is-open { transition-delay: 0s; }
     }
     @media (max-width: 350px) {
+      .guide-link { padding-inline: 7px; font-size: .73rem; gap: 4px; }
       .route-mode-icon { display: none; }
       .route-mini-actions button { width: 32px; }
       .route-slot { font-size: .73rem; }
@@ -363,7 +377,7 @@
       <div class="top-inner">
         <div class="brand-row">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true"><span class="icon icon-flag"></span></span>
+            <img class="brand-mark" src="./assets/du-symbol.png" width="47" height="47" alt="">
             <div><p data-t="campus"></p><h1 data-t="title"></h1></div>
           </div>
           <div class="languages" role="group" data-label="language">
@@ -371,6 +385,16 @@
             <button type="button" lang="zh-Hans" data-language="zh">中文</button>
             <button type="button" lang="en" data-language="en">EN</button>
           </div>
+          <nav class="guide-actions" data-label="guideNav">
+            <a class="guide-link primary" href="./guide_v1/index.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5C9.3 3.8 6.2 3.6 3 4.8v14c3.2-1.1 6.3-.9 9 .8 2.7-1.7 5.8-1.9 9-.8v-14c-3.2-1.2-6.3-1-9 .7v14.1"/></svg>
+              <span data-t="guideRead"></span>
+            </a>
+            <a class="guide-link" href="./guide_v1/2027_대구대학교_신입생_캠퍼스생활_가이드_v1.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+              <span data-t="guideDownload"></span>
+            </a>
+          </nav>
         </div>
         <div class="search-line">
           <div class="search-area">
@@ -1196,6 +1220,7 @@
     const UI = {
       ko: {
         campus: '대구대학교 경산캠퍼스 · 2027', title: '캠퍼스 생활지도', language: '언어',
+        guideNav: '신입생 가이드', guideRead: '신입생 가이드 읽기', guideDownload: 'PDF 다운로드',
         searchLabel: '건물 또는 강의실 검색', searchPlaceholder: '건물명 또는 건물 번호 + 강의실', clear: '검색 지우기',
         rulesButton: '강의실 번호', rulesTitle: '강의실 번호 읽는 법', rulesExample: '예시 인문 1관 1324',
         rulesNote: '이 예시의 번호는 1호관, 3층, 24호를 뜻합니다. 건물마다 번호 형식이 다를 수 있으니 시간표의 건물 약칭과 현장 표지판을 확인하세요.',
@@ -1248,6 +1273,7 @@
       },
       zh: {
         campus: '大邱大学庆山校区 · 2027', title: '校园生活地图', language: '语言',
+        guideNav: '新生入学指南', guideRead: '在线阅读新生指南', guideDownload: '下载 PDF',
         searchLabel: '搜索楼栋或教室', searchPlaceholder: '楼名或楼号 + 教室号', clear: '清空搜索',
         rulesButton: '教室编号', rulesTitle: '教室编号怎么看', rulesExample: '示例 인문 1관 1324',
         rulesNote: '本例读作 1 号馆、3 楼、24 号教室。各楼栋的编号格式可能不同，请核对课表里的楼栋简称与现场标识。',
@@ -1299,6 +1325,7 @@
       },
       en: {
         campus: 'Daegu University · Gyeongsan · 2027', title: 'Campus Life Map', language: 'Language',
+        guideNav: 'Freshman guide', guideRead: 'Freshman guide', guideDownload: 'Download PDF',
         searchLabel: 'Search for buildings or classrooms', searchPlaceholder: 'Building name or code + room', clear: 'Clear search',
         rulesButton: 'Room numbers', rulesTitle: 'Read a classroom number', rulesExample: 'Example · 인문 1관 1324',
         rulesNote: 'In this example, 1324 means Building 1, floor 3, room 24. Formats vary by building. Check the timetable abbreviation and signs on arrival.',

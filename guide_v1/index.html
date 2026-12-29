@@ -1,0 +1,396 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2027학년도 대구대학교 신입생 캠퍼스 생활 가이드</title><link rel="icon" type="image/png" href="../assets/du-symbol.png"><style>
+@page{size:A4;margin:0}
+:root{--green:#1f6f4a;--deep:#124b34;--light:#e8f3ec;--ink:#202723;--muted:#5e6c64;--line:#d7e1da;--paper:#fff;--off:#f4f7f3}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#e9efeb;color:var(--ink);font-family:"Noto Sans KR","Malgun Gothic",sans-serif;font-size:10.8pt;line-height:1.55;word-break:keep-all;overflow-wrap:break-word}
+body{font-weight:400}
+a{color:var(--green);text-decoration:none;font-weight:600}
+a:focus{outline:2px solid var(--green)}
+.page{width:210mm;height:297mm;background:white;position:relative;padding:13mm 15mm 11mm;display:flex;flex-direction:column;break-after:page;page-break-after:always;overflow:hidden;margin:0 auto 9mm}
+.page:last-child{break-after:auto;page-break-after:auto}
+@media print{body{background:white}.page{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.top{height:10mm;flex:none;display:flex;align-items:center;justify-content:space-between;font-size:8.7pt;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:1.8mm}
+.bookname b{color:var(--green);font-weight:650;margin-left:1mm}
+.chapter{font-weight:700;color:var(--green);text-align:right}
+.main{flex:1;min-height:0;padding-top:6mm;display:flex;flex-direction:column}
+.heading{margin-bottom:6mm;flex:none}
+h1,h2,h3,p{margin:0}
+h1{font-size:27pt;line-height:1.24;letter-spacing:-.9pt;color:var(--deep);font-weight:800}
+h2{font-size:16pt;line-height:1.35;letter-spacing:-.3pt}
+h3{font-size:13pt;line-height:1.35;font-weight:750;color:var(--deep);letter-spacing:-.25pt;margin-bottom:2.3mm}
+.lead{margin-top:3.2mm;color:var(--muted);font-size:11.2pt;line-height:1.55}
+.body{display:flex;flex-direction:column;gap:4.3mm;flex:1;min-height:0}
+.foot{flex:none;height:9mm;margin-top:3mm;border-top:1px solid var(--line);padding-top:2mm;display:flex;justify-content:space-between;align-items:flex-start;gap:3mm;color:var(--muted);font-size:7.2pt;line-height:1.4}
+.foot>div{max-width:155mm}.foot a{color:var(--muted);font-weight:450}.pageno{font-weight:800!important;font-size:11.5pt;line-height:1;color:var(--green)!important;white-space:nowrap;letter-spacing:-.4pt}.pageno small{font-size:7.5pt;color:var(--muted)}
+.grid{display:grid;gap:4mm;align-items:stretch}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.box{padding:4mm 4.5mm;border:1px solid var(--line);border-radius:2.6mm;background:white;min-width:0}
+.box.soft{background:var(--off);border-color:var(--off)}
+.box p{font-size:10.5pt;line-height:1.55}
+.box p+p{margin-top:1.7mm}
+ul{list-style:none;margin:0;padding:0}
+li{margin:1.7mm 0;padding-left:4mm;position:relative}
+ul li:before{content:"";width:1.5mm;height:1.5mm;background:var(--green);border-radius:50%;position:absolute;left:0;top:2mm}
+ul.checklist li{padding-left:5.6mm;margin:2.2mm 0}
+ul.checklist li:before{width:3mm;height:3mm;border:1px solid #739180;box-sizing:border-box;border-radius:.5mm;background:white;top:1.5mm}
+.note{background:var(--light);border-left:3px solid var(--green);padding:3.5mm 4.5mm;line-height:1.5;border-radius:0 2mm 2mm 0}
+.note strong{font-size:11.4pt;color:var(--deep);display:block;margin-bottom:.9mm}.note p{font-size:10.2pt;color:#33463b}
+.note.subtle{background:var(--off);border-color:#a3b7a9}
+.compact-note{font-size:9.4pt;line-height:1.55;color:var(--muted);background:var(--off);padding:3mm 4mm;border-radius:2mm}
+.compact-note b,.compact-note strong{color:var(--deep)}
+.figure{margin:0;display:flex;flex-direction:column;align-items:center;min-width:0;gap:1mm}
+.figure img{display:block;max-width:100%;width:100%;height:var(--ih,auto);max-height:var(--ih,auto);object-fit:contain;border-radius:2mm}
+.figure figcaption{font-size:7.8pt;line-height:1.4;color:var(--muted);text-align:left;align-self:stretch}
+.figure.phone img{border:1px solid var(--line);border-radius:4mm;max-width:100%;width:auto}
+.figure.system img{border:1px solid var(--line);padding:1mm;background:white;object-fit:contain}
+.figure.small-phone{flex-direction:row;align-items:center;gap:4mm;justify-content:flex-start}.figure.small-phone img{width:auto;height:var(--ih);max-width:42mm}.small-phone figcaption{max-width:115mm;align-self:center;font-size:9pt}
+img.qr,img[alt*="QR"]{image-rendering:pixelated}
+.qrbox{border:1px solid var(--line);border-radius:3mm;padding:4mm;display:flex;gap:5mm;align-items:center;background:var(--off)}
+.qrbox img{width:28mm;height:28mm;display:block}.qrbox p{font-size:10.2pt}
+.qr-inline{display:flex;align-items:center;gap:3mm}.qr-inline img{width:19mm;height:19mm;display:block}.qr-inline b{font-size:11pt;color:var(--deep)}.qr-inline p{font-size:9pt}
+.toc{border-top:2px solid var(--green)}
+.toc-row{display:grid;grid-template-columns:55mm 1fr 21mm;gap:3mm;align-items:center;min-height:14.2mm;padding:2.8mm 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.toc-row b{font-size:12.3pt;color:var(--deep)}.toc-row span{font-size:10.1pt;color:var(--muted);font-weight:400}.toc-row strong{font-size:11pt;color:var(--green);text-align:right}
+.dateband{display:flex;align-items:center;justify-content:space-between;background:var(--deep);color:white;padding:5mm 6mm;border-radius:3mm}
+.dateband span{display:block;font-size:9.5pt;color:#d5eadb}.dateband strong{display:block;font-size:25pt;line-height:1.2;letter-spacing:-.5pt;margin-top:2mm}.dateband strong small{font-size:12pt;font-weight:650;letter-spacing:0}
+.tag{border:1px solid currentColor;border-radius:2mm;padding:1.5mm 2mm;font-weight:700;font-size:9pt;white-space:nowrap;color:inherit}
+.dateband .tag{color:#e4f1e8}
+.addressline{display:flex;gap:3.5mm;align-items:center;color:var(--muted);font-size:10.4pt}
+.addressline b{background:var(--green);color:#fff;padding:1.2mm 2.5mm;border-radius:1.8mm}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm;align-items:start}
+.zones>div{display:flex;flex-direction:column;gap:3mm}
+.zone{border:1px solid var(--line);border-radius:2mm;padding:2.5mm 2.8mm}
+.zone h3{margin:0 0 1.5mm;font-size:13pt;padding-bottom:1.2mm;border-bottom:1px solid var(--line)}
+.zone .building{display:grid;grid-template-columns:15mm 1fr;gap:1.3mm;font-size:8.9pt;line-height:1.4;padding:.75mm 0}
+.zone .building b{color:var(--green);font-size:8.65pt}
+.zone-W1 h3,.zone-W1 .building b{color:#a34a43}.zone-W2 h3,.zone-W2 .building b{color:#216c77}.zone-W3 h3,.zone-W3 .building b{color:#237445}.zone-E1 h3,.zone-E1 .building b{color:#9e4837}.zone-E2 h3,.zone-E2 .building b{color:#825488}.zone-E3 h3,.zone-E3 .building b{color:#255d91}
+.example{padding:6mm;background:var(--light);border-radius:3mm}.example .label{color:var(--green);font-size:10pt;font-weight:650}
+.room-number{display:flex;align-items:center;gap:5mm;margin:3mm 0 4mm;line-height:1.1;font-weight:800}.room-number strong{font-size:31pt;color:var(--deep)}.room-number span{font-size:36pt;color:var(--green);letter-spacing:-.8pt}
+.room-explain{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.room-explain div{padding:3mm;border:1px solid #bfd4c6;background:#fff;border-radius:2mm}.room-explain b{font-size:17pt;color:var(--green)}.room-explain p{font-size:9.5pt;margin-top:1mm}
+.steps{list-style:none;margin:0;padding:0;counter-reset:step;display:grid;gap:3mm}
+.steps li{counter-increment:step;position:relative;padding:0 0 0 12mm;margin:0;min-height:13mm}
+.steps li:before{content:counter(step,decimal-leading-zero);position:absolute;top:0;left:0;width:9mm;height:9mm;background:var(--light);color:var(--green);font-weight:800;font-size:11pt;display:grid;place-items:center;border-radius:2mm}
+.steps li strong{font-size:12pt;color:var(--deep);display:block;margin-bottom:.6mm}
+.steps li p{font-size:10.5pt;color:#3e4b42;line-height:1.5}
+.phone-pair{display:grid;grid-template-columns:1fr 1fr;gap:8mm;justify-items:center}
+.phone-pair figure{width:100%}
+.code{display:inline-flex;align-items:center;font-size:10.1pt;font-weight:700;color:var(--green);background:var(--light);padding:1mm 2.5mm;border-radius:1.3mm}
+.code.green{background:var(--green);color:#fff}
+.location-head{padding:4mm 5mm;border-left:3px solid var(--green);background:var(--off);display:flex;flex-wrap:wrap;gap:2mm;align-items:center}
+.location-head h2{font-size:18pt;color:var(--deep)}.location-head p{flex:0 0 100%;font-size:10.4pt;color:var(--muted)}
+.location-head.muted{background:var(--off);border-color:#9ab2a1}
+.food-list{display:flex;flex-direction:column;gap:4mm}
+.food{padding:4.5mm 5mm;border:1px solid var(--line);border-radius:2.5mm}
+.food h2{font-size:19pt;color:var(--deep);margin:2mm 0 2mm}.food .time{background:var(--light);padding:2.5mm 3mm;border-radius:1.8mm;font-size:11pt;color:#254736}.food .time b{font-weight:750;margin-right:1.5mm}.food .time b:not(:first-child){margin-left:3mm}.food p{font-size:10.2pt;margin-top:2mm;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:10.1pt;line-height:1.4}
+th{text-align:left;background:var(--light);color:var(--deep);font-weight:750;padding:2.6mm 3mm}td{border-bottom:1px solid var(--line);padding:2.7mm 3mm;vertical-align:top}td:first-child{font-weight:650;color:var(--deep)}
+.facility-table{font-size:9.15pt}.facility-table th,.facility-table td{padding:2.2mm 2mm}.facility-table td:first-child{width:34mm}
+.asset-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:4mm;align-items:start}.asset-grid>div{display:flex;flex-direction:column;gap:3mm}
+.asset-grid .box p{font-size:9.2pt}
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+.photo-pair .figure img{object-fit:cover}
+.contact-list{display:grid;gap:3mm}
+.contact-list>div{border-bottom:1px solid var(--line);display:grid;grid-template-columns:11mm minmax(0,1fr) auto;align-items:center;gap:3mm;padding:2.8mm 0 3mm}
+.contact-list h3{margin:0 0 1mm}.contact-list p{font-size:10.1pt;color:var(--muted)}.contact-list>div>strong{font-size:11.6pt;white-space:nowrap}
+.symbol{border-radius:2mm;background:var(--light);color:var(--green);display:grid;place-items:center;width:9mm;height:9mm;font-size:16pt;line-height:1;font-weight:700}
+.routemetric{display:grid;grid-template-columns:1fr 1fr 31mm;gap:4mm;background:var(--deep);color:white;border-radius:3mm;padding:5mm;align-items:center}
+.routemetric p{font-size:10pt;color:#cae6d4}.routemetric strong{font-size:32pt;line-height:1.25;letter-spacing:-1pt}.routemetric strong small{font-size:15pt;margin-left:1mm;letter-spacing:0}.routemetric>span{text-align:right;font-size:9pt;color:#d6eadd}
+.routebar{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);padding:3mm 4mm;border-radius:2mm}
+.routebar>div{display:flex;align-items:center;gap:2mm}.routebar>div b{font-size:11pt}.routebar small{font-size:8.5pt;color:var(--muted)}
+.dot{width:3mm;height:3mm;display:inline-block;border-radius:50%;background:var(--green)}.dot.end{background:#ab453d}
+.route-steps{display:flex;flex-direction:column;gap:2mm}
+.route-steps>div{display:grid;grid-template-columns:24mm 44mm 1fr;align-items:center;gap:2mm;padding:3mm;border-bottom:1px solid var(--line)}
+.route-steps span{color:var(--green);font-size:9.7pt;font-weight:750}.route-steps h3{font-size:11.5pt;margin:0}.route-steps p{font-size:9.7pt;color:var(--muted)}
+.route-secondary{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.route-secondary>div{border:1px solid var(--line);border-radius:2mm;padding:3.6mm;display:flex;flex-direction:column;gap:2mm}
+.route-secondary h2{font-size:14pt;color:var(--deep)}.secondary-metric{display:flex;align-items:baseline;gap:3mm;color:var(--green)}.secondary-metric b{font-size:21pt;line-height:1.2}.secondary-metric strong{font-size:15pt}
+.route-secondary .figure img{object-fit:contain}
+.linkhero{padding:6mm;background:var(--deep);color:white;border-radius:3mm}
+.linkhero p{font-size:11pt;color:#d6eadd}.linkhero strong{font-size:28pt;font-weight:800;line-height:1.3;display:block;margin:2mm 0 3mm}.linkhero a{color:white;text-decoration:underline;font-weight:600;font-size:11pt}
+.linkhero.smaller strong{font-size:23pt}.linkhero .flow span{background:#e8f3ec;color:var(--deep)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:1.5mm;margin:1.5mm 0 2mm}
+.flow span{border-radius:1.8mm;background:var(--light);padding:1.5mm 2.2mm;font-size:9.7pt;font-weight:650;color:var(--deep);line-height:1.35}.flow .flow-arrow{background:transparent;padding:0;color:var(--green);font-size:13pt}
+.system-split{display:grid;grid-template-columns:1.1fr .9fr;gap:4mm;align-items:start}.system-split>div{display:flex;flex-direction:column;gap:3mm}.system-split .box{padding:3mm}.system-split .box p{font-size:9.7pt}.system-split .figure img{height:auto;max-height:var(--ih)}
+.phrase-table{padding-top:2mm}.phrase-table h2{font-size:15pt;color:var(--deep);margin-bottom:3mm}
+.status-block{display:grid;grid-template-columns:1fr 36mm;gap:4mm;align-items:center;padding:6mm;background:var(--deep);border-radius:3mm;color:white}
+.status-block h2{font-size:21pt;margin:3mm 0}.status-block p{font-size:11pt;color:#d5eadb}.status-block .tag{display:inline-block;font-size:9pt}
+.status-number{text-align:right;font-size:34pt;font-weight:800;line-height:1;letter-spacing:-1pt}.status-number small{display:block;font-size:10pt;letter-spacing:0;margin-top:1.2mm;color:#d6eadd}
+.survey-grid .grid{gap:3mm}
+.survey-grid .box{background:var(--off);border-color:var(--off)}
+.solution-list{display:flex;flex-direction:column;gap:3mm}
+.solution-list>div{display:grid;grid-template-columns:11mm 1fr 23mm;gap:3mm;align-items:start;border-bottom:1px solid var(--line);padding:3mm 0}
+.solution-list>div>span{display:grid;place-items:center;background:var(--light);width:9mm;height:9mm;color:var(--green);font-weight:800;border-radius:2mm}
+.solution-list h3{font-size:12pt;margin:0 0 1.1mm}.solution-list p{font-size:10.4pt;color:var(--muted);line-height:1.45}.solution-list a{white-space:nowrap;font-size:9pt;color:var(--green);align-self:center}
+.sources-list .grid{gap:3mm;margin-bottom:3mm}.sources-list .box{padding:3.5mm}.sources-list h3{font-size:12pt}.sources-list li{font-size:9.5pt;line-height:1.4;margin:1.7mm 0}
+.dense-page .heading{margin-bottom:4mm}.dense-page .body{gap:3mm}.screen-page .body{gap:3.6mm}.system-page .body{gap:3.8mm}
+.cover{padding:15mm 16mm 12mm;background:#fff}
+.cover-header,.back-top{display:flex;align-items:center;justify-content:space-between;color:var(--green);font-size:10pt;font-weight:750;gap:4mm}
+.flag{display:flex;align-items:center;gap:2mm}.flag span{display:block;width:8mm;height:8mm;background:var(--green);border-radius:2mm;position:relative}.flag span:after{content:"";position:absolute;left:2mm;top:2mm;width:4mm;height:3mm;background:white;clip-path:polygon(0 0,100% 15%,80% 60%,0 100%)}
+.cover-title{margin:11mm 0 5mm}.cover-year{font-size:34pt;line-height:1;font-weight:800;color:var(--green);letter-spacing:-1.4pt;margin-bottom:4mm}
+.cover-title h1{font-size:43pt;line-height:1.1;font-weight:850;letter-spacing:-1.7pt;color:#172f26}.cover-title h1 span{color:var(--green)}
+.cover-title>p:last-child{font-size:12.6pt;margin-top:5mm;color:var(--muted)}
+.cover-map{margin-top:0;flex:1;min-height:0;display:flex;align-items:center}
+.cover-map .figure{width:100%}.cover-map .figure img{border-radius:0;object-fit:contain;max-height:118mm;height:auto}
+.cover-bottom{display:flex;align-items:center;justify-content:space-between;gap:5mm;padding-top:4mm;border-top:1.4px solid var(--green)}
+.cover-bottom strong{font-size:10.6pt;color:var(--deep)}.cover-bottom p{font-size:10pt;margin-top:1.5mm}.cover-bottom small{color:var(--muted);font-size:8.2pt}
+.cover-bottom .qr{display:flex;flex-direction:column;align-items:center;gap:1mm;flex:none;font-size:8pt}.cover-bottom .qr img{width:24mm;height:24mm}
+.back{background:var(--deep);color:white;padding:16mm}
+.back .flag,.back-top{color:#ecf7ef}.back .flag span{background:#e8f3ec}.back .flag span:after{background:var(--green)}
+.back-body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8mm}
+.back-body h1{font-size:40pt;line-height:1.16;color:white;letter-spacing:-1.3pt}
+.back-body>p{color:#d4e8da;font-size:14pt;max-width:140mm}
+.back-qr{display:grid;justify-items:start;gap:2mm;color:white;align-self:center}.back-qr img{width:52mm;height:52mm;padding:3mm;background:white;border-radius:3mm}.back-qr b{font-size:15pt;color:white}.back-qr span{color:#d5eadb;font-size:9pt}
+.back-contact{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #64917a;border-bottom:1px solid #64917a;gap:5mm;padding:5mm 0}.back-contact small{display:block;font-size:9.3pt;color:#c8e0d0}.back-contact strong,.back-contact a{font-size:15pt;color:white;font-weight:700}.back-bottom{font-size:9pt;line-height:1.6;color:#c8e0d0;margin-top:5mm}
+
+.zone .building{font-size:9.25pt;padding:1mm 0;line-height:1.38}.zone .building b{font-size:8.9pt}
+.parser-image img{width:100%;height:31mm;object-fit:contain}
+.parser-image figcaption{font-size:8.6pt}
+.food{display:grid;grid-template-columns:46mm minmax(0,1fr);gap:4mm;align-items:center;padding:3mm}
+.food-photo{display:flex;flex-direction:column;gap:1mm}.food-photo img{width:100%;height:34mm;object-fit:cover;border-radius:2mm}.food-photo small{font-size:7.2pt;color:var(--muted);text-align:center}
+.food h2{font-size:17pt;margin:1.5mm 0 2mm}.food .time{font-size:10.1pt;padding:2mm}.food p{font-size:10pt}
+.microwave-box{display:grid;grid-template-columns:53mm minmax(0,1fr);gap:4mm;align-items:center}
+.microwave-box img{width:100%;height:35mm;object-fit:cover;border-radius:1.6mm}.microwave-box small{font-size:7.6pt;color:var(--muted)}
+.route-secondary .figure img{height:80mm;object-fit:contain}
+.contact-list>div{padding:4.4mm 0;min-height:24mm}.contact-list{gap:3.6mm}
+#p26 .solution-list>div{padding:4.5mm 0;min-height:21mm}
+#p16 .box{padding:5mm 4.5mm}
+/* Online reader. Print preserves the 28-page A4 design. */
+.flag img{display:block;width:8mm;height:8mm;object-fit:contain;background:white;border-radius:50%;flex:none}
+.reader-nav{display:none}
+@media screen{
+  .reader-nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px max(12px,calc((100% - 794px)/2));background:#fff;border-bottom:1px solid var(--line)}
+  .reader-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;gap:5px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;white-space:nowrap;font-size:14px}
+  .reader-nav a:last-child{background:var(--green);color:#fff;border-color:var(--green)}
+  .reader-nav a:hover{background:var(--light);color:var(--deep)}
+  .reader-links{display:flex;gap:6px;align-items:center}
+  .page{scroll-margin-top:70px;margin-top:9mm}
+  .page:first-of-type{margin-top:12px}
+  .page:last-child{margin-bottom:0}
+}
+@media screen and (max-width:840px){
+  .reader-nav{padding:7px 10px}
+  .reader-nav a{padding-inline:10px}
+  .page{width:100%;height:auto;min-height:0;margin:0 auto 12px;padding:23px clamp(16px,4.5vw,36px);overflow:visible;display:block}
+  .page:first-of-type{margin-top:0}
+  .top{height:auto;min-height:36px;gap:8px;padding-bottom:8px;font-size:11px}
+  .bookname b{display:block;margin-left:0}
+  .chapter{white-space:nowrap}
+  .main{padding-top:20px;display:block}
+  .heading,.dense-page .heading{margin-bottom:18px}
+  h1{font-size:clamp(24px,5.5vw,34px);letter-spacing:-.65px}
+  .lead{font-size:15px;margin-top:10px}
+  .body,.dense-page .body,.screen-page .body,.system-page .body{gap:16px}
+  .foot{height:auto;min-height:30px;margin-top:24px;gap:10px;font-size:11px}
+  .pageno{font-size:13px}
+  .figure img,.route-secondary .figure img,.system-split .figure img{height:auto;max-height:none}
+  .figure.phone img{max-width:min(100%,370px);max-height:650px;width:auto}
+  .figure.small-phone img{max-width:44%;max-height:260px;height:auto}
+  .figure figcaption{font-size:11px}
+  .parser-image img{height:auto}
+  .cover-title{margin:26px 0 20px}
+  .cover-year{font-size:32px;margin-bottom:12px}
+  .cover-title h1{font-size:clamp(35px,8vw,54px)}
+  .cover-title>p:last-child{font-size:16px;margin-top:12px}
+  .cover-map .figure img{max-height:none;width:100%}
+  .cover-bottom{margin-top:22px}
+  .cover-bottom .qr img{width:76px;height:76px}
+  .back{padding-top:30px;padding-bottom:30px}
+  .back-body{padding:44px 0;gap:20px}
+  .back-body h1{font-size:clamp(32px,7vw,45px)}
+  .back-body>p{font-size:17px}
+  .back-qr img{width:150px;height:150px}
+  .back-contact a,.back-contact strong{font-size:clamp(13px,3.7vw,19px)}
+  .toc-row{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;min-height:0;padding:12px 0}
+  .toc-row span{grid-column:1;grid-row:2}
+  .toc-row strong{grid-row:1 / span 2;grid-column:2}
+  .room-number{gap:10px;flex-wrap:wrap}
+  .room-number strong{font-size:27px}.room-number span{font-size:32px}
+  .dateband{gap:12px;flex-wrap:wrap;padding:16px}
+  .dateband strong{font-size:clamp(24px,6vw,32px)}
+  .routemetric{grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+  .routemetric strong{font-size:32px}
+  .routemetric>span{grid-column:1/-1;text-align:left}
+  .routebar{gap:8px;flex-wrap:wrap}
+  .route-steps>div{grid-template-columns:1fr 1.7fr;gap:5px 8px;padding:12px 0}
+  .route-steps p{grid-column:1/-1}
+  .contact-list>div{grid-template-columns:36px minmax(0,1fr);min-height:0;padding:12px 0}
+  .contact-list>div>strong{grid-column:2;text-align:left;white-space:normal}
+  .food{grid-template-columns:minmax(0,1fr);gap:12px}
+  .food-photo img{height:auto;max-height:200px}
+  .microwave-box{grid-template-columns:minmax(0,1fr)}
+  .microwave-box img{height:auto;max-height:220px}
+  .linkhero strong{font-size:clamp(21px,5.8vw,36px);overflow-wrap:anywhere}
+  .linkhero.smaller strong{font-size:clamp(20px,5vw,30px)}
+  .status-block{grid-template-columns:minmax(0,1fr) auto;padding:16px;gap:12px}
+  .status-block h2{font-size:22px}.status-number{font-size:32px}
+  .solution-list>div{grid-template-columns:36px minmax(0,1fr);gap:6px 12px}
+  .solution-list a{grid-column:2}
+  .qrbox{gap:12px;padding:12px}.qrbox img{width:78px;height:78px}
+  .cover-header,.back-top{font-size:12px}
+  .addressline{align-items:flex-start;gap:8px}
+  .addressline b{flex:none}
+  .zones{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:560px){
+  .grid.two,.grid.three,.zones,.asset-grid,.system-split,.route-secondary{grid-template-columns:minmax(0,1fr)}
+  .phone-pair{grid-template-columns:1fr;gap:18px}
+  .zone .building{grid-template-columns:60px minmax(0,1fr);font-size:14px}
+  .zone .building b{font-size:13px}
+  .photo-pair{grid-template-columns:1fr;gap:14px}
+  .facility-table td:first-child{width:34%}
+  .cover-header,.back-top{gap:6px;font-size:10px}
+  .cover-header .flag,.back-top .flag{gap:6px}
+  .cover-bottom{gap:10px}
+  .cover-bottom .qr img{width:64px;height:64px}
+  .figure.small-phone{align-items:center;gap:12px}
+  .status-block{gap:8px}
+  .room-explain{gap:10px}
+}
+@media print{.reader-nav{display:none!important}}
+</style></head><body><nav class="reader-nav" aria-label="가이드 메뉴"><a href="../index.html">← 캠퍼스 지도</a><div class="reader-links"><a href="#p02">목차</a><a href="./2027_대구대학교_신입생_캠퍼스생활_가이드_v1.pdf" download>PDF 다운로드</a></div></nav><section class="page cover " id="p01">
+<div class="cover-header"><div class="flag"><img src="../assets/du-symbol.png" alt="" width="32" height="32"> 대구대학교 경산캠퍼스</div><span>2027학년도　제1판</span></div>
+<div class="cover-title"><p class="cover-year">2027</p><h1>신입생<br>캠퍼스 생활<br><span>가이드</span></h1><p>첫 수업부터 매일의 대학생활까지 필요한 정보를 한곳에.</p></div>
+<div class="cover-map"><figure class="figure " style="--ih:130mm"><img src="assets/campus-map.jpg" alt="대구대학교 경산캠퍼스 · 2025 공식 지도 기반"/><figcaption>대구대학교 경산캠퍼스 · 2025 공식 지도 기반</figcaption></figure></div>
+<div class="cover-bottom"><div><strong>강의실 찾기 · 시설 이용 · 도보 경로 · 학사 시스템</strong><p>신입생 및 외국인 유학생을 위한 학생 제작 안내서</p><small>자료 확인일 2026.12.29　·　조사 및 현장 확인 전 초안</small></div><a class="qr" href="https://swag-dragon86.github.io/daegu-campus-map-2027/"><img src="assets/qr.png" alt="캠퍼스 생활지도 QR"/><span>캠퍼스 생활지도</span></a></div></section><section class="page " id="p02"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">이용 안내</span></header><main class="main"><div class="heading"><h1>필요한 정보를 바로 찾으세요.</h1><p class=lead>책자에서 사용 방법을 확인하고, 지도에서 실제 장소를 검색할 수 있습니다.</p></div><div class="body">
+<div class="toc">
+<a href="#p03" class="toc-row"><b>입학 준비</b><span>첫 주에 해야 할 일</span><strong>03–03</strong></a><a href="#p04" class="toc-row"><b>캠퍼스·강의실</b><span>전체 지도, 건물 번호, 검색 방법</span><strong>04–07</strong></a><a href="#p08" class="toc-row"><b>학교 시설</b><span>도서관, 식당, 편의시설, 기숙사, 도움</span><strong>08–12</strong></a><a href="#p13" class="toc-row"><b>교내 이동</b><span>대표 도보 경로 및 다른 강의동 간 이동</span><strong>13–15</strong></a><a href="#p16" class="toc-row"><b>학교 시스템</b><span>TIGERS+, 수강신청, 시간표, 성적, 출결</span><strong>16–22</strong></a><a href="#p23" class="toc-row"><b>외국인 유학생</b><span>학교생활 적응 및 지원 창구</span><strong>23–24</strong></a><a href="#p25" class="toc-row"><b>신입생 경험</b><span>설문 계획 및 상황별 해결 안내</span><strong>25–26</strong></a><a href="#p27" class="toc-row"><b>자료 및 연락처</b><span>공식 출처, 생활지도 QR</span><strong>27–28</strong></a>
+</div>
+<div class="qrbox"><a href="https://swag-dragon86.github.io/daegu-campus-map-2027/"><img src="assets/qr.png" alt="지도 QR"></a><div><h3>캠퍼스 생활지도</h3><p>건물 번호, 강의실, 시설 이름으로 검색하고 길찾기를 이용할 수 있습니다.</p><p><a href="https://swag-dragon86.github.io/daegu-campus-map-2027/">지도 바로 열기</a></p></div></div>
+<aside class="note "><strong>안내서의 기준</strong><p>학사·시설 정보는 학교 홈페이지와 확인 날짜를 함께 확인하세요. 지도 경로의 시간은 예상값이며 현장 측정은 추후 반영합니다.</p></aside>
+</div></main><footer class="foot"><div><a href="https://swag-dragon86.github.io/daegu-campus-map-2027/">캠퍼스 생활지도</a></div><a href="#p02" class="pageno">02 <small>/ 28</small></a></footer></section><section class="page " id="p03"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">입학 준비</span></header><main class="main"><div class="heading"><h1>입학 첫 주 체크리스트</h1><p class=lead>학교의 신입생 공지와 소속 학과 안내를 확인하면서 하나씩 준비하세요.</p></div><div class="body">
+<div class="dateband"><div><span>학교 학사일정표에 게시된 신입생 수강신청일</span><strong>2027. 02. 26. <small>금요일</small></strong></div><div class="tag">세부 시간 재확인</div></div>
+<div class="grid two"><div class="box "><h3>입학 전</h3><ul class="checklist"><li>학번 확인 및 TIGERS+ 로그인 준비</li><li>학교 학사일정과 학과 오리엔테이션 안내 확인</li><li>기숙사·통학 방법 및 등록 관련 공지 확인</li><li>자주 찾을 학교 홈페이지와 생활지도 저장</li></ul></div><div class="box "><h3>수강신청 당일</h3><ul class="checklist"><li>학과에서 안내한 필수 교과목 확인</li><li>신청 가능 학점과 시간표 확인</li><li>수강신청 결과를 다시 조회</li><li>강의실 건물명과 호실 확인</li></ul></div></div>
+<div class="box soft"><h3>첫 수업 전</h3><ul class="checklist"><li>Smart Campus 및 스마트 DU 설치 안내 확인</li><li>교내 Wi-Fi 연결, 스마트 LMS 로그인 확인</li><li>학생증 신청·발급 및 창파도서관 이용 확인</li><li>연속 수업의 강의동 간 이동시간 미리 확인</li></ul></div>
+<aside class="note "><strong>일정이 변경될 수 있습니다.</strong><p>입학식, 수강신청 및 등록 세부 안내는 <a href="https://m.daegu.ac.kr/schedule/detail?schedule_info_seq=1">학교 학사일정</a>과 학사공지를 확인하세요.</p></aside>
+</div></main><footer class="foot"><div><a href="https://m.daegu.ac.kr/schedule/detail?schedule_info_seq=1">학사일정</a> · <a href="https://www.daegu.ac.kr/data/pdf/lecture/2026_2/2026_2_lecture_06.pdf">IT서비스 안내</a> · <a href="https://www.daegu.ac.kr/data/pdf/lecture/2026_2/2026_2_lecture_01.pdf">수강신청 안내</a></div><a href="#p02" class="pageno">03 <small>/ 28</small></a></footer></section><section class="page " id="p04"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">캠퍼스·강의실</span></header><main class="main"><div class="heading"><h1>경산캠퍼스 한눈에 보기</h1><p class=lead>정문과 서문, 성산홀(본관), 광장을 기준으로 캠퍼스의 방향을 익혀 두세요.</p></div><div class="body">
+<div class="addressline"><b>경산캠퍼스</b> <span>경상북도 경산시 진량읍 대구대로 201</span></div>
+<figure class="figure " style="--ih:139mm"><img src="assets/campus-map.jpg" alt="학교 2025 캠퍼스 지도 · 건물 번호와 장애인 편의시설 표기"/><figcaption>학교 2025 캠퍼스 지도 · 건물 번호와 장애인 편의시설 표기</figcaption></figure>
+<div class="grid two"><div class="box "><h3>서쪽 구역</h3><p>사회과학대학, 사범대학, 창파도서관 및 웅지관 주변을 찾을 때 W 구역 번호를 확인하세요.</p></div><div class="box "><h3>동쪽 구역</h3><p>인문, 경영·재활과학, 공학 관련 강의동은 E 구역에 표시되어 있습니다.</p></div></div>
+<aside class="note "><strong>지도를 열어보세요</strong><p>QR을 스캔하면 <a href="https://swag-dragon86.github.io/daegu-campus-map-2027/">캠퍼스 생활지도</a>에서 건물 번호를 검색하고 상세 위치를 확인할 수 있습니다.</p></aside>
+</div></main><footer class="foot"><div><a href="https://m.daegu.ac.kr/page/54">학교 캠퍼스지도</a> · <a href="https://m.daegu.ac.kr/data/pdf/2025_daegu_campus.pdf">2025 지도 PDF</a></div><a href="#p02" class="pageno">04 <small>/ 28</small></a></footer></section><section class="page dense-page" id="p05"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">캠퍼스·강의실</span></header><main class="main"><div class="heading"><h1>건물 번호 한눈에 찾기</h1><p class=lead>2025년 공식 지도 번호순 목록에 등재된 53개 건물을 구역별로 정리했습니다.</p></div><div class="body">
+<div class="zones"><div><div class="zone zone-W1"><h3>W1</h3><div class="building"><b>W1-1</b><span>생명과학 1관</span></div><div class="building"><b>W1-2</b><span>생명과학 2관</span></div><div class="building"><b>W1-3</b><span>사범 3관</span></div><div class="building"><b>W1-4</b><span>디자인예술 5관</span></div><div class="building"><b>W1-5</b><span>중앙기기원</span></div><div class="building"><b>W1-6</b><span>대구사이버대학교 / 창업보육센터1관</span></div><div class="building"><b>W1-7</b><span>사범 1관</span></div><div class="building"><b>W1-8</b><span>사범 2관</span></div><div class="building"><b>W1-9</b><span>문천관</span></div><div class="building"><b>W1-10</b><span>수상레저스포츠센터</span></div></div><div class="zone zone-E2"><h3>E2</h3><div class="building"><b>E2-1</b><span>경영 1관</span></div><div class="building"><b>E2-2</b><span>경영 2관</span></div><div class="building"><b>E2-3</b><span>재활과학 2관</span></div><div class="building"><b>E2-4</b><span>재활과학 1관</span></div></div></div><div><div class="zone zone-W2"><h3>W2</h3><div class="building"><b>W2-1</b><span>경산이노베이션아카데미</span></div><div class="building"><b>W2-2</b><span>창파도서관</span></div><div class="building"><b>W2-3</b><span>DGB평생교육관</span></div><div class="building"><b>W2-4</b><span>웅지관</span></div><div class="building"><b>W2-5</b><span>진로취업관</span></div><div class="building"><b>W2-7</b><span>디자인예술 1관</span></div><div class="building"><b>W2-8</b><span>디자인예술 2관</span></div><div class="building"><b>W2-9</b><span>디자인예술 3관</span></div><div class="building"><b>W2-10</b><span>제145학생군사교육단</span></div></div><div class="zone zone-W3"><h3>W3</h3><div class="building"><b>W3-1</b><span>점자도서관</span></div><div class="building"><b>W3-2</b><span>장애학생지원센터</span></div><div class="building"><b>W3-3</b><span>공공인재관</span></div><div class="building"><b>W3-4</b><span>사회과학 2관</span></div><div class="building"><b>W3-5</b><span>사회과학 1관</span></div><div class="building"><b>W3-6</b><span>사회과학 3관</span></div><div class="building"><b>W3-7</b><span>교수연구동</span></div><div class="building"><b>W3-8</b><span>기독교교육관(영광교회·유치원)</span></div><div class="building"><b>W3-9</b><span>기술창업HUB센터</span></div></div></div><div><div class="zone zone-E1"><h3>E1</h3><div class="building"><b>E1-1</b><span>인문 1관</span></div><div class="building"><b>E1-2</b><span>인문 2관</span></div><div class="building"><b>E1-3</b><span>교수학습지원관</span></div><div class="building"><b>E1-4</b><span>창파도서관 24시간 열람관</span></div><div class="building"><b>E1-5</b><span>인문 3관</span></div><div class="building"><b>E1-6</b><span>체육관</span></div><div class="building"><b>E1-7</b><span>산학협력관</span></div><div class="building"><b>E1-8</b><span>검도관</span></div><div class="building"><b>E1-9</b><span>복지관(동편)</span></div><div class="building"><b>E1-10</b><span>행복기숙사</span></div></div><div class="zone zone-E3"><h3>E3</h3><div class="building"><b>E3-1</b><span>공학 2관</span></div><div class="building"><b>E3-2</b><span>공학 5관</span></div><div class="building"><b>E3-3</b><span>공학 7관</span></div><div class="building"><b>E3-5</b><span>공학 1관</span></div><div class="building"><b>E3-6</b><span>공학 3관</span></div><div class="building"><b>E3-7</b><span>공학 6관</span></div><div class="building"><b>E3-8</b><span>보건바이오대학부속농장</span></div><div class="building"><b>E3-9</b><span>생명과학 5관</span></div><div class="building"><b>E3-10</b><span>생명과학 3관</span></div><div class="building"><b>E3-11</b><span>창업보육센터2관</span></div><div class="building"><b>E3-12</b><span>듀얼공동훈련센터</span></div></div></div></div>
+<div class="compact-note"><b>확인 사항</b> 2025 지도상 W2-6은 표기되어 있으나 번호순 목록의 명칭은 확인되지 않습니다. E1-10은 현재 생활관 안내에서 라이트하우스(구 행복기숙사)로 표기됩니다. 건물 변경사항과 최신 안내를 확인하세요.</div>
+</div></main><footer class="foot"><div><a href="https://m.daegu.ac.kr/data/pdf/2025_daegu_campus.pdf">2025 공식 지도</a> · <a href="https://www.daegu.ac.kr/data/pdf/lecture/2026_1/2026_1_lecture_07_09.pdf">건물 명칭 변경 내역</a> · <a href="https://dorm.daegu.ac.kr/page/3087">라이트하우스</a></div><a href="#p02" class="pageno">05 <small>/ 28</small></a></footer></section><section class="page " id="p06"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">캠퍼스·강의실</span></header><main class="main"><div class="heading"><h1>강의실 번호 읽는 법</h1><p class=lead>시간표의 강의실은 건물명과 호실을 함께 확인해야 정확하게 찾을 수 있습니다.</p></div><div class="body">
+<div class="example"><span class="label">실제 학교 공지의 표기</span><div class="room-number"><strong>인문1관</strong><span>1324</span></div><div class="room-explain"><div><b>E1-1</b><p>인문 1관 건물 번호</p></div><div><b>1324</b><p>시간표 및 공지에 표시된 호실</p></div></div></div><figure class="figure parser-image"><img src="assets/room-parser.png" alt="생활지도 화면의 강의실 번호 해석"><figcaption>실제 생활지도 검색 화면 · 1호관, 3층, 24호로 표시되는 예시이며 현장 표지를 함께 확인하세요.</figcaption></figure>
+<ol class="steps"><li><div><strong>건물명 확인</strong><p>예시의 건물명은 인문 1관입니다. 지도에서 인문1관 또는 E1-1을 검색하세요.</p></div></li><li><div><strong>호실 확인</strong><p>생활지도는 일부 4자리 호실을 관·층·호로 설명합니다. 건물 입구의 층별 안내와 호실 표지를 확인하세요.</p></div></li><li><div><strong>강의실 변경 확인</strong><p>수업시간표는 학과 사정에 따라 변경될 수 있으므로 TIGERS+의 최신 정보를 확인하세요.</p></div></li></ol>
+<div class="box soft"><h3>또 다른 실제 예시</h3><p><strong>사회과학 1관 3층 1310호</strong>는 학교의 면접 장소 안내에 명시된 실제 호실입니다. 해당 건물의 공식 번호는 W3-5입니다.</p></div>
+</div></main><footer class="foot"><div><a href="https://doca.daegu.ac.kr/article/table_01/detail/226969?pageIndex=1">인문1관-1324 공지</a> · <a href="https://socwel.daegu.ac.kr/article/table_05/detail/114716?pageIndex=9">사회과학 1관 장소 안내</a> · <a href="https://m.daegu.ac.kr/data/pdf/2025_daegu_campus.pdf">학교 지도</a></div><a href="#p02" class="pageno">06 <small>/ 28</small></a></footer></section><section class="page screen-page" id="p07"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">캠퍼스·강의실</span></header><main class="main"><div class="heading"><h1>캠퍼스 생활지도 사용하기</h1><p class=lead>스마트폰에서 건물을 검색하고, 지도 위치와 세부 정보를 함께 확인하세요.</p></div><div class="body">
+<div class="phone-pair"><figure class="figure phone" style="--ih:157mm"><img src="assets/map-home.png" alt="① 건물명·번호·시설 분류로 찾기"/><figcaption>① 건물명·번호·시설 분류로 찾기</figcaption></figure><figure class="figure phone" style="--ih:157mm"><img src="assets/map-room.png" alt="② 검색한 건물 및 강의실 정보 확인"/><figcaption>② 검색한 건물 및 강의실 정보 확인</figcaption></figure></div>
+<div class="compact-note"><strong>사용 방법</strong> 검색창에 건물 번호, 건물명 또는 호실을 함께 입력하세요. 지도에서 출발지·도착지를 선택하면 경로를 확인할 수 있습니다.</div>
+<div class="qr-inline"><a href="https://swag-dragon86.github.io/daegu-campus-map-2027/"><img src="assets/qr.png" alt="캠퍼스 생활지도 QR"></a><div><b>지금 열어보기</b><p><a href="https://swag-dragon86.github.io/daegu-campus-map-2027/">대구대학교 캠퍼스 생활지도</a></p></div></div>
+</div></main><footer class="foot"><div><a href="https://swag-dragon86.github.io/daegu-campus-map-2027/">실제 생활지도 화면 · 2026.12.29 조회</a></div><a href="#p02" class="pageno">07 <small>/ 28</small></a></footer></section><section class="page " id="p08"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">학교 시설</span></header><main class="main"><div class="heading"><h1>공부할 공간을 찾고 싶다면</h1><p class=lead>창파도서관과 열람 공간의 이용 안내를 확인하고 필요한 서비스를 이용하세요.</p></div><div class="body">
+<div class="location-head"><span class="code green">W2-2</span><h2>창파도서관</h2><p>도서 대출·반납, 자료실, 학술정보 검색, 자유열람관 등</p></div>
+<div class="grid two"><div class="box "><h3>자료 이용</h3><ul class=""><li>도서관 홈페이지에서 소장자료와 전자자료를 검색합니다.</li><li>대출·반납 및 대출 현황은 도서관 안내에서 확인합니다.</li><li>도서관 이용자 문의는 학술정보팀으로 연락합니다.</li></ul></div><div class="box "><h3>학습 공간</h3><ul class=""><li>자료실과 열람관의 이용 및 운영시간을 확인합니다.</li><li>그룹스터디룸·시설 이용은 도서관 서비스 안내를 확인합니다.</li><li>좌석 발급과 예약의 최신 화면은 도서관 공지를 확인합니다.</li></ul></div></div>
+<div class="location-head muted"><span class="code">E1-4</span><h2>창파도서관 24시간 열람관</h2><p>공식 지도에 별도 건물로 표시됩니다. 신청 방법과 이용 조건을 도서관의 최신 공지에서 확인하세요.</p></div>
+<aside class="note "><strong>도서관 바로가기</strong><p><a href="https://lib.daegu.ac.kr">창파도서관 홈페이지</a> · 대출·반납 담당 053-850-5472</p></aside>
+<figure class="figure small-phone" style="--ih:68mm"><img src="assets/map-home.png" alt="실제 생활지도에서 도서관·열람실 분류를 선택할 수 있습니다."/><figcaption>실제 생활지도에서 도서관·열람실 분류를 선택할 수 있습니다.</figcaption></figure>
+</div></main><footer class="foot"><div><a href="https://www.daegu.ac.kr/dept/1371/detail">도서관 학술정보팀</a> · <a href="https://m.daegu.ac.kr/data/pdf/2025_daegu_campus.pdf">학교 지도</a></div><a href="#p02" class="pageno">08 <small>/ 28</small></a></footer></section><section class="page " id="p09"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">학교 시설</span></header><main class="main"><div class="heading"><h1>수업 사이 식사하기</h1><p class=lead>운영시간은 학기·방학 및 식당 사정에 따라 달라집니다. 방문하기 전에 최신 안내를 확인하세요.</p></div><div class="body">
+<div class="food-list">
+<div class="food"><div class="food-photo"><img src="assets/food-ungji.jpg" alt="학교 공개 식당 사진"><small>학교 공개 사진</small></div><div class="food-content"><span class="code">W2-4 · 1층</span><h2>웅지관 학생식당</h2><div class="time"><b>평일</b> 08:00–19:00 <b>토요일</b> 10:00–14:00</div><p>한식 뷔페는 평일 11:00–14:00 안내. 소진 시 조기 종료될 수 있습니다.</p></div></div>
+<div class="food"><div class="food-photo"><img src="assets/food-east.jpg" alt="학교 공개 식당 사진"><small>학교 공개 사진</small></div><div class="food-content"><span class="code">E1-9 · 1층</span><h2>복지관(동편) 학생식당</h2><div class="time"><b>평일</b> 08:00–19:30 <b>토요일</b> 11:00–14:00</div><p>계절학기 평일 운영시간은 08:30–19:00으로 안내됩니다.</p></div></div>
+<div class="food"><div class="food-photo"><img src="assets/food-biho.jpg" alt="학교 공개 식당 사진"><small>학교 공개 사진</small></div><div class="food-content"><span class="code">비호생활관 · 2층</span><h2>다올 학생식당</h2><div class="time"><b>학기 중 평일</b> 08:05–18:40 <b>주말</b> 11:00–18:40</div><p>커뮤니티하우스(후생관)에 위치합니다. 방학 운영시간과 휴무일은 생활관 공지를 확인하세요.</p></div></div>
+</div>
+<aside class="note "><strong>오늘 운영 중인지 확인하기</strong><p><a href="https://www.daegu.ac.kr/restaurant/list">학교 식당 안내</a>와 <a href="https://dorm.daegu.ac.kr/page/3888">비호생활관 식당 및 카페</a>에서 이용시간을 확인하세요. 2027학년도 운영시간은 발행 전 재확인합니다.</p></aside>
+</div></main><footer class="foot"><div><a href="https://www.daegu.ac.kr/restaurant/list">학교 식당 안내</a> · <a href="https://dorm.daegu.ac.kr/page/3888">생활관 식당 및 카페</a></div><a href="#p02" class="pageno">09 <small>/ 28</small></a></footer></section><section class="page dense-page" id="p10"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">학교 시설</span></header><main class="main"><div class="heading"><h1>편의점·프린터·전자레인지</h1><p class=lead>필요한 시설의 위치, 사용 가능 여부, 운영시간을 함께 확인하세요.</p></div><div class="body">
+<div class="asset-grid">
+<div><table class="facility-table"><thead><tr><th>시설</th><th>위치 및 확인 사항</th></tr></thead><tbody><tr><td>이마트24 복지관점</td><td>E1-9 복지관(동편) 1층 · 지도 업체 안내 기준 08:00–22:00</td></tr><tr><td>이마트24 기숙사점</td><td>E1-10 부근 편의시설동 · 지도 업체 안내 24시간(00:00–08:00 무인)</td></tr><tr><td>CU 비호생활관점</td><td>커뮤니티하우스 · 학기 중 학교 상세 운영시간 안내 확인</td></tr><tr><td>세븐일레븐</td><td>신애·입지 6호관 지하 1층 · 방학 운영 확인 필요</td></tr><tr><td>DG마트</td><td>E3-5 부근 IT·공과대학 본부동 2층 · 최신 운영시간 확인 필요</td></tr></tbody></table>
+<div class="box soft"><h3>프린터·복사실</h3><p>웅지관 2층, 창파도서관 1층 및 동편복지관, 옛 경상대 복사실은 과거 학교 안내 목록에 등장합니다. 현재 운영 여부와 정확한 층은 현장 확인이 필요합니다.</p></div>
+</div>
+<figure class="figure phone" style="--ih:141mm"><img src="assets/map-facility.png" alt="실제 생활지도 시설 정보 · 출처와 학생 현장 제보"/><figcaption>실제 생활지도 시설 정보 · 출처와 학생 현장 제보</figcaption></figure>
+</div>
+<div class="box soft"><div class="microwave-box"><img src="assets/biho-kitchen.jpg" alt="신애 5호관 공용시설"><div><h3>전자레인지</h3><p>생활관 공용 조리 공간에서 확인됩니다. 생활관 공용시설은 기숙사생만 이용할 수 있습니다. 비사생 이용 가능 장소는 현장 확인 후 추가합니다.</p><small>신애 5호관 생활관 공식 사진</small></div></div></div>
+</div></main><footer class="foot"><div><a href="https://dorm.daegu.ac.kr/page/3888">생활관 편의시설</a> · <a href="https://www.daegu.ac.kr/article/DG200/detail/501084">학교 과거 복사실 안내</a> · <a href="https://70th.daegu.ac.kr/resources/history/file/Daegu_University_70th_Story_2026.pdf#page=156">학교 70년사</a> · <a href="https://dorm.daegu.ac.kr/page/3885">생활관 출입 안내</a> · <a href="https://dorm.daegu.ac.kr/page/3065">호관 시설 사진</a></div><a href="#p02" class="pageno">10 <small>/ 28</small></a></footer></section><section class="page " id="p11"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">학교 시설</span></header><main class="main"><div class="heading"><h1>기숙사 생활에 익숙해지기</h1><p class=lead>비호생활관과 라이트하우스의 생활 안내, 공용시설 이용 방법을 확인하세요.</p></div><div class="body">
+<div class="photo-pair"><figure class="figure " style="--ih:63mm"><img src="assets/lighthouse-kitchen.jpg" alt="라이트하우스 공용 조리·휴게 공간(생활관 공식 사진)"/><figcaption>라이트하우스 공용 조리·휴게 공간(생활관 공식 사진)</figcaption></figure><figure class="figure " style="--ih:63mm"><img src="assets/hyangto-kitchen.jpg" alt="신애·입지 6호관 조리 공간(생활관 공식 사진)"/><figcaption>신애·입지 6호관 조리 공간(생활관 공식 사진)</figcaption></figure></div>
+<div class="grid two"><div class="box "><h3>입사 전</h3><ul class=""><li>생활관 입·퇴사 공지에서 준비물과 기한을 확인합니다.</li><li>배정된 호관의 위치와 출입 방법을 확인합니다.</li><li>호관별 운영 안내와 연락처를 저장합니다.</li></ul></div><div class="box "><h3>공용시설 이용</h3><ul class=""><li>조리실, 독서실, 휴게실, 세탁실 위치를 확인합니다.</li><li>공용시설 이용 수칙과 이용 대상은 생활관 안내를 따릅니다.</li><li>시설 문제가 있으면 생활관 관리실에 문의합니다.</li></ul></div></div>
+<div class="location-head muted"><span class="code">E1-10</span><h2>라이트하우스</h2><p>2025 지도상의 행복기숙사이며, 생활관 홈페이지는 현재 라이트하우스(구 행복기숙사)로 안내합니다.</p></div>
+<aside class="note "><strong>생활관 정보</strong><p><a href="https://dorm.daegu.ac.kr/main">비호생활관 홈페이지</a> · 생활관 문의 053-850-5262~8</p></aside>
+</div></main><footer class="foot"><div><a href="https://dorm.daegu.ac.kr/page/3087">라이트하우스 공식 시설 사진</a> · <a href="https://dorm.daegu.ac.kr/page/3065">호관 시설 안내</a> · <a href="https://dorm.daegu.ac.kr/page/3885">생활관 출입 시스템</a></div><a href="#p02" class="pageno">11 <small>/ 28</small></a></footer></section><section class="page " id="p12"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">학교 시설</span></header><main class="main"><div class="heading"><h1>도움이 필요할 때</h1><p class=lead>학업, 생활, 심리 상담 및 지원이 필요하다면 해당 학교 기관에 연락하세요.</p></div><div class="body">
+<div class="contact-list">
+<div><span class="symbol">☎</span><div><h3>학생행복콜센터</h3><p>학교 생활 및 담당 부서 문의</p></div><strong>053-850-5000</strong></div>
+<div><span class="symbol">＋</span><div><h3>보건진료소</h3><p>경산캠퍼스 건강 관련 문의 · 최신 운영 공지 확인</p></div><strong>053-850-4119</strong></div>
+<div><span class="symbol">♥</span><div><h3>학생생활상담센터</h3><p>진로취업관(W2-5) 3층 · 개인상담 및 심리검사 안내</p></div><strong><a href="https://consult.daegu.ac.kr/main">상담 안내</a></strong></div>
+<div><span class="symbol">◎</span><div><h3>장애학생지원센터</h3><p>W3-2 · 특수교육기념관 1층, 점자도서관 뒤편</p></div><strong>053-850-5205~6</strong></div>
+<div><span class="symbol">학</span><div><h3>아카데믹코칭센터</h3><p>학적, 전공, 졸업사정 관련 학사 상담</p></div><strong><a href="https://www.daegu.ac.kr/dept/1205/detail">센터 안내</a></strong></div>
+</div>
+<aside class="note "><strong>긴급상황</strong><p>위급한 상황에서는 119에 신고하고 현재 위치와 건물 번호를 알려주세요. 교내 보건진료소 및 학교의 대응 안내도 확인하세요.</p></aside>
+</div></main><footer class="foot"><div><a href="https://www.daegu.ac.kr/main">학교 대표번호</a> · <a href="https://www.daegu.ac.kr/page/148">보건진료 안내</a> · <a href="https://consult.daegu.ac.kr/main">상담센터</a> · <a href="https://www1.daegu.ac.kr/dept/871/detail">장애학생지원센터</a></div><a href="#p02" class="pageno">12 <small>/ 28</small></a></footer></section><section class="page " id="p13"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">교내 이동</span></header><main class="main"><div class="heading"><h1>사회과학 1관 → 공학 1관</h1><p class=lead>수업 동선 계획에 활용할 수 있는 대표 도보 길찾기 조회 결과입니다.</p></div><div class="body">
+<div class="routemetric"><div><p>도보 거리</p><strong>1.5<small>km</small></strong></div><div><p>예상 이동시간</p><strong>25<small>분</small></strong></div><span>2026.12.29<br>네이버지도</span></div>
+<div class="routebar"><div><span class="dot start"></span><b>사회과학 1관</b><small>W3-5</small></div><span>→</span><div><span class="dot end"></span><b>공학 1관</b><small>E3-5</small></div></div>
+<figure class="figure " style="--ih:105mm"><img src="assets/route-main.jpg" alt="네이버지도 도보 길찾기 화면 · 추천 경로 1.5km / 25분"/><figcaption>네이버지도 도보 길찾기 화면 · 추천 경로 1.5km / 25분</figcaption></figure>
+<aside class="note "><strong>지도 조회 기준</strong><p>네이버지도에서 두 건물을 직접 선택하여 조회했습니다. 지도 제공 예상시간이며, 실제 보행거리와 이동시간은 현장 실측 후 반영합니다. <a href="https://map.naver.com/p/directions/3AxUfa,2zEb1a,%EB%8C%80%EA%B5%AC%EB%8C%80%ED%95%99%EA%B5%90%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%991%EA%B4%80,15438846,PLACE_POI/3AyrRm,2zE5hS,%EB%8C%80%EA%B5%AC%EB%8C%80%ED%95%99%EA%B5%90%EA%B3%B5%ED%95%991%EA%B4%80,38729592,PLACE_POI/-/walk">경로 열기</a></p></aside>
+</div></main><footer class="foot"><div><a href="https://map.naver.com/p/directions/3AxUfa,2zEb1a,%EB%8C%80%EA%B5%AC%EB%8C%80%ED%95%99%EA%B5%90%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%991%EA%B4%80,15438846,PLACE_POI/3AyrRm,2zE5hS,%EB%8C%80%EA%B5%AC%EB%8C%80%ED%95%99%EA%B5%90%EA%B3%B5%ED%95%991%EA%B4%80,38729592,PLACE_POI/-/walk">네이버지도 · 2026.12.29</a> · <a href="https://m.daegu.ac.kr/data/pdf/2025_daegu_campus.pdf">학교 캠퍼스지도</a></div><a href="#p02" class="pageno">13 <small>/ 28</small></a></footer></section><section class="page " id="p14"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">교내 이동</span></header><main class="main"><div class="heading"><h1>대표 경로 따라가기</h1><p class=lead>사회과학 1관에서 공학 1관까지의 주요 방향 전환을 확인하고 현장 표지와 함께 보세요.</p></div><div class="body">
+<figure class="figure " style="--ih:100mm"><img src="assets/route-main-map.jpg" alt="네이버지도 추천 도보 경로 · 캠퍼스 내부 이동"/><figcaption>네이버지도 추천 도보 경로 · 캠퍼스 내부 이동</figcaption></figure>
+<div class="route-steps">
+<div><span>출발</span><h3>사회과학 1관</h3><p>직진 47m → 우측 184m → 우측 177m</p></div>
+<div><span>중간</span><h3>캠퍼스 중심 방향</h3><p>좌측 443m → 우측 10m → 좌측 30m → 좌측 15m</p></div>
+<div><span>도착 방향</span><h3>공학 1관</h3><p>우측 400m → 우측 58m → 좌측 122m → 좌측 42m</p></div>
+</div>
+<aside class="note "><strong>현장 확인 예정</strong><p>출입구 위치, 경사로, 계단과 실제 통행 가능 여부를 확인합니다. 촬영 및 보행 실측 결과를 확보한 후 상세 안내를 보완합니다.</p></aside>
+</div></main><footer class="foot"><div><a href="https://map.naver.com/p/directions/3AxUfa,2zEb1a,%EB%8C%80%EA%B5%AC%EB%8C%80%ED%95%99%EA%B5%90%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%991%EA%B4%80,15438846,PLACE_POI/3AyrRm,2zE5hS,%EB%8C%80%EA%B5%AC%EB%8C%80%ED%95%99%EA%B5%90%EA%B3%B5%ED%95%991%EA%B4%80,38729592,PLACE_POI/-/walk/0">네이버지도 상세보기</a></div><a href="#p02" class="pageno">14 <small>/ 28</small></a></footer></section><section class="page " id="p15"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">교내 이동</span></header><main class="main"><div class="heading"><h1>다른 강의동 간 이동</h1><p class=lead>연속 수업이 있는 날에는 강의동 간 이동거리와 예상 소요시간을 먼저 확인하세요.</p></div><div class="body">
+<div class="route-secondary"><div><span class="code">E1-1 → E3-5</span><h2>인문 1관 → 공학 1관</h2><div class="secondary-metric"><b>641m</b><strong>10분</strong></div><figure class="figure " style="--ih:65mm"><img src="assets/route-humanities-engineering-map.jpg" alt="네이버지도 조회 결과"/><figcaption>네이버지도 조회 결과</figcaption></figure></div><div><span class="code">W1-7 → E1-1</span><h2>사범 1관 → 인문 1관</h2><div class="secondary-metric"><b>421m</b><strong>6분</strong></div><figure class="figure " style="--ih:65mm"><img src="assets/route-education-humanities-map.jpg" alt="네이버지도 조회 결과"/><figcaption>네이버지도 조회 결과</figcaption></figure></div></div>
+<div class="box soft"><h3>교내 순환버스</h3><p>2026년 공지된 운행기간은 종료되었습니다. 새 학기의 정류장, 운행시간 및 운행 여부는 학교의 2027년 공지를 확인하세요.</p></div>
+<aside class="note "><strong>이동 전 점검</strong><p>출발·도착 건물의 실제 출입구와 강의실 층을 확인하고, 다음 수업 시작 시간에 맞춰 이동하세요. 위 시간은 지도 서비스의 예상값입니다.</p></aside>
+</div></main><footer class="foot"><div><a href="https://map.naver.com/p/directions/3AycUA,2zE3w9,%EB%8C%80%EA%B5%AC%EB%8C%80%ED%95%99%EA%B5%90%20%EC%9D%B8%EB%AC%B81%EA%B4%80,15439164,PLACE_POI/3AyrRm,2zE5hS,%EB%8C%80%EA%B5%AC%EB%8C%80%ED%95%99%EA%B5%90%EA%B3%B5%ED%95%991%EA%B4%80,38729592,PLACE_POI/-/walk">인문–공학</a> · <a href="https://map.naver.com/p/directions/3Ay4ec,2zE7XD,%EB%8C%80%EA%B5%AC%EB%8C%80%ED%95%99%EA%B5%90%EC%82%AC%EB%B2%941%EA%B4%80,15438985,PLACE_POI/3AycUA,2zE3w9,%EB%8C%80%EA%B5%AC%EB%8C%80%ED%95%99%EA%B5%90%20%EC%9D%B8%EB%AC%B81%EA%B4%80,15439164,PLACE_POI/-/walk">사범–인문</a> · <a href="https://ecse.daegu.ac.kr/article/table_01/detail/226883?category_cd=&amp;pageIndex=1&amp;searchCondition=&amp;searchKeyword=">순환버스 공지</a></div><a href="#p02" class="pageno">15 <small>/ 28</small></a></footer></section><section class="page " id="p16"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">학교 시스템</span></header><main class="main"><div class="heading"><h1>학교 홈페이지 활용하기</h1><p class=lead>입학 공지, 학사일정, 시간표 등 학교의 공식 안내는 홈페이지에서 확인할 수 있습니다.</p></div><div class="body">
+<div class="linkhero"><p>대구대학교 공식 홈페이지</p><strong>daegu.ac.kr</strong><a href="https://www.daegu.ac.kr/main">홈페이지 열기　↗</a></div>
+<div class="grid two"><div class="box "><h3>학사일정</h3><div class="flow"><span>학사안내</span><span aria-hidden="true" class="flow-arrow">→</span><span>학사일정</span><span aria-hidden="true" class="flow-arrow">→</span><span>대학</span></div><p>수강신청, 수강변경, 시험 등 학기 일정을 확인합니다.</p></div><div class="box "><h3>수업시간표</h3><div class="flow"><span>학사안내</span><span aria-hidden="true" class="flow-arrow">→</span><span>수업</span><span aria-hidden="true" class="flow-arrow">→</span><span>수강신청/시간표</span></div><p>수강신청 안내, 강의실 관련 자료, IT서비스 PDF를 확인합니다.</p></div></div>
+<div class="box soft"><h3>학생 종합정보시스템</h3><div class="flow"><span>학교 홈페이지</span><span aria-hidden="true" class="flow-arrow">→</span><span>종합정보시스템</span><span aria-hidden="true" class="flow-arrow">→</span><span>학생 TIGERS</span></div><p>수업, 성적, 등록 및 학생업무를 조회할 수 있는 학교 시스템으로 이동합니다.</p></div>
+<aside class="note "><strong>학교 공지의 최신 날짜 확인</strong><p>공식 사이트 개편에 따라 메뉴 배치가 달라질 수 있습니다. 본 안내는 2026학년도 학교 공식 문서와 공개 페이지에서 확인한 메뉴 경로를 바탕으로 작성했습니다.</p></aside>
+</div></main><footer class="foot"><div><a href="https://www.daegu.ac.kr/main">공식 홈페이지</a> · <a href="https://m.daegu.ac.kr/schedule/detail?schedule_info_seq=1">학사일정</a> · <a href="https://www.daegu.ac.kr/page/110">수강신청·시간표</a></div><a href="#p02" class="pageno">16 <small>/ 28</small></a></footer></section><section class="page system-page" id="p17"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">학교 시스템</span></header><main class="main"><div class="heading"><h1>TIGERS+ 시작하기</h1><p class=lead>학생 종합정보시스템에 접속해 학번을 확인하고 계정을 준비합니다.</p></div><div class="body">
+<div class="flow"><span>학교 홈페이지</span><span aria-hidden="true" class="flow-arrow">→</span><span>종합정보시스템(학생)</span><span aria-hidden="true" class="flow-arrow">→</span><span>학번·비밀번호 로그인</span></div>
+<figure class="figure system" style="--ih:100mm"><img src="assets/tigers-login.jpg" alt="학교 공개 신·편입생 학사매뉴얼의 로그인 화면 예시(구 화면)"/><figcaption>학교 공개 신·편입생 학사매뉴얼의 로그인 화면 예시(구 화면)</figcaption></figure>
+<ol class="steps"><li><div><strong>아이디 확인</strong><p>학생 선택 화면에서 아이디 찾기 기능을 이용하고 학교 안내에 따라 학번을 확인합니다.</p></div></li><li><div><strong>비밀번호 설정</strong><p>학교가 안내한 초기 비밀번호를 확인한 뒤 최초 로그인 시 변경합니다.</p></div></li><li><div><strong>비밀번호를 잊었다면</strong><p>로그인 화면의 비밀번호 초기화 기능에서 본인 확인 후 안내에 따라 변경합니다.</p></div></li></ol>
+<aside class="note subtle"><strong>최신 로그인 화면 확인 예정</strong><p>공개 구 화면 예시를 참조했습니다. 실제 2027년 로그인 UI와 메뉴 배치는 발행 전 확인 예정입니다. <a href="https://m.daegu.ac.kr/branch_point.html">학생 TIGERS 선택 페이지</a></p></aside>
+</div></main><footer class="foot"><div><a href="https://www.daegu.ac.kr/data/pdf/lecture/2026_2/2026_2_lecture_06.pdf">학교 IT서비스 안내</a> · <a href="https://m.daegu.ac.kr/cmmn/fileDown.do?filename=%EC%8B%A0%ED%8E%B8%EC%9E%85%EC%83%9D+%ED%95%99%EC%82%AC%EB%A7%A4%EB%89%B4%EC%96%BC.pdf&amp;filepath=%2Ffiles%2Farticle%2FDG159%2F570102%2F&amp;filerealname=18DF8C7A449149608A27D1506CD5F54E.pdf">학교 공개 신·편입생 학사매뉴얼</a></div><a href="#p02" class="pageno">17 <small>/ 28</small></a></footer></section><section class="page system-page" id="p18"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">학교 시스템</span></header><main class="main"><div class="heading"><h1>시간표·강의실·수업계획서 확인</h1><p class=lead>수강하고 싶은 과목의 수업 시간과 장소를 먼저 확인하세요.</p></div><div class="body">
+<div class="box "><h3>수업시간표 검색</h3><div class="flow"><span>TIGERS+</span><span aria-hidden="true" class="flow-arrow">→</span><span>수업업무</span><span aria-hidden="true" class="flow-arrow">→</span><span>검색업무</span><span aria-hidden="true" class="flow-arrow">→</span><span>시간표 검색</span></div><p>학과·과목 등 검색 조건을 확인하고 강좌의 요일, 교시, 강의실을 살펴봅니다.</p></div>
+<div class="box "><h3>수업계획서 검색</h3><div class="flow"><span>TIGERS+</span><span aria-hidden="true" class="flow-arrow">→</span><span>수업업무</span><span aria-hidden="true" class="flow-arrow">→</span><span>검색업무</span><span aria-hidden="true" class="flow-arrow">→</span><span>수업계획서 검색</span></div><p>수업 내용과 평가 방법, 담당 교수의 안내를 확인합니다.</p></div>
+<figure class="figure system" style="--ih:83mm"><img src="assets/enroll-search.jpg" alt="학교 공개 학사매뉴얼의 개설교과목 조회 예시(구 화면)"/><figcaption>학교 공개 학사매뉴얼의 개설교과목 조회 예시(구 화면)</figcaption></figure>
+<aside class="note "><strong>강의실 표기 예시</strong><p>인문1관-1324처럼 건물명과 호실이 표시됩니다. 건물명과 번호를 함께 생활지도에서 검색하고 실제 시간표의 최신 장소를 확인하세요.</p></aside>
+</div></main><footer class="foot"><div><a href="https://www.daegu.ac.kr/data/pdf/lecture/2026_2/2026_2_lecture_01.pdf">2026 수강신청 안내</a> · <a href="https://m.daegu.ac.kr/cmmn/fileDown.do?filename=%EC%8B%A0%ED%8E%B8%EC%9E%85%EC%83%9D+%ED%95%99%EC%82%AC%EB%A7%A4%EB%89%B4%EC%96%BC.pdf&amp;filepath=%2Ffiles%2Farticle%2FDG159%2F570102%2F&amp;filerealname=18DF8C7A449149608A27D1506CD5F54E.pdf">학교 공개 학사매뉴얼</a> · <a href="https://swag-dragon86.github.io/daegu-campus-map-2027/">생활지도</a></div><a href="#p02" class="pageno">18 <small>/ 28</small></a></footer></section><section class="page system-page" id="p19"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">학교 시스템</span></header><main class="main"><div class="heading"><h1>수강신청 따라 하기</h1><p class=lead>학과가 안내하는 필수 교과목과 신청 가능 학점을 먼저 확인합니다.</p></div><div class="body">
+<ol class="steps"><li><div><strong>준비</strong><p>TIGERS+에서 수강학점안내와 수업계획서를 확인합니다.</p></div></li><li><div><strong>장바구니</strong><p>예비 수강신청 기간에 희망 과목을 확인합니다. 학기별 학교 안내에서 자동 이관 여부와 조건을 살펴봅니다.</p></div></li><li><div><strong>본 수강신청</strong><p>수강신청 화면에서 개설과목을 검색하고 신청할 과목을 선택합니다.</p></div></li><li><div><strong>최종 확인</strong><p>수강신청내역조회에서 신청한 과목과 시간표를 확인합니다.</p></div></li></ol>
+<figure class="figure system" style="--ih:92mm"><img src="assets/enroll-apply.jpg" alt="학교 공개 학사매뉴얼의 개설교과목 검색 및 수강신청 예시(구 화면)"/><figcaption>학교 공개 학사매뉴얼의 개설교과목 검색 및 수강신청 예시(구 화면)</figcaption></figure>
+<aside class="note "><strong>수강신청일 확인</strong><p>학교 학사일정표 기준 2027학년도 신입생 수강신청일은 2월 26일입니다. 세부 시간은 학과 및 학사공지를 반드시 확인하세요.</p></aside>
+</div></main><footer class="foot"><div><a href="https://www.daegu.ac.kr/page/110">수강신청/시간표</a> · <a href="https://www.daegu.ac.kr/data/pdf/lecture/2026_2/2026_2_lecture_01.pdf">2026 수강신청 안내</a> · <a href="https://m.daegu.ac.kr/schedule/detail?schedule_info_seq=1">학사일정</a></div><a href="#p02" class="pageno">19 <small>/ 28</small></a></footer></section><section class="page system-page" id="p20"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">학교 시스템</span></header><main class="main"><div class="heading"><h1>수강변경과 신청 결과 확인</h1><p class=lead>신청기간과 정정기간 내에 수강 결과를 직접 확인하세요.</p></div><div class="body">
+<div class="system-split"><figure class="figure system" style="--ih:96mm"><img src="assets/enroll-menu.jpg" alt="학교 공개 매뉴얼의 로그인 후 메뉴 예시(구 화면)"/><figcaption>학교 공개 매뉴얼의 로그인 후 메뉴 예시(구 화면)</figcaption></figure><div><div class="box "><h3>수강신청내역조회</h3><p>신청한 과목, 시간, 학점을 확인합니다. 중복 수업과 강의동 간 이동 가능성도 확인하세요.</p></div><div class="box "><h3>수강변경</h3><p>학교가 정한 수강변경 기간에 과목의 남은 정원과 조건을 확인하고 변경합니다.</p></div></div></div>
+<div class="box soft"><h3>수강허가 신청</h3><div class="flow"><span>TIGERS+</span><span aria-hidden="true" class="flow-arrow">→</span><span>수업업무</span><span aria-hidden="true" class="flow-arrow">→</span><span>신청업무</span><span aria-hidden="true" class="flow-arrow">→</span><span>수강허가신청</span></div><p>수강인원 초과 등 상황에서 해당 학기 공지의 대상·기한·담당교수 승인 조건을 확인합니다.</p></div>
+<div class="box "><h3>확인할 항목</h3><ul class="checklist"><li>최종 수강신청 과목 및 신청학점</li><li>수업 요일, 교시와 담당 교수</li><li>건물명과 강의실 번호</li><li>개강 후 학과 및 담당 교수의 변경 공지</li></ul></div>
+</div></main><footer class="foot"><div><a href="https://www.daegu.ac.kr/data/pdf/lecture/2026_2/2026_2_lecture_01.pdf">2026 수강신청 안내</a> · <a href="https://m.daegu.ac.kr/cmmn/fileDown.do?filename=%EC%8B%A0%ED%8E%B8%EC%9E%85%EC%83%9D+%ED%95%99%EC%82%AC%EB%A7%A4%EB%89%B4%EC%96%BC.pdf&amp;filepath=%2Ffiles%2Farticle%2FDG159%2F570102%2F&amp;filerealname=18DF8C7A449149608A27D1506CD5F54E.pdf">학교 공개 학사매뉴얼</a> · <a href="https://m.daegu.ac.kr/schedule/detail?schedule_info_seq=1">학사일정</a></div><a href="#p02" class="pageno">20 <small>/ 28</small></a></footer></section><section class="page " id="p21"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">학교 시스템</span></header><main class="main"><div class="heading"><h1>성적 조회 방법</h1><p class=lead>성적 공시, 이의신청 및 최종 성적 확인 기간은 학기별 학교 공지에서 확인합니다.</p></div><div class="body">
+<div class="linkhero smaller"><p>성적공시 메뉴 경로</p><div class="flow"><span>TIGERS+</span><span aria-hidden="true" class="flow-arrow">→</span><span>수업업무</span><span aria-hidden="true" class="flow-arrow">→</span><span>검색업무</span><span aria-hidden="true" class="flow-arrow">→</span><span>성적공시</span></div></div>
+<ol class="steps"><li><div><strong>성적 공시 전</strong><p>학교의 해당 학기 성적평가 안내를 확인합니다. 수업평가와 전자설문을 필요한 기간에 완료합니다.</p></div></li><li><div><strong>성적 열람</strong><p>성적공시 메뉴에서 안내된 기간에 교과목별 성적을 확인합니다.</p></div></li><li><div><strong>이의신청</strong><p>성적처리 착오가 있는 경우 이의신청 기간에 해당 교과목 담당 교수에게 문의합니다.</p></div></li><li><div><strong>최종 성적</strong><p>정정 기간이 끝난 뒤 최종 성적을 다시 확인합니다.</p></div></li></ol>
+<div class="grid two"><div class="box "><h3>성적이 보이지 않을 때</h3><ul class=""><li>담당 교수의 성적 입력·공시 여부</li><li>수업평가 및 전자설문 완료 여부</li><li>연락처·주소 등 필수 정보 입력 여부</li></ul></div><div class="box "><h3>확인 자료</h3><p>2026학년도 2학기 공식 성적평가 안내에서 성적공시 메뉴와 열람 불가 사유를 확인했습니다.</p><p><a href="https://www.daegu.ac.kr/data/pdf/lecture/2026_2/2026_2_lecture_02.pdf">공식 성적평가 안내</a></p></div></div>
+<aside class="note "><strong>실제 조회 화면</strong><p>학생 로그인 이후의 최신 성적 화면은 제작팀 확인 후 추가합니다.</p></aside>
+</div></main><footer class="foot"><div><a href="https://www.daegu.ac.kr/data/pdf/lecture/2026_2/2026_2_lecture_02.pdf">학교 성적평가 안내</a> · <a href="https://m.daegu.ac.kr/schedule/detail?schedule_info_seq=1">학사일정</a></div><a href="#p02" class="pageno">21 <small>/ 28</small></a></footer></section><section class="page system-page" id="p22"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">학교 시스템</span></header><main class="main"><div class="heading"><h1>스마트 LMS와 전자출결</h1><p class=lead>입학 초기에 학교 공식 앱과 교내 Wi-Fi를 준비하세요.</p></div><div class="body">
+<figure class="figure system" style="--ih:92mm"><img src="assets/ios-wifi-1.jpg" alt="2026학년도 IT서비스 안내의 iOS Wi-Fi 연결 예시 화면"/><figcaption>2026학년도 IT서비스 안내의 iOS Wi-Fi 연결 예시 화면</figcaption></figure>
+<div class="grid two"><div class="box "><h3>스마트 LMS</h3><ul class=""><li>홈페이지 또는 lms.daegu.ac.kr 접속</li><li>TIGERS+ 계정으로 로그인</li><li>학교에서 안내하는 2차 인증 완료</li><li>마이페이지의 수강과정에서 공지, 과제, 자료 확인</li></ul></div><div class="box "><h3>전자출결</h3><ul class=""><li>학교 Smart Campus 앱 설치 안내 확인</li><li>스마트 DU 전자출결 앱 준비</li><li>스마트폰은 DU Mobile Wi-Fi 연결</li><li>강의실 QR코드 또는 안내된 태깅 방법 이용</li></ul></div></div>
+<aside class="note "><strong>출결 오류가 발생하면</strong><p>담당 교수에게 바로 알려 출결 확인을 요청하세요. 학교의 IT서비스 안내에서 오류 문의 방법을 확인할 수 있습니다.</p></aside>
+</div></main><footer class="foot"><div><a href="https://www.daegu.ac.kr/data/pdf/lecture/2026_2/2026_2_lecture_06.pdf">2026 IT서비스 안내</a> · <a href="https://lms.daegu.ac.kr/">스마트 LMS</a></div><a href="#p02" class="pageno">22 <small>/ 28</small></a></footer></section><section class="page " id="p23"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">외국인 유학생</span></header><main class="main"><div class="heading"><h1>학교생활에 적응하기</h1><p class=lead>외국인 유학생도 학사 안내와 캠퍼스 생활지도를 통해 수업과 생활 정보를 확인할 수 있습니다.</p></div><div class="body">
+<div class="grid two"><div class="box "><h3>수업을 시작할 때</h3><ul class=""><li>학번과 TIGERS+ 계정 확인</li><li>소속 학과에서 전공 및 필수 교과목 안내 받기</li><li>수강신청 결과와 강의실 확인</li><li>스마트 LMS 강의 공지 및 과제 확인</li></ul></div><div class="box "><h3>생활을 시작할 때</h3><ul class=""><li>생활관 입사와 이용 규정 확인</li><li>교내 시설의 위치와 이용시간 확인</li><li>학교의 연락처·이메일 업데이트</li><li>어려움이 생기면 국제처 담당자에게 문의</li></ul></div></div>
+<div class="phrase-table"><h2>학교생활에서 자주 사용하는 용어</h2><table class=""><thead><tr><th>용어</th><th>의미</th></tr></thead><tbody><tr><td>수강신청</td><td>학기에 들을 교과목을 신청하는 절차</td></tr><tr><td>강의실</td><td>수업을 진행하는 교실</td></tr><tr><td>학번</td><td>학생에게 부여된 식별 번호</td></tr><tr><td>학사공지</td><td>수업과 학적 등 학교 생활 관련 공식 안내</td></tr><tr><td>전자출결</td><td>앱 등을 이용하여 수업 출석을 확인하는 절차</td></tr></tbody></table></div>
+<aside class="note "><strong>유학생 안내</strong><p>2027학년도 외국인 유학생 신입학 안내 및 오리엔테이션 자료를 학교 국제처에서 확인하세요.</p></aside>
+</div></main><footer class="foot"><div><a href="https://global.daegu.ac.kr/page/3221">국제처 소개</a> · <a href="https://www.daegu.ac.kr/data/pdf/lecture/2026_2/2026_2_lecture_06.pdf">학교 IT서비스 안내</a></div><a href="#p02" class="pageno">23 <small>/ 28</small></a></footer></section><section class="page " id="p24"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">외국인 유학생</span></header><main class="main"><div class="heading"><h1>국제처와 지원 서비스</h1><p class=lead>입학 및 학교생활 관련 궁금한 사항은 담당 부서의 안내를 확인합니다.</p></div><div class="body">
+<div class="linkhero smaller"><p>대구대학교 국제처</p><strong>global.daegu.ac.kr</strong><a href="https://global.daegu.ac.kr/page/3221">국제처 담당 업무 바로가기</a></div>
+<div class="grid two"><div class="box "><h3>입학·유학생 관리</h3><p>입학 및 외국인 학생 지원, 유학생 전용 생활관 관련 문의 담당 부서를 확인합니다.</p></div><div class="box "><h3>체류 관련 문의</h3><p>체류·비자·학생보험 관련 개인별 절차와 제출서류는 국제처 담당자의 최신 안내를 확인합니다.</p></div></div>
+<div class="grid two"><div class="box "><h3>한국어 및 학습 지원</h3><p>한국어교육센터와 TOPIK 등 관련 공지, 학습과 국제교류 프로그램을 확인합니다.</p></div><div class="box "><h3>학교생활 상담</h3><p>소속 학과와 국제처의 학생생활 안내를 활용하고, 도움이 필요할 때 담당자에게 문의합니다.</p></div></div>
+<table class=""><thead><tr><th>문의 분야</th><th>학교 국제처 공식 안내 연락처</th></tr></thead><tbody><tr><td>외국인 유학생 지원·관리</td><td>053-850-5682 / 5683</td></tr><tr><td>한국어교육센터 및 TOPIK</td><td>053-850-5692</td></tr><tr><td>체류·비자·학생보험 관련 문의</td><td>053-850-5697</td></tr></tbody></table>
+<aside class="note "><strong>유의사항</strong><p>2027학년도 입학 및 체류 관련 세부 절차는 최신 공식 안내와 담당자 확인이 필요합니다. 개인별 조건에 따라 필요한 서류가 달라질 수 있습니다.</p></aside>
+</div></main><footer class="foot"><div><a href="https://global.daegu.ac.kr/page/3221">국제처 담당 업무 및 연락처</a></div><a href="#p02" class="pageno">24 <small>/ 28</small></a></footer></section><section class="page " id="p25"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">신입생 경험</span></header><main class="main"><div class="heading"><h1>신입생 경험 설문조사</h1><p class=lead>신입생이 실제로 겪은 어려움과 필요한 정보를 가이드에 반영하기 위한 조사입니다.</p></div><div class="body">
+<div class="status-block"><div><span class="tag">조사 준비 중</span><h2>실제 응답 수집 전</h2><p>설문지 초안 12문항을 작성했으며 실제 응답 수집은 아직 시작하지 않았습니다.</p></div><div class="status-number">12<small> 문항</small></div></div>
+<div class="survey-grid"><div class="grid two"><div class="box "><h3>01　강의실 찾기</h3><p>건물명, 강의실 번호, 안내 표지 이용 경험</p></div><div class="box "><h3>02　교내 이동</h3><p>연속 수업 사이 이동시간 및 불편한 경로</p></div><div class="box "><h3>03　시설 이용</h3><p>편의시설 위치, 운영시간, 예약·결제 정보</p></div><div class="box "><h3>04　학교 시스템</h3><p>TIGERS+, 수강신청, LMS와 전자출결 경험</p></div><div class="box "><h3>05　유학생 지원</h3><p>학교생활 적응에 필요한 정보 및 지원</p></div><div class="box "><h3>06　개선 의견</h3><p>직접 겪은 상황과 가이드에 바라는 정보</p></div></div></div>
+<aside class="note "><strong>결과 반영 방법</strong><p>실제 응답자 수, 조사 기간, 객관식 응답 비율 및 익명 주관식 응답을 집계한 뒤 이 쪽에 조사 결과를 추가합니다.</p></aside>
+</div></main><footer class="foot"><div>설문지 초안 12문항 · 실제 응답 미확보</div><a href="#p02" class="pageno">25 <small>/ 28</small></a></footer></section><section class="page " id="p26"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">신입생 경험</span></header><main class="main"><div class="heading"><h1>상황별 해결 안내</h1><p class=lead>학교의 공식 안내와 기존 생활지도 자료를 바탕으로 정리한 첫 판의 이용 방법입니다.</p></div><div class="body">
+<div class="solution-list">
+<div><span>01</span><div><h3>강의실을 어디서 찾을지 모르겠어요.</h3><p>시간표에서 건물명·호실을 확인하고 캠퍼스 생활지도에 함께 입력하세요.</p></div><a href="#p06">06–07쪽 ↗</a></div>
+<div><span>02</span><div><h3>연속 수업 사이 이동시간이 걱정돼요.</h3><p>강의동 간 도보 경로를 조회하고 두 수업 사이의 이동 가능 시간을 확인하세요.</p></div><a href="#p13">13–15쪽 ↗</a></div>
+<div><span>03</span><div><h3>프린터나 식당 위치를 알고 싶어요.</h3><p>지도에서 시설 분류를 선택하고 담당 기관의 최신 위치·운영시간 안내를 확인하세요.</p></div><a href="#p08">08–12쪽 ↗</a></div>
+<div><span>04</span><div><h3>수강신청 화면이 처음이라 어려워요.</h3><p>학교의 수강신청 안내를 읽고 신청 가능 학점과 신청 결과를 차례로 확인하세요.</p></div><a href="#p17">17–22쪽 ↗</a></div>
+<div><span>05</span><div><h3>유학생 관련 정보를 어디서 확인하나요?</h3><p>학교 국제처와 소속 학과의 최신 신입생 안내를 확인하세요.</p></div><a href="#p23">23–24쪽 ↗</a></div></div>
+<aside class="note "><strong>제작 초안</strong><p>위 항목은 공식 자료 기반의 사용 안내입니다. 실제 설문 응답이 확보되면 발견된 어려움의 우선순위와 해결 방법을 다시 구성합니다.</p></aside>
+</div></main><footer class="foot"><div>제작용 상황별 이용 안내 · 설문 결과는 추후 반영</div><a href="#p02" class="pageno">26 <small>/ 28</small></a></footer></section><section class="page " id="p27"><header class="top"><span class="bookname">대구대학교 <b>신입생 캠퍼스 생활 가이드</b></span><span class="chapter">출처 및 최신 정보</span></header><main class="main"><div class="heading"><h1>공식 자료와 최신 공지</h1><p class=lead>2026년 12월 29일까지 확인한 주요 자료입니다. 아래 링크에서 최신 공지를 열어볼 수 있습니다.</p></div><div class="body">
+<div class="sources-list">
+<div class="grid two"><div class="box "><h3>캠퍼스·경로</h3><ul class=""><li><a href="https://m.daegu.ac.kr/page/54">학교 캠퍼스지도 및 오시는 길</a></li><li><a href="https://m.daegu.ac.kr/data/pdf/2025_daegu_campus.pdf">2025 공식 캠퍼스 지도 PDF</a></li><li><a href="https://www.daegu.ac.kr/data/pdf/lecture/2026_1/2026_1_lecture_07_09.pdf">2026 건물 명칭 변경 내역</a></li><li><a href="https://map.naver.com/p/directions/3AxUfa,2zEb1a,%EB%8C%80%EA%B5%AC%EB%8C%80%ED%95%99%EA%B5%90%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%991%EA%B4%80,15438846,PLACE_POI/3AyrRm,2zE5hS,%EB%8C%80%EA%B5%AC%EB%8C%80%ED%95%99%EA%B5%90%EA%B3%B5%ED%95%991%EA%B4%80,38729592,PLACE_POI/-/walk">네이버지도 대표 도보 경로</a></li><li><a href="https://swag-dragon86.github.io/daegu-campus-map-2027/">캠퍼스 생활지도</a></li></ul></div><div class="box "><h3>학교 시설</h3><ul class=""><li><a href="https://www.daegu.ac.kr/dept/1371/detail">창파도서관 학술정보팀</a></li><li><a href="https://www.daegu.ac.kr/restaurant/list">학교 식당 안내</a></li><li><a href="https://dorm.daegu.ac.kr/page/3888">생활관 식당 및 카페</a></li><li><a href="https://dorm.daegu.ac.kr/page/3087">라이트하우스 시설 안내</a></li><li><a href="https://dorm.daegu.ac.kr/page/3885">생활관 공용시설 출입 안내</a></li><li><a href="https://70th.daegu.ac.kr/resources/history/file/Daegu_University_70th_Story_2026.pdf#page=156">학교 70년사 편의시설 목록</a></li></ul></div></div>
+<div class="grid two"><div class="box "><h3>교무 및 시스템</h3><ul class=""><li><a href="https://m.daegu.ac.kr/schedule/detail?schedule_info_seq=1">학교 학사일정</a></li><li><a href="https://www.daegu.ac.kr/page/110">학교 수강신청·시간표</a></li><li><a href="https://www.daegu.ac.kr/data/pdf/lecture/2026_2/2026_2_lecture_01.pdf">2026학년도 2학기 수강신청 안내</a></li><li><a href="https://www.daegu.ac.kr/data/pdf/lecture/2026_2/2026_2_lecture_02.pdf">2026학년도 2학기 성적평가 안내</a></li><li><a href="https://www.daegu.ac.kr/data/pdf/lecture/2026_2/2026_2_lecture_06.pdf">2026학년도 IT서비스 안내</a></li><li><a href="https://m.daegu.ac.kr/cmmn/fileDown.do?filename=%EC%8B%A0%ED%8E%B8%EC%9E%85%EC%83%9D+%ED%95%99%EC%82%AC%EB%A7%A4%EB%89%B4%EC%96%BC.pdf&amp;filepath=%2Ffiles%2Farticle%2FDG159%2F570102%2F&amp;filerealname=18DF8C7A449149608A27D1506CD5F54E.pdf">학교 신·편입생 학사매뉴얼</a></li><li><a href="https://lms.daegu.ac.kr/">스마트 LMS</a></li></ul></div><div class="box "><h3>학생 지원</h3><ul class=""><li><a href="https://global.daegu.ac.kr/page/3221">국제처</a></li><li><a href="https://consult.daegu.ac.kr/main">학생생활상담센터</a></li><li><a href="https://www1.daegu.ac.kr/dept/871/detail">장애학생지원센터</a></li><li><a href="https://www.daegu.ac.kr/page/148">보건진료 안내</a></li><li><a href="https://ecse.daegu.ac.kr/article/table_01/detail/226883?category_cd=&amp;pageIndex=1&amp;searchCondition=&amp;searchKeyword=">2026 교내 순환버스 공지</a></li></ul></div></div>
+</div>
+<aside class="note "><strong>발행 전 확인 항목</strong><p>2027학년도 운영시간·학사 공지, 최신 TIGERS+ 화면, 현장 보행 실측, 실제 설문 결과 및 캠퍼스 실물 사진을 추가 확인합니다.</p></aside>
+</div></main><footer class="foot"><div>직접 확인 자료와 공식 링크 · 2026.12.29 기준</div><a href="#p02" class="pageno">27 <small>/ 28</small></a></footer></section><section class="page cover back" id="p28">
+<div class="back-top"><div class="flag"><img src="../assets/du-symbol.png" alt="" width="32" height="32"> 대구대학교 경산캠퍼스</div><span>2027학년도</span></div>
+<div class="back-body"><h1>학교생활을<br>더 편리하게.</h1><p>건물 번호, 강의실, 시설 위치가 궁금할 때 캠퍼스 생활지도를 이용하세요.</p><a class="back-qr" href="https://swag-dragon86.github.io/daegu-campus-map-2027/"><img src="assets/qr.png" alt="캠퍼스 생활지도 QR"/><b>캠퍼스 생활지도</b><span>QR 스캔 또는 클릭</span></a></div>
+<div class="back-contact"><div><small>학교 대표번호</small><strong>053-850-5000</strong></div><div><small>대구대학교 홈페이지</small><strong><a href="https://www.daegu.ac.kr/main">daegu.ac.kr</a></strong></div></div>
+<div class="back-bottom">학생 제작용 제1판 초안 · 자료 확인일 2026.12.29<br>현장 실측 및 설문 결과는 추후 반영합니다.</div></section></body></html>
