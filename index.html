@@ -10,7 +10,7 @@
     // Public client config only. Never put a service_role key here.
     const SUPABASE_URL = 'https://nbfeexrmcowriaughdjx.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5iZmVleHJtY293cmlhdWdoZGp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwODk0MjcsImV4cCI6MjExMzY2NTQyN30.GJAvoC0xI-YUyVqXq9TpRh80gSDxRIPdBK0PI2UOgco';
-    // 上传完照片后改为 false 即可关闭云端同步并退回仅本地保存
+    // Set false to keep comments and facility updates on the current device only.
     const CLOUD_SYNC_ENABLED = true;
     const CAMPUS_IMAGE = './du_campus_map_web.jpg';
     const MAP_SIZE = { width: 3200, height: 2513 };
@@ -142,28 +142,7 @@
     .sheet-toggle { display: none; }
     .sheet-handle { display: none; }
     .sheet-scroll { overflow: auto; overscroll-behavior: contain; padding: 0 17px 20px; scrollbar-width: thin; }
-    .photo { display: grid; position: relative; aspect-ratio: 16 / 8.5; overflow: hidden; background: var(--soft); border: 1px solid var(--line); border-radius: 13px; }
-    .photo img { grid-area: 1 / 1; display: block; width: 100%; height: 100%; object-fit: contain; }
-    .photo.is-empty { aspect-ratio: auto; min-height: 88px; place-items: center; padding: 12px; border-style: dashed; }
-    .photo-pending { display: grid; justify-items: center; gap: 6px; color: var(--muted); font-size: .78rem; }
-    .photo-icon { position: relative; width: 24px; height: 18px; border: 1.5px solid currentColor; border-radius: 4px; }
-    .photo-icon::before { content: ""; position: absolute; top: 3px; right: 4px; width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
-    .photo-icon::after { content: ""; position: absolute; left: 4px; bottom: 3px; width: 8px; height: 8px; border: 1.5px solid currentColor; border-right: 0; border-bottom: 0; transform: rotate(45deg); }
-    .photo-arrow { z-index: 1; position: absolute; top: 50%; transform: translateY(-50%); width: 35px; height: 43px; border-radius: 10px; background: white; border: 1px solid var(--line); color: var(--deep); font-size: 24px; }
-    .photo-prev { left: 5px; } .photo-next { right: 5px; }
-    .photo-index { z-index: 1; align-self: end; justify-self: end; grid-area: 1 / 1; margin: 5px; padding: 3px 6px; border-radius: 6px; background: white; color: var(--green); font: 680 .68rem var(--mono); }
-    .photo.is-official { aspect-ratio: 16 / 9; }
-    .photo-official-source { z-index: 1; align-self: end; justify-self: start; grid-area: 1 / 1; margin: 5px; padding: 8px 10px; border-radius: 7px; background: white; color: var(--green); font-size: .76rem; font-weight: 680; }
-    .photo-upload { display: grid; gap: 7px; margin-top: 10px; }
-    .photo-upload-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-    .photo-upload-actions button { min-height: 44px; border: 1px solid var(--green); border-radius: 9px; background: white; color: var(--deep); font-size: .85rem; font-weight: 690; }
-    .photo-upload-actions button:first-child { background: var(--green); color: white; }
-    .photo-upload button:disabled { color: var(--muted); background: var(--soft); border-color: var(--line); cursor: default; }
-    .photo-upload-footer { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
-    .photo-upload-mode, .photo-upload-status { margin: 0; color: var(--muted); font-size: .74rem; line-height: 1.4; }
-    .photo-refresh { min-height: 36px; padding: 0 7px; border: 0; border-radius: 6px; color: var(--deep); font-weight: 670; font-size: .76rem; background: var(--soft); }
     .profile { padding-top: 4px; }
-    .photo-upload + .profile { padding-top: 17px; }
     .official-quick { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
     .official-quick a { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 9px; gap: 4px; border: 1px solid var(--line); border-radius: 8px; color: var(--deep); background: white; font-size: .77rem; font-weight: 700; text-decoration: none; }
     .official-quick a:hover { background: var(--quiet); }
@@ -173,6 +152,7 @@
     .official-media-list { display: grid; gap: 6px; }
     .official-media-card { display: flex; gap: 9px; align-items: center; padding: 7px; min-height: 58px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); text-decoration: none; }
     .official-media-card:hover { background: var(--quiet); }
+    .official-media-card.is-building-view { background: var(--quiet); }
     .official-media-card img { display: block; flex: none; width: 64px; height: 52px; object-fit: contain; border-radius: 5px; background: var(--soft); }
     .official-media-card > span { flex: 1; min-width: 0; font-size: .84rem; font-weight: 700; }
     .official-media-card small { display: block; color: var(--muted); font-size: .7rem; line-height: 1.35; font-weight: 500; margin-top: 3px; }
@@ -384,7 +364,6 @@
       .sheet-scroll { display: flex; flex-direction: column; padding-bottom: 15px; }
       .sheet:not(.is-expanded) .sheet-detail { display: none; }
       .sheet .profile { order: -1; padding-top: 0; }
-      .sheet .photo { flex: none; margin-top: 14px; }
       .rules-btn { width: 47px; padding-inline: 0; }
       .rules-btn > .rules-text { display: none; }
       .route-toggle { min-width: 46px; padding-inline: 6px; }
@@ -533,32 +512,6 @@
           </div>
         </div>
         <div class="sheet-scroll" id="sheet-scroll">
-          <section class="photo sheet-detail" id="photo" data-label="photos" hidden>
-            <img id="photo-image" alt="" hidden>
-            <div id="photo-pending" class="photo-pending" hidden>
-              <span class="photo-icon" aria-hidden="true"></span>
-              <span data-t="photoPending"></span>
-            </div>
-            <button id="photo-prev" class="photo-arrow photo-prev" type="button" data-label="prevPhoto">‹</button>
-            <button id="photo-next" class="photo-arrow photo-next" type="button" data-label="nextPhoto">›</button>
-            <span id="photo-index" class="photo-index" aria-live="polite"></span>
-            <a id="photo-official-source" class="photo-official-source" target="_blank" rel="noopener" hidden></a>
-          </section>
-          <section class="photo-upload sheet-detail" aria-labelledby="photo-upload-label">
-            <h3 id="photo-upload-label" class="sr-only" data-t="photoUpload"></h3>
-            <div class="photo-upload-actions">
-              <button id="photo-camera" type="button" data-t="photoCamera"></button>
-              <button id="photo-album" type="button" data-t="photoAlbum"></button>
-            </div>
-            <input id="photo-camera-input" type="file" accept="image/*" capture="environment" hidden>
-            <input id="photo-album-input" type="file" accept="image/*" hidden>
-            <div class="photo-upload-footer">
-              <p id="photo-upload-mode" class="photo-upload-mode"></p>
-              <button id="photo-refresh" type="button" class="photo-refresh" data-t="photoRefresh"></button>
-            </div>
-            <button id="photo-retry" type="button" class="photo-refresh" data-t="photoRetry" hidden></button>
-            <p id="photo-upload-status" class="photo-upload-status" role="status" hidden></p>
-          </section>
           <section class="profile" aria-labelledby="building-title">
             <h2 id="building-title"></h2>
             <div class="labels">
@@ -624,8 +577,7 @@
   </dialog>
   <script>
     // BUILDINGS is the only editable place list. Coordinates are [y, x] from the top-left of MAP_SIZE.
-    // Every place reserves ./photos/<lowercase-id>-1.jpg by default.
-    // Options: lms = timetable labels, aliases = searchable names, photos = additional/custom image paths.
+    // Options: lms = timetable labels, aliases = searchable names.
     // intro, shortcut and each tip use [KO, Chinese, EN]. Set tipsVerified to publish reviewed tips.
     function place(id, category, yx, names, options = {}) {
       const [ko, zh, en] = names;
@@ -633,7 +585,7 @@
         id, code: /^[WE]\d-\d+$/.test(id) ? id : null, category, yx,
         name: { ko, zh, en }, lms: [], aliases: [], facilities: [],
         hours: { monFri: '', sat: '', sun: '', note: '' },
-        photos: ['./photos/' + id.toLowerCase() + '-1.jpg'], tips: [], ...options
+        tips: [], ...options
       };
     }
 
@@ -776,7 +728,13 @@
       "E3-6": {"scene":"scene_150","nearby":true,"thumbUrl":"./assets/official-views/e3-6.jpg"},
       "E3-7": {"scene":"scene_173","nearby":true,"thumbUrl":"./assets/official-views/e3-7.jpg"},
       "E3-9": {"scene":"scene_165","nearby":true,"thumbUrl":"./assets/official-views/e3-9.jpg"},
-      "W2-1": {"url":"https://42gyeongsan.kr/ko/page.do?mnu_uid=207","thumbUrl":"https://42gyeongsan.kr/design/gsia/img/content/sub03/floorinfo_250115_01.jpg"}
+      "W2-1": {"url":"https://42gyeongsan.kr/ko/page.do?mnu_uid=207","thumbUrl":"https://42gyeongsan.kr/design/gsia/img/content/sub03/floorinfo_250115_01.jpg"},
+      "E1-5": {"scene":"scene_026","nearby":true,"area":true,"thumbUrl":"./assets/official-views/e1-5.jpg"},
+      "dodu-square": {"url":"https://70th.daegu.ac.kr/resources/history/file/Daegu_University_70th_Story_2026.pdf#page=158","publication":true,"thumbUrl":"./assets/official-views/dodu-square.jpg"},
+      "athletic-field-1": {"scene":"scene_379","thumbUrl":"./assets/official-views/athletic-field-1.jpg"},
+      "athletic-field-2": {"scene":"scene_384","thumbUrl":"./assets/official-views/athletic-field-2.jpg"},
+      "main-gate": {"url":"https://70th.daegu.ac.kr/resources/history/file/Daegu_University_70th_Story_2026.pdf#page=7","publication":true,"thumbUrl":"./assets/official-views/main-gate.jpg"},
+      "west-gate": {"scene":"scene_371","nearby":true,"thumbUrl":"./assets/official-views/west-gate.jpg","title":["서문 진입로 실경 보기","查看西门入口道路实景","View West Gate entrance road"]}
     };
     const OFFICIAL_ROOMS = [
       {"buildingId":"E1-2","number":"","name":["스포츠레저실습실","体育休闲实训室","Sports and leisure practice room"],"scene":"scene_018","thumb":"panos/018.tiles/thumb.jpg"},
@@ -1519,16 +1477,9 @@
         source: '2025 캠퍼스 지도', motto: '사랑·빛·자유', mapCdn: 'Leaflet을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요.',
         mapImage: '지도 이미지를 불러오지 못했습니다.', mapImageAlt: '대구대학교 경산캠퍼스 수채화 지도',
         calibration: '좌표 보정 모드', coord: 'BUILDINGS 좌표 [y, x]', nativeCoord: '이미지 원본 좌표', copy: '좌표 복사', copied: '복사 완료', copyManual: '선택됨 · Ctrl+C로 복사',
-        close: '닫기', expand: '상세 펼치기', collapse: '상세 접기', photos: '장소 사진', photoPending: '실제 사진 등록 예정', officialMediaTitle: '공식 실경·강의실', officialMediaNote: '학교 VR 및 학과 공개 자료입니다. 현재 시설은 현장에서 확인하세요.',
-        officialBuildingView: '건물 실경 보기', officialNearbyView: '주변 VR에서 건물 확인', officialRoomView: '강의실 사진 보기', officialVR: '대구대학교 공식 360° VR', officialFacilityPhoto: '기관 공식 시설 사진', officialRoomPhoto: '학교 공개 사진', officialPhotoLink: n => '사진 ' + n, officialNoRoomNumber: '호실 번호 미공개',
-        roomKnownCandidates: '공식 사진에 번호가 확인된 강의실입니다. 같은 번호가 여러 건물에 있을 수 있으니 건물을 선택하세요.',  prevPhoto: '이전 사진', nextPhoto: '다음 사진',
-        photoUpload: '장소 사진 등록', photoCamera: '사진 촬영', photoAlbum: '앨범에서 선택', photoRefresh: '새로고침',
-        photoShared: '다른 방문자에게도 공개됩니다.', photoLocal: '현재 브라우저에만 저장됩니다.',
-        photoLoading: '사진을 불러오는 중…', photoLoadingError: '사진을 불러오지 못했습니다. 새로고침해 주세요.',
-        photoUploading: '사진을 저장하는 중…', photoUploaded: '사진을 저장했습니다.',
-        photoUploadError: '사진을 저장하지 못했습니다. 다시 시도해 주세요.',
-        photoRetry: '사진 저장 다시 시도', photoReadError: '촬영한 사진을 읽지 못했습니다. 사진을 다시 촬영하거나 앨범에서 선택해 주세요.', photoHeicError: 'HEIC 사진을 변환하지 못했습니다. JPG 사진으로 다시 시도해 주세요.', photoCompressError: '사진을 압축하지 못했습니다. 다시 촬영하거나 더 작은 사진을 선택해 주세요.', photoNetworkError: '사진 전송에 실패했습니다. 인터넷 연결을 확인한 뒤 저장을 다시 시도해 주세요.', photoPermissionError: '사진 저장 권한을 확인하지 못했습니다. 관리자에게 알려 주세요.',
-        photoInvalid: '열 수 있는 이미지 파일(JPG, PNG 등)을 선택해 주세요.', photoTooLarge: '원본 사진이 150MB를 초과합니다. 더 작은 사진을 선택하세요.', photoRawError: 'RAW 사진의 미리보기를 읽을 수 없습니다. 사진 앱에서 JPEG 또는 HEIC로 공유해 주세요.',
+        close: '닫기', expand: '상세 펼치기', collapse: '상세 접기', officialMediaTitle: '공식 실경·강의실', officialMediaNote: '학교 VR, 대학 공식 자료 및 학과 공개 자료입니다. 현재 시설은 현장에서 확인하세요.',
+        officialBuildingView: '건물 실경 보기', officialPlaceView: '장소 실경 보기', officialNearbyView: '주변 공식 실경 보기', officialAreaView: '주변 실경 보기 (건물 외관 미확인)', officialNearbyPlace: '인근 장소 실경', officialHistory: '대구대학교 70년사 공식 사진', officialRoomView: '강의실 사진 보기', officialVR: '대구대학교 공식 360° VR', officialFacilityPhoto: '기관 공식 시설 사진', officialRoomPhoto: '학교 공개 사진', officialPhotoLink: n => '사진 ' + n, officialNoRoomNumber: '호실 번호 미공개',
+        roomKnownCandidates: '공식 사진에 번호가 확인된 강의실입니다. 같은 번호가 여러 건물에 있을 수 있으니 건물을 선택하세요.',
         timetable: '시간표 약칭', noCode: '지도 번호 없음', tips: '신입생 팁',
         placeArea: '경산캠퍼스', mapZone: zone => '경산캠퍼스 ' + zone + ' 구역',
         comments: '방명록', localMode: '이 브라우저에 저장', cloudMode: '실시간 공유',
@@ -1581,15 +1532,9 @@
         source: '2025 校园地图', motto: '爱·光·自由', mapCdn: 'Leaflet 加载失败。请检查网络后重新打开网页。',
         mapImage: '校园底图加载失败。', mapImageAlt: '大邱大学庆山校区水彩地图',
         calibration: '坐标校准模式', coord: 'BUILDINGS 坐标 [y, x]', nativeCoord: '底图原始像素', copy: '复制坐标', copied: '已复制', copyManual: '已选中 · 按 Ctrl+C 复制',
-        close: '关闭', expand: '展开详情', collapse: '收起详情', photos: '地点照片', photoPending: '实拍照片待添加', officialMediaTitle: '官方实景与教室', officialMediaNote: '来源为学校 VR 或学院公开资料，当前设施请以现场为准。',
-        officialBuildingView: '查看楼栋实景', officialNearbyView: '在邻近全景查看楼栋', officialRoomView: '查看教室照片', officialVR: '大邱大学官方 360° VR', officialFacilityPhoto: '机构官方设施照片', officialRoomPhoto: '学校公开照片', officialPhotoLink: n => '图片 ' + n, officialNoRoomNumber: '未公布房号',
-        roomKnownCandidates: '以下是官方图片已确认的同号教室。不同楼栋可能有相同房号，请选择楼栋。',  prevPhoto: '上一张照片', nextPhoto: '下一张照片',
-        photoUpload: '添加地点照片', photoCamera: '拍照', photoAlbum: '从相册选择', photoRefresh: '刷新照片',
-        photoShared: '照片对其他访客公开。', photoLocal: '当前仅保存在此浏览器。',
-        photoLoading: '正在加载照片…', photoLoadingError: '照片加载失败，请刷新。',
-        photoUploading: '正在保存照片…', photoUploaded: '照片已保存。', photoUploadError: '保存失败，请重试。',
-        photoRetry: '重新保存照片', photoReadError: '无法读取刚拍摄的照片，请重新拍照或从相册选择。', photoHeicError: 'HEIC 照片转换失败，请尝试 JPG 格式。', photoCompressError: '照片压缩失败，请重新拍照或选择较小的照片。', photoNetworkError: '照片发送失败，请检查网络后重新保存。', photoPermissionError: '照片上传权限异常，请联系管理员。',
-        photoInvalid: '请选择可打开的图片，如 JPG 或 PNG。', photoTooLarge: '原始照片超过 150MB，请选择较小的照片。', photoRawError: '无法读取 RAW 照片中的预览图，请从照片 App 以 JPEG 或 HEIC 格式分享。',
+        close: '关闭', expand: '展开详情', collapse: '收起详情', officialMediaTitle: '官方实景与教室', officialMediaNote: '来源为学校 VR、校史及学院公开资料，当前设施请以现场为准。',
+        officialBuildingView: '查看楼栋实景', officialPlaceView: '查看地点实景', officialNearbyView: '查看周边官方实景', officialAreaView: '查看周边实景（楼栋外观待核实）', officialNearbyPlace: '邻近地点实景', officialHistory: '大邱大学 70 年校史官方照片', officialRoomView: '查看教室照片', officialVR: '大邱大学官方 360° VR', officialFacilityPhoto: '机构官方设施照片', officialRoomPhoto: '学校公开照片', officialPhotoLink: n => '图片 ' + n, officialNoRoomNumber: '未公布房号',
+        roomKnownCandidates: '以下是官方图片已确认的同号教室。不同楼栋可能有相同房号，请选择楼栋。',
         timetable: '课表简称', noCode: '无地图编号', tips: '新生贴士',
         placeArea: '庆山校区', mapZone: zone => '庆山校区 ' + zone + ' 区',
         comments: '留言', localMode: '保存在此浏览器', cloudMode: '实时共享',
@@ -1642,15 +1587,9 @@
         source: '2025 campus map', motto: 'Love · Light · Freedom', mapCdn: 'Leaflet could not load. Check your internet connection and reopen the page.',
         mapImage: 'The campus map image could not load.', mapImageAlt: 'Watercolor map of Daegu University’s Gyeongsan campus',
         calibration: 'Coordinate calibration', coord: 'BUILDINGS coordinates [y, x]', nativeCoord: 'Image pixels', copy: 'Copy coordinates', copied: 'Copied', copyManual: 'Selected · press Ctrl+C',
-        close: 'Close', expand: 'Expand details', collapse: 'Collapse details', photos: 'Place photos', photoPending: 'Campus photo to be added', officialMediaTitle: 'Official building & room views', officialMediaNote: 'University VR and public department resources. Confirm current conditions on site.',
-        officialBuildingView: 'Building view', officialNearbyView: 'View building in nearby panorama', officialRoomView: 'Classroom photo', officialVR: 'Daegu University official 360° VR', officialFacilityPhoto: 'Official facility photos', officialRoomPhoto: 'University photos', officialPhotoLink: n => 'Photo ' + n, officialNoRoomNumber: 'Room number unpublished',
-        roomKnownCandidates: 'These rooms have verified photo records. Room numbers may occur in other buildings; choose a building.',  prevPhoto: 'Previous photo', nextPhoto: 'Next photo',
-        photoUpload: 'Add a place photo', photoCamera: 'Take photo', photoAlbum: 'Choose from gallery', photoRefresh: 'Refresh photos',
-        photoShared: 'Photos are public to other visitors.', photoLocal: 'Photos currently stay in this browser.',
-        photoLoading: 'Loading photos…', photoLoadingError: 'Could not load photos. Refresh to retry.',
-        photoUploading: 'Saving photo…', photoUploaded: 'Photo saved.', photoUploadError: 'Could not save the photo. Try again.',
-        photoRetry: 'Retry saving photo', photoReadError: 'Could not read the captured photo. Retake it or choose it from the gallery.', photoHeicError: 'Could not convert the HEIC photo. Try a JPG image.', photoCompressError: 'Could not compress the photo. Retake it or choose a smaller image.', photoNetworkError: 'Photo transfer failed. Check your connection and retry.', photoPermissionError: 'Photo upload permission failed. Contact the administrator.',
-        photoInvalid: 'Choose an image the browser can open, such as JPG or PNG.', photoTooLarge: 'The original photo exceeds 150 MB. Choose a smaller photo.', photoRawError: 'Could not read the RAW photo preview. Share it as JPEG or HEIC from Photos.',
+        close: 'Close', expand: 'Expand details', collapse: 'Collapse details', officialMediaTitle: 'Official building & room views', officialMediaNote: 'University VR, official publications and public department resources. Confirm current conditions on site.',
+        officialBuildingView: 'Building view', officialPlaceView: 'Place view', officialNearbyView: 'Nearby official view', officialAreaView: 'Nearby view (building exterior unconfirmed)', officialNearbyPlace: 'Nearby place view', officialHistory: 'Official Daegu University 70th anniversary history photo', officialRoomView: 'Classroom photo', officialVR: 'Daegu University official 360° VR', officialFacilityPhoto: 'Official facility photos', officialRoomPhoto: 'University photos', officialPhotoLink: n => 'Photo ' + n, officialNoRoomNumber: 'Room number unpublished',
+        roomKnownCandidates: 'These rooms have verified photo records. Room numbers may occur in other buildings; choose a building.',
         timetable: 'Timetable label', noCode: 'No map code', tips: 'Tips for your first visit',
         placeArea: 'Gyeongsan Campus', mapZone: zone => 'Gyeongsan Campus · Zone ' + zone,
         comments: 'Messages', localMode: 'Saved in this browser', cloudMode: 'Live shared messages',
@@ -1684,11 +1623,6 @@
     const COMMENTS_LIMIT = 50;
     const COOLDOWN_MS = 5000;
     const SUPABASE_SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js';
-    const PHOTO_BUCKET = 'campus-place-photos-2027';
-    const PHOTO_DB = 'daegu-campus-place-photos-2027';
-    const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
-    const MAX_PHOTO_SOURCE_BYTES = 150 * 1024 * 1024;
-    const PHOTO_BUFFER_THRESHOLD = 16 * 1024 * 1024;
     const MOBILE_WIDE_LABELS = new Set(['W2-2', 'E1-1', 'E1-10', 'E3-5', 'seongsan-hall', 'biho-residence']);
     const compactNames = {
       'seongsan-hall': ['본관', '主楼', 'Main Hall'],
@@ -1727,12 +1661,6 @@
     let facilityUpdateSession = 0;
     let facilityUpdateChannel;
     let facilityRefreshTimer;
-    let photoIndex = 0;
-    let photoRequest = 0;
-    let photoListRequest = 0;
-    let photoSources = [];
-    let localPhotoUrls = [];
-    let photoListState = '';
     let routeActive = false;
     let routeStart = null;
     let routeEnd = null;
@@ -1750,11 +1678,6 @@
     let roadEditorEdge = null;
     let roadHistory = [];
     let roadCopyStatus = '';
-    let photoDatabasePromise;
-    let uploadInProgress = false;
-    let uploadState = null;
-    let pendingPhotoUpload = null;
-    let heicConverterPromise;
     let map, markerLayer, overlay, mapBounds, campusViewBounds, coordinatePopup;
     let gpsWatchId = null;
     let gpsRequest = 0;
@@ -2785,6 +2708,7 @@
       const nearby = byId.get(point.nearBuilding);
       if (nearby) box.append(element('small', '', t('parkingNearBuilding') + ' · ' + nearby.name[language]));
       box.append(element('small', '', point.source), element('small', '', t('parkingApprox')), officialExternalLink(SCOOTER_NOTICE_URL, t('scooterRulesLink') + ' ↗'));
+      if (!CALIBRATE) appendNearbyOfficialView(box, nearby);
       if (!CALIBRATE) {
         const actions = element('div', 'route-detail-actions');
         for (const [role, key] of [['start', 'routeSetStart'], ['end', 'routeSetEnd']]) {
@@ -2827,6 +2751,7 @@
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       box.append(link);
+      if (!CALIBRATE) appendNearbyOfficialView(box, byId.get(point.nearBuilding));
       if (!CALIBRATE) {
         const actions = element('div', 'route-detail-actions');
         for (const [role, key] of [['start', 'routeSetStart'], ['end', 'routeSetEnd']]) {
@@ -3191,7 +3116,6 @@
       activeFacilityRecords = matchingRecords;
       returnFocus = trigger;
       if (!same) {
-        resetPhotoGallery();
         formState = '';
         $('comment').value = '';
         setSheetExpanded(false);
@@ -3205,7 +3129,6 @@
       $('sheet').classList.add('is-open');
       $('sheet').inert = false;
       if (!same) {
-        void loadPhotoList(building);
         openComments();
         openFacilityUpdates(building);
       }
@@ -3228,7 +3151,6 @@
       activeBuilding = null;
       activeRoom = "";
       activeFacilityRecords = [];
-      resetPhotoGallery();
       ++commentsRequest;
       stopRealtime();
       stopFacilityUpdates();
@@ -3269,8 +3191,6 @@
       $('tips-section').hidden = !tips.length;
       $('building-tips').replaceChildren(...tips.map(tip => element('li', '', tip[LANGUAGE_INDEX[language]])));
       renderSheetToggle();
-      renderPhoto();
-      renderPhotoUploadStatus();
     }
 
     function officialExternalLink(url, label, className = '') {
@@ -3299,6 +3219,20 @@
       return link;
     }
 
+    function officialBuildingSource(view) {
+      return t(view.scene ? 'officialVR' : view.publication ? 'officialHistory' : 'officialFacilityPhoto');
+    }
+
+    function appendNearbyOfficialView(box, building) {
+      const view = building && OFFICIAL_BUILDING_VIEWS[building.id];
+      if (!view) return;
+      const title = t('officialNearbyPlace') + ' · ' + building.name[language];
+      const subtitle = officialBuildingSource(view) + (view.area ? ' · ' + t('officialAreaView') : '');
+      const card = officialMediaCard(view, title, subtitle);
+      card.classList.add('is-building-view');
+      box.append(card);
+    }
+
     function renderOfficialMedia(building) {
       const view = OFFICIAL_BUILDING_VIEWS[building.id];
       const records = officialRoomsFor(building.id);
@@ -3309,9 +3243,11 @@
       list.replaceChildren();
       $('official-media').hidden = !view && !records.length;
       if (view) {
-        quick.append(officialExternalLink(officialViewLink(view), t(view.nearby ? 'officialNearbyView' : 'officialBuildingView') + ' ↗'));
-        list.append(officialMediaCard(view, t(view.nearby ? 'officialNearbyView' : 'officialBuildingView'),
-          t(view.scene ? 'officialVR' : 'officialFacilityPhoto')));
+        const title = view.title?.[LANGUAGE_INDEX[language]] || t(view.area ? 'officialAreaView' : view.nearby ? 'officialNearbyView' : building.category === 'landmark' ? 'officialPlaceView' : 'officialBuildingView');
+        quick.append(officialExternalLink(officialViewLink(view), title + ' ↗'));
+        const card = officialMediaCard(view, title, officialBuildingSource(view));
+        card.classList.add('is-building-view');
+        list.append(card);
       }
       for (const record of selected) {
         quick.append(officialExternalLink(officialViewLink(record), record.number + ' · ' + t('officialRoomView') + ' ↗'));
@@ -3639,484 +3575,6 @@
       } catch { /* The read path displays the connection error. */ }
     }
 
-    function releaseLocalPhotoUrls() {
-      for (const url of localPhotoUrls) URL.revokeObjectURL(url);
-      localPhotoUrls = [];
-    }
-
-    function resetPhotoGallery() {
-      ++photoListRequest;
-      ++photoRequest;
-      releaseLocalPhotoUrls();
-      photoSources = [];
-      photoIndex = 0;
-      photoListState = '';
-    }
-
-    function renderPhoto(direction = 1) {
-      const building = activeBuilding;
-      const request = ++photoRequest;
-      const gallery = $('photo');
-      const photo = $('photo-image');
-      const pending = $('photo-pending');
-      const officialSource = $('photo-official-source');
-      const total = photoSources.length;
-      gallery.hidden = true;
-      photo.hidden = true;
-      pending.hidden = true;
-      officialSource.hidden = true;
-      gallery.classList.remove('is-official');
-      function showPending() {
-        photo.removeAttribute('src');
-        $('photo-prev').hidden = true;
-        $('photo-next').hidden = true;
-        $('photo-index').hidden = true;
-        gallery.classList.add('is-empty');
-        pending.hidden = false;
-        gallery.hidden = false;
-      }
-      if (!total) {
-        const view = building && OFFICIAL_BUILDING_VIEWS[building.id];
-        const thumbnail = view && view.thumbUrl;
-        if (!thumbnail) {
-          showPending();
-          return;
-        }
-        const preview = new Image();
-        preview.onload = () => {
-          if (request !== photoRequest) return;
-          photo.src = thumbnail;
-          photo.alt = building.name[language] + ' · ' + t('officialBuildingView');
-          photo.hidden = false;
-          $('photo-prev').hidden = true;
-          $('photo-next').hidden = true;
-          $('photo-index').hidden = true;
-          officialSource.href = officialViewLink(view);
-          officialSource.textContent = t(view.scene ? 'officialVR' : 'officialFacilityPhoto') + ' ↗';
-          officialSource.hidden = false;
-          gallery.classList.remove('is-empty');
-          gallery.classList.add('is-official');
-          gallery.hidden = false;
-        };
-        preview.onerror = () => {
-          if (request === photoRequest) showPending();
-        };
-        preview.src = thumbnail;
-        return;
-      }
-      photoIndex = Math.max(0, Math.min(photoIndex, total - 1));
-      const source = photoSources[photoIndex].url;
-      const loader = new Image();
-      loader.onload = () => {
-        if (request !== photoRequest) return;
-        photo.src = source;
-        photo.alt = building.name[language];
-        photo.hidden = false;
-        $('photo-index').textContent = (photoIndex + 1) + ' / ' + total;
-        $('photo-index').hidden = total <= 1;
-        $('photo-prev').hidden = total <= 1;
-        $('photo-next').hidden = total <= 1;
-        gallery.classList.remove('is-empty');
-        gallery.hidden = false;
-      };
-      loader.onerror = () => {
-        if (request !== photoRequest) return;
-        photoSources.splice(photoIndex, 1);
-        if (direction < 0) photoIndex--;
-        renderPhoto(direction);
-      };
-      loader.src = source;
-    }
-
-    function movePhoto(delta) {
-      if (!activeBuilding) return;
-      const total = photoSources.length;
-      if (!total) return;
-      photoIndex = (photoIndex + delta + total) % total;
-      renderPhoto(delta);
-    }
-
-    function photoDatabase() {
-      if (!photoDatabasePromise) {
-        photoDatabasePromise = new Promise((resolve, reject) => {
-          const request = indexedDB.open(PHOTO_DB, 1);
-          request.onupgradeneeded = () => {
-            const store = request.result.createObjectStore('photos', { keyPath: 'key' });
-            store.createIndex('building', 'buildingId');
-          };
-          request.onsuccess = () => resolve(request.result);
-          request.onerror = () => reject(request.error || new Error('photoUploadError'));
-        }).catch(error => {
-          photoDatabasePromise = undefined;
-          throw error;
-        });
-      }
-      return photoDatabasePromise;
-    }
-
-    async function localPhotoRecords(building) {
-      const db = await photoDatabase();
-      return new Promise((resolve, reject) => {
-        const request = db.transaction('photos').objectStore('photos').index('building').getAll(building.id);
-        request.onsuccess = () => resolve(request.result.sort((a, b) => b.key.localeCompare(a.key)));
-        request.onerror = () => reject(request.error || new Error('photoLoadingError'));
-      });
-    }
-
-    async function cloudPhotoRecords(building) {
-      const client = await cloudClient();
-      const bucket = client.storage.from(PHOTO_BUCKET);
-      const photos = [];
-      const limit = 100;
-      for (let offset = 0; ; offset += limit) {
-        const { data, error } = await bucket.list(building.id, { limit, offset, sortBy: { column: 'name', order: 'desc' } });
-        if (error) throw error;
-        for (const file of data) {
-          if (!file.id || !/^[0-9]{13}-[0-9a-f]{32}[.]jpg$/.test(file.name)) continue;
-          const key = building.id + '/' + file.name;
-          photos.push({ key, url: bucket.getPublicUrl(key).data.publicUrl });
-        }
-        if (data.length < limit) return photos;
-      }
-    }
-
-    function existingStaticPhoto(path) {
-      return new Promise(resolve => {
-        const image = new Image();
-        image.onload = () => resolve({ key: path, url: path });
-        image.onerror = () => resolve(null);
-        image.src = path;
-      });
-    }
-
-    async function loadPhotoList(building, preferredKey = null) {
-      const request = ++photoListRequest;
-      const selectedKey = preferredKey || photoSources[photoIndex]?.key;
-      photoListState = 'photoLoading';
-      renderPhotoUploadStatus();
-      const [staticResult, uploads] = await Promise.allSettled([
-        Promise.all(building.photos.map(existingStaticPhoto)),
-        CLOUD ? cloudPhotoRecords(building) : localPhotoRecords(building)
-      ]);
-      if (request !== photoListRequest || activeBuilding !== building) return;
-
-      const configured = staticResult.status === 'fulfilled' ? staticResult.value.filter(Boolean) : [];
-      if (uploads.status === 'fulfilled') {
-        releaseLocalPhotoUrls();
-        const stored = uploads.value.map(record => {
-          if (record.url) return record;
-          const blob = record.blob || new Blob([record.bytes], { type: 'image/jpeg' });
-          const url = URL.createObjectURL(blob);
-          localPhotoUrls.push(url);
-          return { key: record.key, url };
-        });
-        photoSources = [...stored, ...configured];
-      } else {
-        // Keep photos already available if a refresh cannot reach storage.
-        const alreadySeen = photoSources.filter(photo => !building.photos.includes(photo.key));
-        photoSources = [...alreadySeen, ...configured];
-      }
-      photoIndex = Math.max(0, photoSources.findIndex(photo => photo.key === selectedKey));
-      photoListState = uploads.status === 'fulfilled' ? '' : 'photoLoadingError';
-      renderPhoto();
-      renderPhotoUploadStatus();
-    }
-
-    function renderPhotoUploadStatus() {
-      $('photo-upload-mode').textContent = t(CLOUD ? 'photoShared' : 'photoLocal');
-      $('photo-camera').disabled = uploadInProgress;
-      $('photo-album').disabled = uploadInProgress;
-      $('photo-refresh').disabled = photoListState === 'photoLoading';
-      $('photo-retry').hidden = uploadInProgress || pendingPhotoUpload?.buildingId !== activeBuilding?.id || !pendingPhotoUpload;
-      const status = $('photo-upload-status');
-      const states = [];
-      if (uploadInProgress) states.push('photoUploading');
-      else if (uploadState?.buildingId === activeBuilding?.id && uploadState.key) states.push(uploadState.key);
-      if (photoListState) states.push(photoListState);
-      status.textContent = states.map(t).join(' ');
-      status.hidden = !status.textContent;
-    }
-
-    function photoFilename() {
-      const bytes = crypto.getRandomValues(new Uint8Array(16));
-      const suffix = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
-      return Date.now() + '-' + suffix + '.jpg';
-    }
-
-    function readPhotoFile(blob, asDataUrl = false) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reader.onabort = () => reject(new Error('photoReadError'));
-        if (asDataUrl) reader.readAsDataURL(blob); else reader.readAsArrayBuffer(blob);
-      });
-    }
-
-    async function decodePhoto(blob, downsizeEarly = false) {
-      // Large originals should be downsampled before allocating a full-size canvas.
-      if (downsizeEarly && typeof createImageBitmap === 'function') {
-        try {
-          const image = await createImageBitmap(blob, { resizeWidth: 1800, resizeQuality: 'high' });
-          return { image, release: () => image.close() };
-        } catch { /* Fall back to the browser's native image decoder. */ }
-      }
-      function load(source) {
-        return new Promise((resolve, reject) => {
-          const image = new Image();
-          image.onload = () => image.naturalWidth && image.naturalHeight ? resolve(image) : reject(new Error('photoInvalid'));
-          image.onerror = () => reject(new Error('photoInvalid'));
-          image.src = source;
-        });
-      }
-      let url;
-      try {
-        url = URL.createObjectURL(blob);
-        const image = await load(url);
-        return { image, release: () => URL.revokeObjectURL(url) };
-      } catch {
-        if (url) URL.revokeObjectURL(url);
-        // A base64 data URL creates another large allocation on mobile devices.
-        if (blob.size > PHOTO_BUFFER_THRESHOLD) throw new Error('photoInvalid');
-        // Some mobile browsers cannot decode a just-captured file through a blob URL.
-        const image = await load(await readPhotoFile(blob, true));
-        return { image, release: () => {} };
-      }
-    }
-
-    async function decodeRawPreview(file) {
-      // DNG is a TIFF container. Read its directory offsets without loading the raw sensor data.
-      const readAt = async (offset, length) => {
-        if (offset < 0 || length < 1 || offset + length > file.size) throw new Error('photoRawError');
-        return new DataView(await readPhotoFile(file.slice(offset, offset + length)));
-      };
-      const header = await readAt(0, 8);
-      const littleEndian = header.getUint16(0) === 0x4949;
-      if ((!littleEndian && header.getUint16(0) !== 0x4d4d) || header.getUint16(2, littleEndian) !== 42) throw new Error('photoRawError');
-      const directories = [header.getUint32(4, littleEndian)];
-      const visited = new Set(), candidates = [];
-      while (directories.length && visited.size < 32) {
-        const offset = directories.shift();
-        if (!offset || visited.has(offset)) continue;
-        visited.add(offset);
-        const count = (await readAt(offset, 2)).getUint16(0, littleEndian);
-        if (count > 1024) continue;
-        const directory = await readAt(offset + 2, count * 12 + 4);
-        const tags = new Map();
-        for (let i = 0; i < count; i++) tags.set(directory.getUint16(i * 12, littleEndian), i * 12);
-        async function values(tag) {
-          const entry = tags.get(tag);
-          if (entry === undefined) return [];
-          const type = directory.getUint16(entry + 2, littleEndian);
-          const n = directory.getUint32(entry + 4, littleEndian);
-          const width = type === 3 ? 2 : [4, 13].includes(type) ? 4 : 0;
-          if (!width || !n || n > 64) return [];
-          const data = n * width <= 4 ? new DataView(directory.buffer, directory.byteOffset + entry + 8, 4) :
-            await readAt(directory.getUint32(entry + 8, littleEndian), n * width);
-          return Array.from({ length: n }, (_, index) => width === 2 ? data.getUint16(index * width, littleEndian) : data.getUint32(index * width, littleEndian));
-        }
-        directories.push(directory.getUint32(count * 12, littleEndian), ...await values(330));
-        function addCandidate(start, length) {
-          if (start > 0 && length > 256 && start + length <= file.size) candidates.push({ start, length });
-        }
-        const [jpegOffset] = await values(513);
-        const [jpegLength] = await values(514);
-        addCandidate(jpegOffset, jpegLength);
-        const [compression] = await values(259);
-        const [photometric] = await values(262);
-        // A single JPEG strip in a rendered RGB/YCbCr preview is also common in DNG.
-        if ([6, 7].includes(compression) && [1, 2, 6].includes(photometric)) {
-          const offsets = await values(273), lengths = await values(279);
-          if (offsets.length === 1 && lengths.length === 1) addCandidate(offsets[0], lengths[0]);
-        }
-      }
-      for (const candidate of candidates.sort((a, b) => b.length - a.length)) {
-        const signature = await readAt(candidate.start, 2);
-        if (signature.getUint16(0) !== 0xffd8) continue;
-        const preview = file.slice(candidate.start, candidate.start + candidate.length, 'image/jpeg');
-        try { return await decodePhoto(preview, preview.size > PHOTO_BUFFER_THRESHOLD); }
-        catch { /* Try the next embedded preview. */ }
-      }
-      throw new Error('photoRawError');
-    }
-
-    function loadHeicConverter() {
-      if (typeof window.HeicTo === 'function') return Promise.resolve(window.HeicTo);
-      if (!heicConverterPromise) {
-        heicConverterPromise = new Promise((resolve, reject) => {
-          const script = document.createElement('script');
-          script.src = 'https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/iife/heic-to.js';
-          script.onload = () => typeof window.HeicTo === 'function' ? resolve(window.HeicTo) : reject(new Error('photoHeicError'));
-          script.onerror = () => reject(new Error('photoHeicError'));
-          document.head.append(script);
-        }).catch(error => { heicConverterPromise = undefined; throw error; });
-      }
-      return heicConverterPromise;
-    }
-
-    async function encodePhotoJpeg(canvas, quality) {
-      let result;
-      try {
-        result = await new Promise((resolve, reject) => {
-          const timeout = setTimeout(() => reject(new Error('photoCompressError')), 8000);
-          try {
-            canvas.toBlob(blob => { clearTimeout(timeout); resolve(blob); }, 'image/jpeg', quality);
-          } catch (error) { clearTimeout(timeout); reject(error); }
-        });
-      } catch { /* Try the older canvas encoding path below. */ }
-      if (result?.size && result.type === 'image/jpeg') return result;
-      const data = canvas.toDataURL('image/jpeg', quality);
-      if (!data.startsWith('data:image/jpeg;base64,')) throw new Error('photoCompressError');
-      const binary = atob(data.slice(data.indexOf(',') + 1));
-      return new Blob([Uint8Array.from(binary, char => char.charCodeAt(0))], { type: 'image/jpeg' });
-    }
-
-    async function compressPhoto(file) {
-      if (file.size > MAX_PHOTO_SOURCE_BYTES) throw new Error('photoTooLarge');
-      if (!file.size) throw new Error('photoInvalid');
-      const heicName = /\.(heic|heif)$/i.test(file.name || '') || /^image\/hei[cf]/i.test(file.type);
-      const raw = /\.dng$/i.test(file.name || '') || /dng|adobe.raw/i.test(file.type);
-      if (file.type && !file.type.startsWith('image/') && file.type !== 'application/octet-stream' && !heicName && !raw) throw new Error('photoInvalid');
-      const large = file.size > PHOTO_BUFFER_THRESHOLD;
-      // For large camera originals, only read the header and keep the picker-owned file open.
-      // Small files still use a memory copy for WebKit camera compatibility.
-      let bytes;
-      const readable = large ? file.slice(0, 64) : file;
-      try { bytes = await readPhotoFile(readable); }
-      catch { try { bytes = await readable.arrayBuffer(); } catch { throw new Error('photoReadError'); } }
-      if (!bytes?.byteLength) throw new Error('photoReadError');
-      const header = String.fromCharCode(...new Uint8Array(bytes.slice(0, 64)));
-      const heic = heicName || (header.slice(4, 8) === 'ftyp' && /heic|heix|hevc|hevx|mif1|msf1/.test(header.slice(8)));
-      const mime = heic ? 'image/heic' : file.type;
-      let source = large ? file.slice(0, file.size, mime) : new Blob([bytes], { type: mime });
-      let decoded;
-      try { decoded = await decodePhoto(source, large); }
-      catch (error) {
-        if (raw) {
-          try { decoded = await decodeRawPreview(file); }
-          catch { throw new Error('photoRawError'); }
-        } else if (heic) {
-          try {
-            const convert = await loadHeicConverter();
-            source = await convert({ blob: source, type: 'image/jpeg', quality: .85 });
-            decoded = await decodePhoto(source, large);
-          } catch { throw new Error('photoHeicError'); }
-        } else throw error;
-      }
-      const { image, release } = decoded;
-      const width = image.naturalWidth || image.width;
-      const height = image.naturalHeight || image.height;
-      const canvas = document.createElement('canvas');
-      try {
-        // Reduce dimensions as well as quality if a high-detail photo exceeds the limit.
-        for (const maxSide of [1800, 1440, 1080]) {
-          const scale = Math.min(1, maxSide / Math.max(width, height));
-          canvas.width = Math.max(1, Math.round(width * scale));
-          canvas.height = Math.max(1, Math.round(height * scale));
-          const context = canvas.getContext('2d');
-          if (!context) throw new Error('photoCompressError');
-          context.fillStyle = '#ffffff';
-          context.fillRect(0, 0, canvas.width, canvas.height);
-          context.drawImage(image, 0, 0, canvas.width, canvas.height);
-          for (const quality of [.84, .65]) {
-            const blob = await encodePhotoJpeg(canvas, quality);
-            if (blob.size && blob.size <= MAX_PHOTO_BYTES) return blob;
-          }
-        }
-        throw new Error('photoCompressError');
-      } catch { throw new Error('photoCompressError'); }
-      finally { canvas.width = canvas.height = 0; release(); }
-    }
-
-    async function storePhoto(building, blob, key = building.id + '/' + photoFilename()) {
-      if (CLOUD) {
-        const client = await cloudClient();
-        const bucket = client.storage.from(PHOTO_BUCKET);
-        // Send the encoded JPEG as raw bytes, avoiding mobile WebKit multipart/Blob issues.
-        const bytes = await readPhotoFile(blob);
-        const { error } = await bucket.upload(key, bytes, {
-          contentType: 'image/jpeg', cacheControl: '3600', upsert: false
-        });
-        if (error) {
-          // A retry can reach storage after the first transfer succeeded but its response was lost.
-          if (String(error.statusCode || error.status) === '409' || /already exists|duplicate/i.test(error.message || '')) {
-            const filename = key.split('/').pop();
-            const { data, error: listError } = await bucket.list(building.id, { search: filename });
-            if (!listError && data?.some(file => file.name === filename && file.id)) return key;
-          }
-          throw error;
-        }
-      } else {
-        const db = await photoDatabase();
-        // Store plain bytes for compatibility with mobile WebKit's IndexedDB.
-        const bytes = await blob.arrayBuffer();
-        await new Promise((resolve, reject) => {
-          const transaction = db.transaction('photos', 'readwrite');
-          transaction.oncomplete = () => resolve();
-          transaction.onabort = () => reject(transaction.error || new Error('photoUploadError'));
-          const request = transaction.objectStore('photos').add({ key, buildingId: building.id, bytes });
-          request.onerror = () => reject(request.error || new Error('photoUploadError'));
-        });
-      }
-      return key;
-    }
-
-    function pickPhoto(input) {
-      if (!activeBuilding || uploadInProgress) return;
-      input.dataset.buildingId = activeBuilding.id;
-      input.value = '';
-      input.click();
-    }
-
-    async function uploadPhoto(input) {
-      const file = input.files[0];
-      const building = byId.get(input.dataset.buildingId);
-      if (!file || !building || uploadInProgress) return;
-      pendingPhotoUpload = null;
-      uploadInProgress = true;
-      uploadState = { buildingId: building.id, key: 'photoUploading' };
-      renderPhotoUploadStatus();
-      try {
-        const blob = await compressPhoto(file);
-        pendingPhotoUpload = { buildingId: building.id, blob, key: building.id + '/' + photoFilename() };
-        await savePendingPhoto(building);
-      } catch (error) {
-        uploadState.key = photoErrorKey(error);
-      } finally {
-        // Keep the native camera input intact until the file has been read and processed.
-        input.value = '';
-        uploadInProgress = false;
-        renderPhotoUploadStatus();
-      }
-    }
-
-    function photoErrorKey(error) {
-      if (['photoInvalid', 'photoTooLarge', 'photoReadError', 'photoHeicError', 'photoRawError', 'photoCompressError'].includes(error?.message)) return error.message;
-      const status = String(error?.statusCode || error?.status || '');
-      if (['401', '403'].includes(status) || /row.level security|permission|unauthorized/i.test(error?.message || '')) return 'photoPermissionError';
-      if (error instanceof TypeError || /network|fetch|connection|timeout/i.test(error?.message || '')) return 'photoNetworkError';
-      return 'photoUploadError';
-    }
-
-    async function savePendingPhoto(building) {
-      const pending = pendingPhotoUpload;
-      if (!pending || pending.buildingId !== building.id) return;
-      const key = await storePhoto(building, pending.blob, pending.key);
-      pendingPhotoUpload = null;
-      uploadState.key = 'photoUploaded';
-      if (activeBuilding === building) await loadPhotoList(building, key);
-    }
-
-    async function retryPhotoUpload() {
-      const building = activeBuilding;
-      if (!building || uploadInProgress || pendingPhotoUpload?.buildingId !== building.id) return;
-      uploadInProgress = true;
-      uploadState = { buildingId: building.id, key: 'photoUploading' };
-      renderPhotoUploadStatus();
-      try { await savePendingPhoto(building); }
-      catch (error) { uploadState.key = photoErrorKey(error); }
-      finally { uploadInProgress = false; renderPhotoUploadStatus(); }
-    }
-
     function localComments(id) {
       const raw = readStorage('comments/' + id);
       if (!raw) return [];
@@ -4437,31 +3895,6 @@
         sheetTouch = null;
       }, { passive: true });
       sheet.addEventListener('touchcancel', () => { sheetTouch = null; }, { passive: true });
-      $('photo-prev').addEventListener('click', () => movePhoto(-1));
-      $('photo-next').addEventListener('click', () => movePhoto(1));
-      for (const [buttonId, inputId] of [['photo-camera', 'photo-camera-input'], ['photo-album', 'photo-album-input']]) {
-        const input = $(inputId);
-        $(buttonId).addEventListener('click', () => pickPhoto(input));
-        input.addEventListener('change', () => uploadPhoto(input));
-      }
-      $('photo-refresh').addEventListener('click', () => {
-        if (activeBuilding) void loadPhotoList(activeBuilding);
-      });
-      $('photo-retry').addEventListener('click', () => void retryPhotoUpload());
-      let photoTouch;
-      $('photo').addEventListener('touchstart', event => {
-        if (event.touches.length === 1) photoTouch = event.touches[0];
-      }, { passive: true });
-      $('photo').addEventListener('touchend', event => {
-        if (!photoTouch) return;
-        const end = event.changedTouches[0];
-        const dx = end.clientX - photoTouch.clientX;
-        const dy = end.clientY - photoTouch.clientY;
-        photoTouch = null;
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) movePhoto(dx < 0 ? 1 : -1);
-      }, { passive: true });
-      $('photo').addEventListener('touchcancel', () => { photoTouch = null; }, { passive: true });
-
       $('comment-form').addEventListener('submit', sendComment);
       for (const [field, max] of [[$('comment'), 100], [$('nickname'), 24]]) {
         const update = event => {
