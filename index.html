@@ -106,6 +106,14 @@
     .tool, .icon-button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1px solid var(--line); border-radius: 11px; background: white; color: var(--deep); font-weight: 600; font-size: 24px; line-height: 1; }
     .tool:hover, .icon-button:hover, .rules-btn:hover { background: var(--quiet); }
     .tool:disabled { color: #849288; cursor: default; }
+    .location-tool svg { width: 23px; height: 23px; }
+    .location-tool[aria-pressed="true"] { color: #1263cf; background: #edf5ff; border-color: #9ec7f5; }
+    .location-status { position: absolute; left: 12px; bottom: 12px; z-index: 645; width: max-content; max-width: min(340px, calc(100% - 74px)); display: flex; align-items: center; gap: 6px; padding: 7px 8px 7px 11px; background: white; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); line-height: 1.4; font-size: .78rem; }
+    .location-status a { display: inline-block; color: var(--muted); font-size: .65rem; text-underline-offset: 2px; margin-top: 2px; }
+    .location-status > div { min-width: 0; flex: 1; }
+    .location-status button { flex: none; width: 32px; height: 34px; color: var(--muted); background: transparent; border: 0; border-radius: 6px; font-size: 22px; }
+    .location-status button:hover { background: var(--soft); }
+    .stage.has-route .location-status { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 98px); }
     .map-pin { display: grid; place-items: center; background: transparent; border: 0; border-radius: 90px; }
     .pin-dot { grid-area: 1 / 1; width: 14px; height: 14px; background: var(--pin); border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 1px var(--pin); transform: scale(1); transition: transform .16s ease; }
     .pin-label { grid-area: 1 / 1; display: none; align-self: start; transform: translateY(-6px); max-width: 132px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 4px 8px; border: 1px solid var(--pin); border-radius: 99px; background: white; color: var(--pin); font-size: .72rem; font-weight: 760; line-height: 1.15; pointer-events: none; }
@@ -344,6 +352,7 @@
       .pin-dot { width: 13px; height: 13px; }
       .spotlight .pin-dot { width: 15px; height: 15px; }
       .stage.has-sheet .map-tools { display: none; }
+      .stage.has-sheet .location-status { top: 10px; bottom: auto; }
       .sheet { max-height: min(38dvh, 93%); }
       .sheet.is-expanded { max-height: min(77dvh, 95%); }
       .sheet-handle { display: block; flex: none; width: 34px; height: 4px; margin: 7px auto 0; border-radius: 99px; background: var(--line); }
@@ -429,6 +438,9 @@
     <main id="stage" class="stage">
       <div id="map" role="region" data-label="map"></div>
       <div class="map-tools" role="group" data-label="tools">
+        <button id="locate-map" class="tool location-tool" type="button" data-label="locateMap" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="2.8" fill="currentColor" stroke="none"/></svg>
+        </button>
         <button id="zoom-in" class="tool" type="button" data-label="zoomIn">+</button>
         <button id="zoom-out" class="tool" type="button" data-label="zoomOut">−</button>
         <button id="reset-map" class="tool" type="button" data-label="reset"><span class="icon icon-reset" aria-hidden="true"></span></button>
@@ -439,6 +451,10 @@
         <button id="shuttle-copy" type="button" data-t="shuttleExport"></button>
         <textarea id="parking-json" data-label="parkingExport" readonly hidden></textarea>
         <small id="parking-export-status" role="status"></small>
+      </div>
+      <div id="location-status" class="location-status" hidden>
+        <div><span id="location-message" role="status" aria-live="polite"></span><br><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+        <button id="location-stop" type="button" data-label="stopLocation">×</button>
       </div>
       <p id="map-error" class="map-error" role="status" hidden></p>
       <p id="facility-status" class="facility-status" role="status" hidden></p>
@@ -805,6 +821,94 @@
     // OpenStreetMap contributors: https://www.openstreetmap.org/copyright
     const METERS_PER_PIXEL = 0.58;
     // Naver walking search on 2026-12-27. Reference routes use Naver geometry, which differs from the illustrated graph.
+    // WGS84 campus geofence and hand-drawn map control points.
+    // © OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright
+    // Snapshot 2026-12-27; campus boundary: https://www.openstreetmap.org/way/251734406.
+    // Anchors: [placeId, latitude, longitude, imageY, imageX, OSM element].
+    // E1-10's 2021, 11-floor footprint is corroborated by DU's official 70-year history p155.
+    // The illustrated map is distorted; all projected GPS positions are approximate.
+    const CAMPUS_GPS_BOUNDARY = [
+      [35.9033828,128.8422942], [35.9035588,128.8422861], [35.9038217,128.8422647], [35.9042531,128.8420384],
+      [35.9044062,128.8419791], [35.9045517,128.8419147], [35.9047593,128.8418466], [35.9049916,128.8418329],
+      [35.9051503,128.8418211], [35.905259,128.8418398], [35.9055445,128.8419938], [35.9059291,128.8421709],
+      [35.9060432,128.8422165], [35.9064245,128.8424367], [35.9065853,128.8425655], [35.9068982,128.8428632],
+      [35.9072316,128.843232], [35.9077726,128.8437402], [35.9079616,128.8439816], [35.9080604,128.8447004],
+      [35.9080831,128.8451843], [35.9080271,128.8454027], [35.907427,128.8466263], [35.907427,128.8468462],
+      [35.9072011,128.8473183], [35.9071837,128.8474578], [35.9072228,128.847903], [35.907175,128.8482571],
+      [35.9069925,128.8488632], [35.9070392,128.8493136], [35.9072358,128.8499629], [35.9072254,128.8505326],
+      [35.9066541,128.8518947], [35.9061526,128.8522198], [35.9035247,128.8528742], [35.9024173,128.8529617],
+      [35.902407,128.8535282], [35.9025888,128.8537633], [35.9026887,128.8540798], [35.9027713,128.8542622],
+      [35.9025453,128.855142], [35.9031364,128.8554883], [35.9034276,128.8560247], [35.9032473,128.8561508],
+      [35.903272,128.8563383], [35.9031149,128.8565582], [35.9032494,128.8571539], [35.9033276,128.8576019],
+      [35.9033254,128.857972], [35.9031603,128.8582778], [35.9029083,128.8588437], [35.9026215,128.8587472],
+      [35.9023167,128.8583006], [35.9021531,128.8578537], [35.9020371,128.8576072], [35.901898,128.8574034],
+      [35.9011745,128.8575187], [35.9008117,128.8575938], [35.9004867,128.8584495], [35.8999752,128.8580283],
+      [35.8998057,128.857854], [35.899409,128.857607], [35.8993473,128.8574973], [35.8992517,128.857327],
+      [35.8989605,128.8572384], [35.8989801,128.8570561], [35.8989366,128.8568643], [35.8988617,128.8562635],
+      [35.8987791,128.856191], [35.8986346,128.8558316], [35.8986086,128.855676], [35.8984564,128.8547118],
+      [35.8983783,128.8542893], [35.8983283,128.8542062], [35.8981186,128.8540681], [35.8980556,128.8540198],
+      [35.8979665,128.8538562], [35.8979024,128.853647], [35.8978774,128.8534619], [35.897772,128.8531172],
+      [35.8977351,128.8529523], [35.8977177,128.8527793], [35.8976243,128.8524856], [35.8974798,128.8523005],
+      [35.8972875,128.8520873], [35.8972021,128.8519055], [35.8971212,128.851286], [35.8970768,128.8493514],
+      [35.8970572,128.8490483], [35.8970289,128.8487345], [35.8973114,128.8485762], [35.8974613,128.8481337],
+      [35.8973701,128.8478547], [35.8971919,128.8477206], [35.8970702,128.8475221], [35.8970724,128.8473022],
+      [35.8971159,128.8470554], [35.8972245,128.8468838], [35.8977373,128.8460469], [35.8979633,128.845709],
+      [35.8984313,128.8440793], [35.8985891,128.8436303], [35.8989605,128.8431729], [35.8994418,128.8430579],
+      [35.8995407,128.8430504], [35.9002129,128.8429031], [35.9005297,128.8428723], [35.900726,128.8427255],
+      [35.9008052,128.8425842], [35.9008726,128.8424447], [35.9007422,128.8420504], [35.9006909,128.8419214],
+      [35.9007009,128.8418037], [35.90074,128.841632], [35.9008834,128.8413799], [35.9010789,128.8411733],
+      [35.9010637,128.8409239], [35.9010289,128.8406074], [35.9009451,128.8399849], [35.9008573,128.8394675],
+      [35.900966,128.8392047], [35.9012854,128.8388158], [35.9015157,128.838612], [35.9021457,128.8386817],
+      [35.9022609,128.8387514], [35.9021349,128.8394299], [35.9021053,128.8397005], [35.9020597,128.8398186],
+      [35.9021835,128.8402558], [35.9023106,128.8405542], [35.9024977,128.8408408], [35.9024738,128.8411063],
+      [35.9026465,128.8416671], [35.9030076,128.8416669], [35.9032025,128.8418678], [35.903295,128.8420933],
+      [35.9033828,128.8422942]
+    ];
+    const CAMPUS_GPS_ANCHORS = [
+      ["main-gate",35.8976189,128.8484558,1883.0,1305.0,"way/115618975"],
+      ["seongsan-hall",35.9031914,128.8512105,758.0,1933.0,"way/115624471"],
+      ["hyangto-residence",35.9059129,128.8433243,298.0,1003.0,"way/468961809"],
+      ["W3-3",35.9027122,128.8436224,750.0,1083.0,"way/115704236"],
+      ["W3-7",35.9023914,128.8422744,745.0,683.0,"way/115704907"],
+      ["W3-2",35.9019594,128.8439284,850.0,1025.0,"way/115704910"],
+      ["W3-1",35.9012985,128.8443296,983.0,980.0,"way/115704911"],
+      ["W3-6",35.901846,128.8426116,900.0,710.0,"way/115707443"],
+      ["W3-5",35.9012675,128.8427521,958.0,705.0,"way/115707444"],
+      ["W3-4",35.9012201,128.8423338,1020.0,658.0,"way/115812699"],
+      ["W2-7",35.9022058,128.8447243,828.0,1145.0,"way/115707574"],
+      ["W2-8",35.9029739,128.8456898,693.0,1280.0,"way/115823478"],
+      ["W2-9",35.9030014,128.8462158,703.0,1395.0,"way/115823449"],
+      ["W2-10",35.9051843,128.8460027,618.0,1375.0,"way/115813334"],
+      ["W1-4",35.8985961,128.8469684,1453.0,1185.0,"way/115823473"],
+      ["W1-5",35.9000009,128.8476806,1233.0,1385.0,"way/115823450"],
+      ["W1-7",35.9001963,128.8465455,1160.0,1165.0,"way/115823484"],
+      ["W1-8",35.9004638,128.8455495,1088.0,1113.0,"way/115823459"],
+      ["W2-2",35.9019322,128.8488326,928.0,1560.0,"way/115823468"],
+      ["W2-4",35.901314,128.8469284,1008.0,1308.0,"way/115823454"],
+      ["E1-1/E1-2",35.8985236,128.850088,1470.0,1794.0,"way/115823490"],
+      ["E1-5",35.8986441,128.8506811,1455.0,1995.0,"way/115835357"],
+      ["E1-6",35.8993377,128.851084,1365.0,2078.0,"way/115835358"],
+      ["E1-8",35.8989079,128.8526131,1515.0,2273.0,"way/115835369"],
+      ["E1-9",35.8993716,128.8525567,1400.0,2270.0,"way/115835366"],
+      ["E2-1",35.900838,128.8510504,1080.0,1953.0,"way/115835373"],
+      ["E2-2",35.9006989,128.8515728,1050.0,2100.0,"way/115835374"],
+      ["E2-4",35.9000027,128.8530498,1248.0,2260.0,"way/115845185"],
+      ["E3-1",35.8990505,128.8546007,1383.0,2585.0,"way/115845191"],
+      ["E3-2",35.8996169,128.8547457,1280.0,2563.0,"way/115845195"],
+      ["E3-3",35.900154,128.8544955,1233.0,2450.0,"way/115845182"],
+      ["E3-5",35.8990404,128.8556392,1385.0,2790.0,"way/115845180"],
+      ["E3-6",35.8995716,128.8555149,1253.0,2745.0,"way/115845184"],
+      ["E3-7",35.9001163,128.8556192,1170.0,2620.0,"way/115845190"],
+      ["E3-11",35.8998526,128.8571372,1305.0,3120.0,"way/468961808"],
+      ["E3-9",35.9021405,128.8570435,920.0,2658.0,"way/115835372"],
+      ["E3-10",35.9027284,128.8561417,868.0,2465.0,"way/115835362"],
+      ["E1-10",35.8974902,128.8500862,1828,1883,"way/1420398919"],
+      ["W2-1",35.9017026,128.8482346,983,1495,"node/12995911877"],
+      ["biho-hill",35.90674,128.84758,310,1333,"node/10250613675"]
+    ];
+    const GPS_METERS_PER_LAT = 111195;
+    const GPS_METERS_PER_LON = 90072;
+    const GPS_MAX_ACCURACY = 150;
     const NAVER_HUMANITIES = '3AycUA,2zE3w9,' + encodeURIComponent('대구대학교 인문1관') + ',15439164,PLACE_POI';
     const NAVER_WALK_REFERENCE = {
       'E1-1|E1-10': { meters: 214, minutes: 3, destination: '3AycOJ,2zE130,' + encodeURIComponent('대구대학교행복기숙사') + ',1871571348,PLACE_POI' },
@@ -1252,6 +1356,12 @@
         roadFlat: '평지 ×1', roadSlope: n => '오르막 ×' + n, roadRideAllowed: '전동보드 허용', roadWalkOnly: '도보 전용',
         roadUndo: '실행 취소', roadExport: 'JSON 복사', roadCopied: 'JSON 복사 완료', roadCopyManual: 'JSON을 선택해 복사하세요.',
         map: '경산캠퍼스 지도', tools: '지도 조작', zoomIn: '확대', zoomOut: '축소', reset: '전체 지도 보기',
+        locateMap: '내 위치 찾기', locateRecenter: '내 위치로 이동', stopLocation: '위치 추적 중지', locationFinding: '위치를 확인하는 중…',
+        locationHere: meters => '내 위치(지도상 추정) · GPS 약 ' + meters + 'm',
+        locationOutside: '캠퍼스 밖에 있어 위치를 표시하지 않습니다.', locationCoverage: '캠퍼스 내 지도 표시 범위를 벗어났습니다.',
+        locationImprecise: 'GPS 정확도가 낮습니다. 실외에서 다시 확인해 주세요.',
+        locationPermission: '위치 권한을 허용한 뒤 다시 시도해 주세요.',
+        locationUnavailable: '위치를 확인할 수 없습니다. 다시 시도해 주세요.', locationUnsupported: 'HTTPS와 위치 기능을 지원하는 브라우저가 필요합니다.',
         count: (visible, total) => visible === total ? '장소 ' + total + '곳' : visible + ' / ' + total + '곳',
         source: '2025 캠퍼스 지도', motto: '사랑·빛·자유', mapCdn: 'Leaflet을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요.',
         mapImage: '지도 이미지를 불러오지 못했습니다.', mapImageAlt: '대구대학교 경산캠퍼스 수채화 지도',
@@ -1305,6 +1415,12 @@
         roadFlat: '平路 ×1', roadSlope: n => '上坡 ×' + n, roadRideAllowed: '允许平衡车', roadWalkOnly: '仅步行',
         roadUndo: '撤销', roadExport: '复制 JSON', roadCopied: '已复制 JSON', roadCopyManual: '请选择并复制 JSON。',
         map: '庆山校区地图', tools: '地图控制', zoomIn: '放大', zoomOut: '缩小', reset: '回到全图',
+        locateMap: '定位当前位置', locateRecenter: '回到当前位置', stopLocation: '停止定位', locationFinding: '正在获取位置…',
+        locationHere: meters => '当前位置（手绘图估算）· GPS 约 ' + meters + ' 米',
+        locationOutside: '当前位置在校外，地图不显示定位。', locationCoverage: '当前位置超出手绘地图覆盖范围。',
+        locationImprecise: 'GPS 精度较低，请到室外重新定位。',
+        locationPermission: '请允许浏览器使用位置后重试。',
+        locationUnavailable: '暂时无法获取位置，请重试。', locationUnsupported: '需要支持定位功能的 HTTPS 浏览器。',
         count: (visible, total) => visible === total ? total + ' 个地点' : visible + ' / ' + total + ' 个地点',
         source: '2025 校园地图', motto: '爱·光·自由', mapCdn: 'Leaflet 加载失败。请检查网络后重新打开网页。',
         mapImage: '校园底图加载失败。', mapImageAlt: '大邱大学庆山校区水彩地图',
@@ -1357,6 +1473,12 @@
         roadFlat: 'Flat ×1', roadSlope: n => 'Uphill ×' + n, roadRideAllowed: 'Scooter allowed', roadWalkOnly: 'Walk only',
         roadUndo: 'Undo', roadExport: 'Copy JSON', roadCopied: 'JSON copied', roadCopyManual: 'Select and copy the JSON.',
         map: 'Gyeongsan campus map', tools: 'Map controls', zoomIn: 'Zoom in', zoomOut: 'Zoom out', reset: 'Fit campus on map',
+        locateMap: 'Find my location', locateRecenter: 'Center on my location', stopLocation: 'Stop location tracking', locationFinding: 'Finding your location…',
+        locationHere: meters => 'Approx. map location · GPS accuracy ' + meters + ' m',
+        locationOutside: 'Location is outside campus and is hidden.', locationCoverage: 'Your location is outside the illustrated map area.',
+        locationImprecise: 'GPS accuracy is low. Try again outdoors.',
+        locationPermission: 'Allow location access in your browser and try again.',
+        locationUnavailable: 'Location unavailable. Please try again.', locationUnsupported: 'Location requires a supported browser and HTTPS.',
         count: (visible, total) => visible === total ? total + ' places' : visible + ' / ' + total + ' places',
         source: '2025 campus map', motto: 'Love · Light · Freedom', mapCdn: 'Leaflet could not load. Check your internet connection and reopen the page.',
         mapImage: 'The campus map image could not load.', mapImageAlt: 'Watercolor map of Daegu University’s Gyeongsan campus',
@@ -1469,6 +1591,12 @@
     let pendingPhotoUpload = null;
     let heicConverterPromise;
     let map, markerLayer, overlay, mapBounds, campusViewBounds, coordinatePopup;
+    let gpsWatchId = null;
+    let gpsRequest = 0;
+    let gpsStatus = '';
+    let gpsFix = null;
+    let gpsDot, gpsAccuracyCircle;
+    let gpsCenterNext = false;
     let isFitView = true;
     let isFilledOverview = false;
     let mapFailure = '';
@@ -1642,6 +1770,7 @@
         renderComments();
       }
       updateMapStatus();
+      renderLocationStatus();
       renderForm();
       renderRouteUI();
       drawRoute();
@@ -2177,6 +2306,173 @@
       return [MAP_SIZE.height - y, x];
     }
 
+    function isInsideCampus(latitude, longitude) {
+      if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return false;
+      let inside = false;
+      for (let i = 1; i < CAMPUS_GPS_BOUNDARY.length; i++) {
+        const [latA, lonA] = CAMPUS_GPS_BOUNDARY[i - 1];
+        const [latB, lonB] = CAMPUS_GPS_BOUNDARY[i];
+        // A point exactly on the campus boundary counts as inside.
+        const cross = (latitude - latA) * (lonB - lonA) - (longitude - lonA) * (latB - latA);
+        if (Math.abs(cross) < 1e-13 && latitude >= Math.min(latA, latB) &&
+            latitude <= Math.max(latA, latB) && longitude >= Math.min(lonA, lonB) &&
+            longitude <= Math.max(lonA, lonB)) return true;
+        if ((latA > latitude) !== (latB > latitude) &&
+            longitude < lonA + (lonB - lonA) * (latitude - latA) / (latB - latA)) inside = !inside;
+      }
+      return inside;
+    }
+
+    function projectCampusGPS(latitude, longitude) {
+      // Moving local affine fit: nearer matched buildings have more influence.
+      // Distances use meters on the small campus area. The weighted fit handles
+      // the watercolor map's varying scale instead of using a single rectangle.
+      const samples = CAMPUS_GPS_ANCHORS.map(([, lat, lon, y, x]) => {
+        const north = (lat - latitude) * GPS_METERS_PER_LAT;
+        const east = (lon - longitude) * GPS_METERS_PER_LON;
+        const distance = Math.hypot(north, east);
+        return { north, east, y, x, distance, weight: 1 / Math.pow(Math.max(distance, .5), 3) };
+      });
+      const nearest = samples.reduce((a, b) => a.distance < b.distance ? a : b);
+      if (nearest.distance > 250) return null; // no illustrated control points nearby
+      const total = samples.reduce((sum, sample) => sum + sample.weight, 0);
+      const average = key => samples.reduce((sum, sample) => sum + sample[key] * sample.weight, 0) / total;
+      const mean = { north: average('north'), east: average('east'), y: average('y'), x: average('x') };
+      function covariance(a, b) {
+        return samples.reduce((sum, sample) => sum + sample.weight *
+          (sample[a] - mean[a]) * (sample[b] - mean[b]), 0) / total;
+      }
+      const nn = covariance('north', 'north');
+      const ee = covariance('east', 'east');
+      const ne = covariance('north', 'east');
+      const determinant = nn * ee - ne * ne;
+      if (!(determinant > 1e-12)) return null;
+      function fit(axis) {
+        const n = covariance('north', axis);
+        const e = covariance('east', axis);
+        const north = (n * ee - e * ne) / determinant;
+        const east = (e * nn - n * ne) / determinant;
+        return { value: mean[axis] - north * mean.north - east * mean.east, north, east };
+      }
+      const y = fit('y');
+      const x = fit('x');
+      const yx = nearest.distance < .5 ? [nearest.y, nearest.x] : [y.value, x.value];
+      if (!yx.every(Number.isFinite) || yx[0] < 0 || yx[0] > MAP_SIZE.height ||
+          yx[1] < 0 || yx[1] > MAP_SIZE.width) return null;
+      const scale = Math.sqrt((y.north ** 2 + y.east ** 2 + x.north ** 2 + x.east ** 2) / 2);
+      return { yx, scale: Math.max(.6, Math.min(3.5, scale)) };
+    }
+
+    function renderLocationStatus() {
+      const button = $('locate-map');
+      const active = gpsWatchId !== null;
+      const label = t(active ? 'locateRecenter' : 'locateMap');
+      button.disabled = !map || CALIBRATE || ROAD_EDIT;
+      button.setAttribute('aria-pressed', String(active));
+      button.setAttribute('aria-label', label);
+      button.title = label;
+      $('location-status').hidden = !gpsStatus;
+      $('location-message').textContent = gpsStatus === 'locationHere' && gpsFix
+        ? t(gpsStatus)(Math.max(1, Math.round(gpsFix.accuracy)))
+        : gpsStatus ? t(gpsStatus) : '';
+    }
+
+    function clearLocationMarker() {
+      gpsFix = null;
+      gpsDot?.remove();
+      gpsAccuracyCircle?.remove();
+      gpsDot = gpsAccuracyCircle = null;
+    }
+
+    function centerLocation() {
+      if (!map || !gpsFix) return;
+      const zoom = Math.min(map.getMaxZoom(), Math.max(map.getZoom(), pinLabelZoom() + .15, -.35));
+      const point = latLng(gpsFix.yx);
+      const offset = activeBuilding && desktop.matches ? [$('sheet').offsetWidth / 2, 0] : [0, 0];
+      const center = map.unproject(map.project(point, zoom).add(offset), zoom);
+      map.stop();
+      isFitView = false;
+      map.setView(center, zoom, { animate: !reducedMotion.matches });
+    }
+
+    function receiveLocation(position) {
+      const { latitude, longitude, accuracy } = position.coords;
+      let state = '';
+      if (!isInsideCampus(latitude, longitude)) state = 'locationOutside';
+      else if (!Number.isFinite(accuracy) || accuracy < 0 || accuracy > GPS_MAX_ACCURACY) state = 'locationImprecise';
+      const projected = state ? null : projectCampusGPS(latitude, longitude);
+      if (!state && !projected) state = 'locationCoverage';
+      if (state) {
+        clearLocationMarker();
+        gpsStatus = state;
+        gpsCenterNext = true;
+        renderLocationStatus();
+        return;
+      }
+      gpsFix = { ...projected, accuracy };
+      const point = latLng(gpsFix.yx);
+      const radius = Math.max(6, accuracy * projected.scale);
+      if (!gpsDot) {
+        gpsAccuracyCircle = L.circle(point, { pane: 'gpsPane', radius, color: '#2277e7', weight: 1,
+          fillColor: '#2277e7', fillOpacity: .13, interactive: false, className: 'gps-accuracy' }).addTo(map);
+        gpsDot = L.circleMarker(point, { pane: 'gpsPane', radius: 8, color: '#fff', weight: 3,
+          fillColor: '#1675e8', fillOpacity: 1, interactive: false, className: 'gps-dot' }).addTo(map);
+      } else {
+        gpsAccuracyCircle.setLatLng(point).setRadius(radius);
+        gpsDot.setLatLng(point);
+      }
+      gpsStatus = 'locationHere';
+      if (gpsCenterNext) {
+        gpsCenterNext = false;
+        centerLocation();
+      }
+      renderLocationStatus();
+    }
+
+    function stopLocation(state = '') {
+      ++gpsRequest;
+      if (gpsWatchId !== null) navigator.geolocation.clearWatch(gpsWatchId);
+      gpsWatchId = null;
+      gpsCenterNext = false;
+      clearLocationMarker();
+      gpsStatus = state;
+      renderLocationStatus();
+    }
+
+    function locateMap() {
+      if (!map) return;
+      if (gpsWatchId !== null) {
+        if (gpsStatus === 'locationUnavailable') stopLocation();
+        else {
+          if (gpsFix) centerLocation();
+          else gpsCenterNext = true;
+          return;
+        }
+      }
+      if (!window.isSecureContext || !navigator.geolocation) {
+        gpsStatus = 'locationUnsupported';
+        renderLocationStatus();
+        return;
+      }
+      const request = ++gpsRequest;
+      gpsCenterNext = true;
+      gpsStatus = 'locationFinding';
+      gpsWatchId = navigator.geolocation.watchPosition(position => {
+        if (request === gpsRequest) receiveLocation(position);
+      }, error => {
+        if (request !== gpsRequest) return;
+        if (error.code === 1) stopLocation('locationPermission');
+        else {
+          // Position providers can temporarily fail while a watch is still valid.
+          clearLocationMarker();
+          gpsCenterNext = true;
+          gpsStatus = 'locationUnavailable';
+          renderLocationStatus();
+        }
+      }, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+      renderLocationStatus();
+    }
+
     function nearestParking(place) {
       return parkingPlaces.reduce((nearest, point) =>
         !nearest || roadDistance(place.yx, point.yx) < roadDistance(place.yx, nearest.yx) ? point : nearest, null);
@@ -2538,6 +2834,7 @@
       $('zoom-in').disabled = !map || map.getZoom() >= map.getMaxZoom();
       $('zoom-out').disabled = !map || map.getZoom() <= map.getMinZoom();
       $('reset-map').disabled = !map;
+      $('locate-map').disabled = !map || CALIBRATE || ROAD_EDIT;
     }
 
     function initMap() {
@@ -2553,6 +2850,9 @@
         crs: L.CRS.Simple, minZoom: -5, maxZoom: 1.5, zoomSnap: .05, zoomDelta: .5,
         zoomControl: false, attributionControl: false, touchZoom: true, trackResize: false
       });
+      const gpsPane = map.createPane('gpsPane');
+      gpsPane.style.zIndex = '625';
+      gpsPane.style.pointerEvents = 'none';
       markerLayer = L.layerGroup().addTo(map);
       routeLayer = L.layerGroup().addTo(map);
       $('map').classList.toggle('calibrating', CALIBRATE && !ROAD_EDIT);
@@ -3777,6 +4077,9 @@
         else closeBuilding();
       });
 
+      $('locate-map').addEventListener('click', locateMap);
+      $('location-stop').addEventListener('click', () => stopLocation());
+      window.addEventListener('pagehide', () => stopLocation());
       $('zoom-in').addEventListener('click', () => map?.zoomIn());
       $('zoom-out').addEventListener('click', () => map?.zoomOut());
       $('reset-map').addEventListener('click', () => {
