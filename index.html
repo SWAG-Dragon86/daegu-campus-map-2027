@@ -152,6 +152,8 @@
     .photo-arrow { z-index: 1; position: absolute; top: 50%; transform: translateY(-50%); width: 35px; height: 43px; border-radius: 10px; background: white; border: 1px solid var(--line); color: var(--deep); font-size: 24px; }
     .photo-prev { left: 5px; } .photo-next { right: 5px; }
     .photo-index { z-index: 1; align-self: end; justify-self: end; grid-area: 1 / 1; margin: 5px; padding: 3px 6px; border-radius: 6px; background: white; color: var(--green); font: 680 .68rem var(--mono); }
+    .photo.is-official img { object-fit: contain; }
+    .photo-official-source { z-index: 1; align-self: end; justify-self: start; grid-area: 1 / 1; margin: 5px; padding: 8px 10px; border-radius: 7px; background: white; color: var(--green); font-size: .76rem; font-weight: 680; }
     .photo-upload { display: grid; gap: 7px; margin-top: 10px; }
     .photo-upload-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
     .photo-upload-actions button { min-height: 44px; border: 1px solid var(--green); border-radius: 9px; background: white; color: var(--deep); font-size: .85rem; font-weight: 690; }
@@ -162,6 +164,23 @@
     .photo-refresh { min-height: 36px; padding: 0 7px; border: 0; border-radius: 6px; color: var(--deep); font-weight: 670; font-size: .76rem; background: var(--soft); }
     .profile { padding-top: 4px; }
     .photo-upload + .profile { padding-top: 17px; }
+    .official-quick { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+    .official-quick a { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 9px; gap: 4px; border: 1px solid var(--line); border-radius: 8px; color: var(--deep); background: white; font-size: .77rem; font-weight: 700; text-decoration: none; }
+    .official-quick a:hover { background: var(--quiet); }
+    .official-media { margin-top: 14px; }
+    .official-media h3 { margin: 0 0 7px; }
+    .official-media > p { font-size: .75rem; color: var(--muted); margin: 3px 0 9px; }
+    .official-media-list { display: grid; gap: 6px; }
+    .official-media-card { display: flex; gap: 9px; align-items: center; padding: 7px; min-height: 58px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); text-decoration: none; }
+    .official-media-card:hover { background: var(--quiet); }
+    .official-media-card img { display: block; flex: none; width: 64px; height: 52px; object-fit: cover; border-radius: 5px; background: var(--soft); }
+    .official-media-card > span { flex: 1; min-width: 0; font-size: .84rem; font-weight: 700; }
+    .official-media-card small { display: block; color: var(--muted); font-size: .7rem; line-height: 1.35; font-weight: 500; margin-top: 3px; }
+    .official-media-card b { color: var(--deep); font-size: 15px; flex: none; }
+    .official-media-card.is-room-match { border-color: var(--green); background: var(--quiet); }
+    .official-photo-links { display: flex; flex-wrap: wrap; gap: 6px 12px; padding: 0 7px 5px; font-size: .74rem; color: var(--deep); }
+    .official-photo-links a { text-underline-offset: 2px; }
+    .official-room-row { display: grid; gap: 2px; }
     .profile h2 { margin: 0 0 9px; font-size: clamp(1.3rem, 3vw, 1.65rem); line-height: 1.18; letter-spacing: -.035em; overflow-wrap: anywhere; }
     .labels { display: flex; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
     .badge { display: inline-block; padding: 4px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); color: var(--deep); font-size: .73rem; font-weight: 690; line-height: 1.35; overflow-wrap: anywhere; }
@@ -200,6 +219,8 @@
     /* Route planning keeps the original map as the main surface. */
     .route-toggle { min-height: 47px; border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; background: white; color: var(--deep); font-size: .83rem; font-weight: 740; white-space: nowrap; }
     .route-toggle[aria-pressed="true"] { background: var(--quiet); border-color: var(--green); }
+    .scooter-notice { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 9px; margin-top: 6px; max-width: 950px; padding: 6px 8px; border-radius: 8px; background: #fff4dc; color: #754410; font-size: .75rem; line-height: 1.35; }
+    .scooter-notice a { text-underline-offset: 2px; white-space: nowrap; font-weight: 700; }
     .route-panel { position: relative; height: 0; max-width: 768px; }
     .route-panel.is-open { height: 44px; margin-top: 7px; }
     .route-input-strip { position: absolute; top: 0; left: 0; right: 0; display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) 44px; gap: 4px; opacity: 0; transform: translateY(-5px); visibility: hidden; pointer-events: none; transition: transform 160ms cubic-bezier(.32,.72,0,1), opacity 160ms cubic-bezier(.32,.72,0,1), visibility 0s 160ms; }
@@ -343,6 +364,8 @@
       .languages { gap: 1px; padding: 2px; }
       .languages button { min-height: 36px; padding-inline: 6px; }
       .shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .shortcuts.route-shortcuts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .shortcuts.route-shortcuts .shortcut { gap: 3px; padding-inline: 3px; white-space: normal; font-size: .69rem; }
       .shortcut { min-height: 33px; padding-inline: 5px; }
       .filters { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; padding-top: 7px; }
       .filter { grid-column: span 4; justify-content: center; min-height: 34px; padding: 4px 5px; font-size: .74rem; line-height: 1.2; text-align: center; }
@@ -433,6 +456,11 @@
         </div>
         <div id="shortcuts" class="shortcuts" role="group" data-label="shortcuts"></div>
         <div id="filters" class="filters" role="group" data-label="filters"></div>
+        <div id="scooter-notice" class="scooter-notice" hidden>
+          <strong data-t="scooterRules"></strong>
+          <a href="https://nursing.daegu.ac.kr/article/table_01/detail/227022" target="_blank" rel="noopener" data-t="scooterRulesLink"></a>
+          <a href="https://nursing.daegu.ac.kr/cmmn/fileDown.do?fileSeq=196835" target="_blank" rel="noopener" data-t="scooterPoster"></a>
+        </div>
       </div>
     </header>
     <main id="stage" class="stage">
@@ -514,6 +542,7 @@
             <button id="photo-prev" class="photo-arrow photo-prev" type="button" data-label="prevPhoto">‹</button>
             <button id="photo-next" class="photo-arrow photo-next" type="button" data-label="nextPhoto">›</button>
             <span id="photo-index" class="photo-index" aria-live="polite"></span>
+            <a id="photo-official-source" class="photo-official-source" target="_blank" rel="noopener" hidden></a>
           </section>
           <section class="photo-upload sheet-detail" aria-labelledby="photo-upload-label">
             <h3 id="photo-upload-label" class="sr-only" data-t="photoUpload"></h3>
@@ -538,10 +567,16 @@
             </div>
             <p class="building-intro" id="building-intro"></p>
             <p class="alias-line" id="alias-line" hidden><span data-t="timetable"></span> <strong id="building-alias" lang="ko"></strong></p>
+            <div id="official-quick" class="official-quick" hidden></div>
             <div id="route-detail-actions" class="route-detail-actions" role="group" data-label="route">
               <button type="button" id="route-set-start" data-t="routeSetStart"></button>
               <button type="button" id="route-set-end" data-t="routeSetEnd"></button>
             </div>
+            <section class="official-media sheet-detail" id="official-media" aria-labelledby="official-media-title" hidden>
+              <h3 id="official-media-title" data-t="officialMediaTitle"></h3>
+              <p data-t="officialMediaNote"></p>
+              <div class="official-media-list" id="official-media-list"></div>
+            </section>
             <div class="sheet-detail" id="tips-section" hidden>
               <h3 data-t="tips"></h3>
               <ul class="tips" id="building-tips"></ul>
@@ -679,6 +714,110 @@
       place("main-gate", "landmark", [1883, 1305], ["정문", "正门", "Main Gate"], { roadNodeId: "gate-main" }),
       place("west-gate", "landmark", [1393, 760], ["서문", "西门", "West Gate"]),
     ];
+
+    // Official VR scenes and published room photos. Sources: DU campus VR, SW and EMT facility pages.
+    const OFFICIAL_VR_BASE = "https://modooground.com/vr/client23/dgu_vr/";
+    const OFFICIAL_BUILDING_VIEWS = {
+      "W1-3": {"scene":"scene_200","thumb":"panos/200.tiles/thumb.jpg"},
+      "W1-4": {"scene":"scene_203","thumb":"panos/203.tiles/thumb.jpg"},
+      "W1-5": {"scene":"scene_213","thumb":"panos/213.tiles/thumb.jpg"},
+      "W1-6": {"scene":"scene_215","thumb":"panos/215.tiles/thumb.jpg"},
+      "W1-7": {"scene":"scene_219","thumb":"panos/219.tiles/thumb.jpg"},
+      "W1-10": {"scene":"scene_225","thumb":"panos/225.tiles/thumb.jpg"},
+      "W2-2": {"scene":"scene_227","thumb":"panos/227.tiles/thumb.jpg"},
+      "W2-3": {"scene":"scene_234","thumb":"panos/234.tiles/thumb.jpg"},
+      "W2-4": {"scene":"scene_243","thumb":"panos/243.tiles/thumb.jpg"},
+      "W2-5": {"scene":"scene_253","thumb":"panos/253.tiles/thumb.jpg"},
+      "W2-7": {"scene":"scene_261","thumb":"panos/261.tiles/thumb.jpg"},
+      "W2-8": {"scene":"scene_266","thumb":"panos/266.tiles/thumb.jpg"},
+      "W2-9": {"scene":"scene_272","thumb":"panos/272.tiles/thumb.jpg"},
+      "W2-10": {"scene":"scene_281","thumb":"panos/281.tiles/thumb.jpg"},
+      "W3-1": {"scene":"scene_300","thumb":"panos/300.tiles/thumb.jpg"},
+      "W3-2": {"scene":"scene_311","thumb":"panos/311.tiles/thumb.jpg"},
+      "W3-3": {"scene":"scene_318","thumb":"panos/318.tiles/thumb.jpg"},
+      "W3-4": {"scene":"scene_325","thumb":"panos/325.tiles/thumb.jpg"},
+      "W3-5": {"scene":"scene_328","thumb":"panos/328.tiles/thumb.jpg"},
+      "W3-6": {"scene":"scene_330","thumb":"panos/330.tiles/thumb.jpg"},
+      "W3-8": {"scene":"scene_335","thumb":"panos/335.tiles/thumb.jpg"},
+      "W3-9": {"scene":"scene_339","thumb":"panos/339.tiles/thumb.jpg"},
+      "E1-1": {"scene":"scene_010","thumb":"panos/010.tiles/thumb.jpg"},
+      "E1-2": {"scene":"scene_015","thumb":"panos/015.tiles/thumb.jpg"},
+      "E1-3": {"scene":"scene_019","thumb":"panos/019.tiles/thumb.jpg"},
+      "E1-6": {"scene":"scene_026","thumb":"panos/026.tiles/thumb.jpg"},
+      "E1-7": {"scene":"scene_031","thumb":"panos/031.tiles/thumb.jpg"},
+      "E1-8": {"scene":"scene_037","thumb":"panos/037.tiles/thumb.jpg"},
+      "E1-9": {"scene":"scene_040","thumb":"panos/040.tiles/thumb.jpg"},
+      "E1-10": {"scene":"scene_049","thumb":"panos/049.tiles/thumb.jpg"},
+      "E2-1": {"scene":"scene_096","thumb":"panos/096.tiles/thumb.jpg"},
+      "E2-4": {"scene":"scene_107","thumb":"panos/107.tiles/thumb.jpg"},
+      "E3-2": {"scene":"scene_150","thumb":"panos/150.tiles/thumb.jpg"},
+      "E3-3": {"scene":"scene_152","thumb":"panos/152.tiles/thumb.jpg"},
+      "E3-5": {"scene":"scene_157","thumb":"panos/157.tiles/thumb.jpg"},
+      "E3-8": {"scene":"scene_164","thumb":"panos/164.tiles/thumb.jpg"},
+      "E3-10": {"scene":"scene_165","thumb":"panos/165.tiles/thumb.jpg"},
+      "E3-11": {"scene":"scene_170","thumb":"panos/170.tiles/thumb.jpg"},
+      "E3-12": {"scene":"scene_173","thumb":"panos/173.tiles/thumb.jpg"},
+      "seongsan-hall": {"scene":"scene_066","thumb":"panos/066.tiles/thumb.jpg"},
+      "biho-residence": {"scene":"scene_357","thumb":"panos/357.tiles/thumb.jpg"},
+      "hyangto-residence": {"scene":"scene_362","thumb":"panos/362.tiles/thumb.jpg"},
+      "biho-hill": {"scene":"scene_373","thumb":"panos/373.tiles/thumb.jpg"},
+      "love-square": {"scene":"scene_386","thumb":"panos/386.tiles/thumb.jpg"},
+      "light-square": {"scene":"scene_387","thumb":"panos/387.tiles/thumb.jpg"},
+      "freedom-square": {"scene":"scene_388","thumb":"panos/388.tiles/thumb.jpg"},
+      "W1-1": {"scene":"scene_203","nearby":true},
+      "W1-2": {"scene":"scene_213","nearby":true},
+      "W1-8": {"scene":"scene_300","nearby":true},
+      "W1-9": {"scene":"scene_300","nearby":true},
+      "W3-7": {"scene":"scene_330","nearby":true},
+      "E1-4": {"scene":"scene_049","nearby":true},
+      "E2-2": {"scene":"scene_096","nearby":true},
+      "E2-3": {"scene":"scene_107","nearby":true},
+      "E3-1": {"scene":"scene_150","nearby":true},
+      "E3-6": {"scene":"scene_150","nearby":true},
+      "E3-7": {"scene":"scene_173","nearby":true},
+      "E3-9": {"scene":"scene_165","nearby":true},
+      "W2-1": {"url":"https://42gyeongsan.kr/ko/page.do?mnu_uid=207","thumbUrl":"https://42gyeongsan.kr/design/gsia/img/content/sub03/floorinfo_250115_01.jpg"}
+    };
+    const OFFICIAL_ROOMS = [
+      {"buildingId":"E1-2","number":"","name":["스포츠레저실습실","体育休闲实训室","Sports and leisure practice room"],"scene":"scene_018","thumb":"panos/018.tiles/thumb.jpg"},
+      {"buildingId":"E1-3","number":"","name":["MOOC 전용스튜디오","MOOC 专用录制室","MOOC studio"],"scene":"scene_022","thumb":"panos/022.tiles/thumb.jpg"},
+      {"buildingId":"E1-3","number":"","name":["OWC 전용강의실","OWC 专用教室","OWC classroom"],"scene":"scene_023","thumb":"panos/023.tiles/thumb.jpg"},
+      {"buildingId":"E2-1","number":"","name":["계단식 강의실","阶梯教室","Tiered lecture room"],"scene":"scene_103","thumb":"panos/103.tiles/thumb.jpg"},
+      {"buildingId":"E2-1","number":"","name":["관광호텔실습실","旅游酒店实训室","Tourism and hotel practice room"],"scene":"scene_104","thumb":"panos/104.tiles/thumb.jpg"},
+      {"buildingId":"E2-1","number":"","name":["학습실","学习室","Study room"],"scene":"scene_106","thumb":"panos/106.tiles/thumb.jpg"},
+      {"buildingId":"E2-4","number":"","name":["특수창의융합학과 넷클래스실","特殊创意融合学科网络教室","Special creative convergence net classroom"],"scene":"scene_112","thumb":"panos/112.tiles/thumb.jpg"},
+      {"buildingId":"E2-4","number":"","name":["직업재활실습실","职业康复实训室","Vocational rehabilitation practice room"],"scene":"scene_113","thumb":"panos/113.tiles/thumb.jpg"},
+      {"buildingId":"E3-3","number":"","name":["IT 창의융합라운지","IT 创意融合空间","IT creative convergence lounge"],"scene":"scene_155","thumb":"panos/155.tiles/thumb.jpg"},
+      {"buildingId":"E3-3","number":"","name":["정보보호실험실","信息安全实验室","Information security lab"],"scene":"scene_156","thumb":"panos/156.tiles/thumb.jpg"},
+      {"buildingId":"W1-4","number":"1209A","name":["뷰티스타일링1","美容造型 1","Beauty styling 1"],"scene":"scene_208","thumb":"panos/208.tiles/thumb.jpg"},
+      {"buildingId":"W1-4","number":"1218","name":["패턴제작실1","服装制版室 1","Pattern making room 1"],"scene":"scene_209","thumb":"panos/209.tiles/thumb.jpg"},
+      {"buildingId":"W1-4","number":"1216","name":["패션디자인실","时装设计室","Fashion design room"],"scene":"scene_210","thumb":"panos/210.tiles/thumb.jpg"},
+      {"buildingId":"W1-4","number":"1331","name":["CAD실습실1","CAD 实训室 1","CAD practice room 1"],"scene":"scene_211","thumb":"panos/211.tiles/thumb.jpg"},
+      {"buildingId":"W1-4","number":"1311","name":["인테리어디자인 스튜디오","室内设计工作室","Interior design studio"],"scene":"scene_212","thumb":"panos/212.tiles/thumb.jpg"},
+      {"buildingId":"W1-7","number":"","name":["PBL강의실","PBL 教室","PBL classroom"],"scene":"scene_224","thumb":"panos/224.tiles/thumb.jpg"},
+      {"buildingId":"W2-5","number":"2414","name":["웹툰창작ICC기업지원실","网漫创作 ICC 企业支持室","Webtoon ICC enterprise support room"],"scene":"scene_259","thumb":"panos/259.tiles/thumb.jpg"},
+      {"buildingId":"W2-5","number":"2415","name":["컴퓨터그래픽실","电脑图形实训室","Computer graphics room"],"scene":"scene_260","thumb":"panos/260.tiles/thumb.jpg"},
+      {"buildingId":"W2-7","number":"1102B","name":["산디3D프린터실","工业设计 3D 打印室","Industrial design 3D printer room"],"scene":"scene_264","thumb":"panos/264.tiles/thumb.jpg"},
+      {"buildingId":"W2-7","number":"1101","name":["목업실1","模型制作室 1","Mock-up room 1"],"scene":"scene_265","thumb":"panos/265.tiles/thumb.jpg"},
+      {"buildingId":"W2-8","number":"2107A","name":["멀티미디어실","多媒体室","Multimedia room"],"scene":"scene_270","thumb":"panos/270.tiles/thumb.jpg"},
+      {"buildingId":"W2-8","number":"2207","name":["시각디자인 컴퓨터그래픽실","视觉设计电脑实训室","Visual design computer graphics room"],"scene":"scene_271","thumb":"panos/271.tiles/thumb.jpg"},
+      {"buildingId":"W2-9","number":"3205C","name":["서비스마케팅디자인 컴퓨터실","服务营销设计电脑室","Service marketing design computer room"],"scene":"scene_274","thumb":"panos/274.tiles/thumb.jpg"},
+      {"buildingId":"W2-9","number":"","name":["쥬얼리디자인실기실","珠宝设计实训室","Jewelry design studio"],"scene":"scene_275","thumb":"panos/275.tiles/thumb.jpg"},
+      {"buildingId":"W2-9","number":"","name":["주얼리제품면가공실","珠宝表面加工室","Jewelry surface processing room"],"scene":"scene_277","thumb":"panos/277.tiles/thumb.jpg"},
+      {"buildingId":"W2-9","number":"","name":["칠보가마실","珐琅窑炉室","Enameling kiln room"],"scene":"scene_278","thumb":"panos/278.tiles/thumb.jpg"},
+      {"buildingId":"W2-9","number":"","name":["칠보실기실","珐琅实训室","Enameling studio"],"scene":"scene_279","thumb":"panos/279.tiles/thumb.jpg"},
+      {"buildingId":"W2-9","number":"","name":["장신구세공실","首饰加工室","Jewelry metalworking room"],"scene":"scene_280","thumb":"panos/280.tiles/thumb.jpg"},
+      {"buildingId":"W3-3","number":"1112","name":["모의법정","模拟法庭","Mock courtroom"],"scene":"scene_322","thumb":"panos/322.tiles/thumb.jpg"},
+      {"buildingId":"W3-3","number":"2401","name":["강의실","教室","Classroom"],"scene":"scene_323","thumb":"panos/323.tiles/thumb.jpg"},
+      {"buildingId":"E3-3","number":"7507A","name":["클라우드컴퓨팅실습실","云计算实训室","Cloud computing lab"],"url":"https://aisw.daegu.ac.kr/page/3956","photos":["https://aisw.daegu.ac.kr/cmmn/fileView?path=/ckeditor//page&physical=1760459653260.png&contentType=image"]},
+      {"buildingId":"E3-3","number":"7705B","name":["정보보호실습실(2)","信息安全实训室 2","Information security lab 2"],"url":"https://aisw.daegu.ac.kr/page/3956","photos":["https://aisw.daegu.ac.kr/cmmn/fileView?path=/ckeditor//page&physical=1760460613728.png&contentType=image"]},
+      {"buildingId":"E3-3","number":"7706","name":["창의공학설계실1","创意工程设计室 1","Creative engineering design room 1"],"url":"https://aisw.daegu.ac.kr/page/3956","photos":["https://aisw.daegu.ac.kr/cmmn/fileView?path=/ckeditor//page&physical=1760460511910.png&contentType=image"]},
+      {"buildingId":"E3-6","number":"3322","name":["응급교육센터","急救教育中心","Emergency education center"],"url":"https://emergency.daegu.ac.kr/article/table_19/detail/164393?pageIndex=1","photos":["https://emergency.daegu.ac.kr/cmmn/fileView?path=/ckeditor//table_19&physical=1756096646317.jpg&contentType=image","https://emergency.daegu.ac.kr/cmmn/fileView?path=/ckeditor//table_19&physical=1756096618056.jpg&contentType=image"]},
+      {"buildingId":"E3-6","number":"3323","name":["BLS 실습실","基础生命支持实训室","Basic life support lab"],"url":"https://emergency.daegu.ac.kr/article/table_19/detail/164392?pageIndex=1","photos":["https://emergency.daegu.ac.kr/cmmn/fileView?path=/ckeditor//table_19&physical=1756096578183.jpg&contentType=image"]}
+    ];
+    const officialViewLink = record => record.url || OFFICIAL_VR_BASE + "?startscene=" + record.scene;
+    const officialViewThumb = record => record.thumbUrl || (record.thumb ? OFFICIAL_VR_BASE + record.thumb : "");
+    const officialRoomsFor = id => OFFICIAL_ROOMS.filter(record => record.buildingId === id);
 
     // Keep the existing LMS codes and names. Append aliases for common college and hall abbreviations.
     const BUILDING_ALIAS_ADDITIONS = {
@@ -909,11 +1048,24 @@
     const GPS_METERS_PER_LAT = 111195;
     const GPS_METERS_PER_LON = 90072;
     const GPS_MAX_ACCURACY = 150;
-    const NAVER_HUMANITIES = '3AycUA,2zE3w9,' + encodeURIComponent('대구대학교 인문1관') + ',15439164,PLACE_POI';
-    const NAVER_WALK_REFERENCE = {
-      'E1-1|E1-10': { meters: 214, minutes: 3, destination: '3AycOJ,2zE130,' + encodeURIComponent('대구대학교행복기숙사') + ',1871571348,PLACE_POI' },
-      'E1-1|E1-9': { meters: 420, minutes: 7, destination: '3AyjCA,2zE6mp,' + encodeURIComponent('다무푸드빌 동편복지관 학생 식당') + ',384744423,PLACE_POI' }
+    const NAVER_ENDPOINTS = {
+      'E1-1': '3AycUA,2zE3w9,' + encodeURIComponent('대구대학교 인문1관') + ',15439164,PLACE_POI',
+      'E1-10': '3AycOJ,2zE130,' + encodeURIComponent('대구대학교행복기숙사') + ',1871571348,PLACE_POI',
+      'E1-9': '3AyjCA,2zE6mp,' + encodeURIComponent('다무푸드빌 동편복지관 학생 식당') + ',384744423,PLACE_POI',
+      'E3-5': '3AyrRm,2zE5hS,' + encodeURIComponent('대구대학교공학1관') + ',38729592,PLACE_POI',
+      'W3-5': '3AxUfa,2zEb1a,' + encodeURIComponent('대구대학교사회과학1관') + ',15438846,PLACE_POI',
+      'W1-7': '3Ay4ec,2zE7XD,' + encodeURIComponent('대구대학교사범1관') + ',15438985,PLACE_POI'
     };
+    const NAVER_WALK_REFERENCE = {
+      'E1-1|E1-10': { meters: 214, minutes: 3, checked: '2026-12-27' },
+      'E1-1|E1-9': { meters: 420, minutes: 7, checked: '2026-12-27' },
+      'E1-1|E3-5': { meters: 641, minutes: 10, checked: '2026-12-29' },
+      'E3-5|W3-5': { meters: 1500, minutes: 25, checked: '2026-12-29' },
+      'E1-1|W1-7': { meters: 421, minutes: 6, checked: '2026-12-29' }
+    };
+    // Published 2026-11-01 no-riding/no-parking zone; consult the actual school poster.
+    const SCOOTER_NOTICE_URL = 'https://nursing.daegu.ac.kr/article/table_01/detail/227022';
+    const SCOOTER_POSTER_URL = 'https://nursing.daegu.ac.kr/cmmn/fileDown.do?fileSeq=196835';
     const WALK_METERS_PER_MIN = 75;
     const SCOOTER_METERS_PER_MIN = 220;
     // GCOO 2026-12-27; user-confirmed zones, approximate watercolor coordinates. ?calibrate=1 for edits.
@@ -1339,7 +1491,8 @@
         routeSetStart: '출발지 설정', routeSetEnd: '도착지 설정', routeSwap: '출발지와 도착지 바꾸기', routeClear: '경로 지우기', routeClose: '길찾기 닫기', routeResult: '경로 결과', routeMode: '이동 방법',
         routeWalk: '도보', routeScooter: '전동보드', routePickStart: '출발지 검색 또는 지도에서 선택', routePickEnd: '도착지 검색 또는 지도에서 선택',
         routeEstimate: '예시 도로망 · 거리·통행 미검증', routeStraight: '직선 추정 · 연결 경로 없음', routeWalkEnds: '끝 구간 도보·끌고 이동', routeSame: '출발지와 도착지가 같습니다.',
-        parking: '킥보드 주차', parkingNear: '가까운 주차구역', parkingNearBuilding: '인근 건물', parkingApprox: '초기 위치 · 현장 확인 필요', parkingExport: '주차 좌표 JSON 복사', parkingBadge: '주차구역', parkingCount: n => ' + 주차 ' + n, routeNaverReference: n => '네이버 도보 ' + n + 'm · 지도 경로 예시',
+        parking: '킥보드 주차', parkingNear: '가까운 주차구역', parkingNearBuilding: '인근 건물', parkingApprox: '초기 위치 · 현장 확인 필요', parkingExport: '주차 좌표 JSON 복사', parkingBadge: '주차구역', parkingCount: n => ' + 주차 ' + n, routeNaverReference: (n, minutes) => '네이버 도보 ' + n + 'm · ' + minutes + '분 · 지도 경로 예시',
+        routeMyLocation: '내 위치', routeLocationPending: '내 위치 확인 중', scooterRules: '2026.11.1~ 사랑광장–비호생활관–공공인재관–빛광장–미즈컨테이너 아래 도로 운행·주차 금지.', scooterRulesLink: '학교 통제 공지', scooterPoster: '공식 통제구역 지도',
         shuttle: '셔틀', shuttleBadge: '🚌 셔틀', shuttleCount: n => ' + 셔틀 ' + n, shuttleExport: '셔틀 좌표 JSON 복사',
         shuttleOrder: n => '순환 노선 ' + n + '/10번 정류장', shuttleHours: hours => '평일 ' + hours + ' · 공휴일 제외',
         shuttleInterval: n => '약 ' + n + '분 간격 · 무료', shuttlePeriod: (start, end) => start + ' ~ ' + end + ' 운행 공지 · 2027 일정 확인 필요',
@@ -1366,7 +1519,9 @@
         source: '2025 캠퍼스 지도', motto: '사랑·빛·자유', mapCdn: 'Leaflet을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요.',
         mapImage: '지도 이미지를 불러오지 못했습니다.', mapImageAlt: '대구대학교 경산캠퍼스 수채화 지도',
         calibration: '좌표 보정 모드', coord: 'BUILDINGS 좌표 [y, x]', nativeCoord: '이미지 원본 좌표', copy: '좌표 복사', copied: '복사 완료', copyManual: '선택됨 · Ctrl+C로 복사',
-        close: '닫기', expand: '상세 펼치기', collapse: '상세 접기', photos: '장소 사진', photoPending: '실제 사진 등록 예정', prevPhoto: '이전 사진', nextPhoto: '다음 사진',
+        close: '닫기', expand: '상세 펼치기', collapse: '상세 접기', photos: '장소 사진', photoPending: '실제 사진 등록 예정', officialMediaTitle: '공식 실경·강의실', officialMediaNote: '학교 VR 및 학과 공개 자료입니다. 현재 시설은 현장에서 확인하세요.',
+        officialBuildingView: '건물 실경 보기', officialNearbyView: '주변 VR에서 건물 확인', officialRoomView: '강의실 사진 보기', officialVR: '대구대학교 공식 360° VR', officialFacilityPhoto: '기관 공식 시설 사진', officialRoomPhoto: '학교 공개 사진', officialPhotoLink: n => '사진 ' + n, officialNoRoomNumber: '호실 번호 미공개',
+        roomKnownCandidates: '공식 사진에 번호가 확인된 강의실입니다. 같은 번호가 여러 건물에 있을 수 있으니 건물을 선택하세요.',  prevPhoto: '이전 사진', nextPhoto: '다음 사진',
         photoUpload: '장소 사진 등록', photoCamera: '사진 촬영', photoAlbum: '앨범에서 선택', photoRefresh: '새로고침',
         photoShared: '다른 방문자에게도 공개됩니다.', photoLocal: '현재 브라우저에만 저장됩니다.',
         photoLoading: '사진을 불러오는 중…', photoLoadingError: '사진을 불러오지 못했습니다. 새로고침해 주세요.',
@@ -1398,7 +1553,8 @@
         routeSetStart: '设为起点', routeSetEnd: '设为终点', routeSwap: '互换起终点', routeClear: '清空路线', routeClose: '退出路线', routeResult: '路线结果', routeMode: '出行方式',
         routeWalk: '步行', routeScooter: '平衡车', routePickStart: '搜索起点或在地图选择', routePickEnd: '搜索终点或在地图选择',
         routeEstimate: '示例路网 · 距离和通行待核实', routeStraight: '直线估算 · 路网未连通', routeWalkEnds: '末端需步行/推车', routeSame: '起点与终点相同。',
-        parking: '滑板车停车', parkingNear: '附近停车区', parkingNearBuilding: '附近楼栋', parkingApprox: '初版坐标 · 待现场核实', parkingExport: '复制停车坐标 JSON', parkingBadge: '停车区', parkingCount: n => ' + ' + n + ' 停车区', routeNaverReference: n => 'Naver 步行 ' + n + 'm · 图上路线为示例',
+        parking: '滑板车停车', parkingNear: '附近停车区', parkingNearBuilding: '附近楼栋', parkingApprox: '初版坐标 · 待现场核实', parkingExport: '复制停车坐标 JSON', parkingBadge: '停车区', parkingCount: n => ' + ' + n + ' 停车区', routeNaverReference: (n, minutes) => 'Naver 步行 ' + n + 'm · ' + minutes + '分钟 · 图示路线',
+        routeMyLocation: '当前位置', routeLocationPending: '正在定位', scooterRules: '2026.11.1 起，爱之广场—飞虎生活馆—公共人才馆—光之广场—米兹餐厅下方道路禁骑、禁停。', scooterRulesLink: '校方管制公告', scooterPoster: '官方管制区地图',
         shuttle: '巴士站', shuttleBadge: '🚌 巴士站', shuttleCount: n => ' + ' + n + ' 巴士站', shuttleExport: '复制巴士站坐标 JSON',
         shuttleOrder: n => '循环路线第 ' + n + '/10 站', shuttleHours: hours => '工作日 ' + hours + '（节假日除外）',
         shuttleInterval: n => '约每 ' + n + ' 分钟 · 免费', shuttlePeriod: (start, end) => '公告运行期 ' + start + ' 至 ' + end + ' · 2027 班次待确认',
@@ -1425,7 +1581,9 @@
         source: '2025 校园地图', motto: '爱·光·自由', mapCdn: 'Leaflet 加载失败。请检查网络后重新打开网页。',
         mapImage: '校园底图加载失败。', mapImageAlt: '大邱大学庆山校区水彩地图',
         calibration: '坐标校准模式', coord: 'BUILDINGS 坐标 [y, x]', nativeCoord: '底图原始像素', copy: '复制坐标', copied: '已复制', copyManual: '已选中 · 按 Ctrl+C 复制',
-        close: '关闭', expand: '展开详情', collapse: '收起详情', photos: '地点照片', photoPending: '实拍照片待添加', prevPhoto: '上一张照片', nextPhoto: '下一张照片',
+        close: '关闭', expand: '展开详情', collapse: '收起详情', photos: '地点照片', photoPending: '实拍照片待添加', officialMediaTitle: '官方实景与教室', officialMediaNote: '来源为学校 VR 或学院公开资料，当前设施请以现场为准。',
+        officialBuildingView: '查看楼栋实景', officialNearbyView: '在邻近全景查看楼栋', officialRoomView: '查看教室照片', officialVR: '大邱大学官方 360° VR', officialFacilityPhoto: '机构官方设施照片', officialRoomPhoto: '学校公开照片', officialPhotoLink: n => '图片 ' + n, officialNoRoomNumber: '未公布房号',
+        roomKnownCandidates: '以下是官方图片已确认的同号教室。不同楼栋可能有相同房号，请选择楼栋。',  prevPhoto: '上一张照片', nextPhoto: '下一张照片',
         photoUpload: '添加地点照片', photoCamera: '拍照', photoAlbum: '从相册选择', photoRefresh: '刷新照片',
         photoShared: '照片对其他访客公开。', photoLocal: '当前仅保存在此浏览器。',
         photoLoading: '正在加载照片…', photoLoadingError: '照片加载失败，请刷新。',
@@ -1456,7 +1614,8 @@
         routeSetStart: 'Set start', routeSetEnd: 'Set destination', routeSwap: 'Swap endpoints', routeClear: 'Clear route', routeClose: 'Exit route', routeResult: 'Route result', routeMode: 'Travel mode',
         routeWalk: 'Walk', routeScooter: 'Scooter', routePickStart: 'Search or select a start', routePickEnd: 'Search or select a destination',
         routeEstimate: 'Sample roads · access unverified', routeStraight: 'Straight-line estimate · no connected route', routeWalkEnds: 'Walk/push at ends', routeSame: 'Start and destination are the same.',
-        parking: 'Scooter parking', parkingNear: 'Nearby parking', parkingNearBuilding: 'Nearby building', parkingApprox: 'Approximate location · check on site', parkingExport: 'Copy parking coordinates JSON', parkingBadge: 'Parking', parkingCount: n => ' + ' + n + ' parking', routeNaverReference: n => 'Naver walk: ' + n + ' m · sample map route',
+        parking: 'Scooter parking', parkingNear: 'Nearby parking', parkingNearBuilding: 'Nearby building', parkingApprox: 'Approximate location · check on site', parkingExport: 'Copy parking coordinates JSON', parkingBadge: 'Parking', parkingCount: n => ' + ' + n + ' parking', routeNaverReference: (n, minutes) => 'Naver walk ' + n + 'm · ' + minutes + ' min · sample map route',
+        routeMyLocation: 'My location', routeLocationPending: 'Finding location', scooterRules: 'From Nov 1, 2026: no riding or parking in the Love Square–Biho–Public Affairs–Light Square–Miz Container zone.', scooterRulesLink: 'University rules', scooterPoster: 'Official restriction map',
         shuttle: 'Shuttle', shuttleBadge: '🚌 Shuttle', shuttleCount: n => ' + ' + n + ' shuttle stops', shuttleExport: 'Copy shuttle coordinates JSON',
         shuttleOrder: n => 'Loop stop ' + n + '/10', shuttleHours: hours => 'Weekdays ' + hours + ' (except holidays)',
         shuttleInterval: n => 'About every ' + n + ' min · free', shuttlePeriod: (start, end) => 'Published period ' + start + ' to ' + end + ' · 2027 schedule pending',
@@ -1483,7 +1642,9 @@
         source: '2025 campus map', motto: 'Love · Light · Freedom', mapCdn: 'Leaflet could not load. Check your internet connection and reopen the page.',
         mapImage: 'The campus map image could not load.', mapImageAlt: 'Watercolor map of Daegu University’s Gyeongsan campus',
         calibration: 'Coordinate calibration', coord: 'BUILDINGS coordinates [y, x]', nativeCoord: 'Image pixels', copy: 'Copy coordinates', copied: 'Copied', copyManual: 'Selected · press Ctrl+C',
-        close: 'Close', expand: 'Expand details', collapse: 'Collapse details', photos: 'Place photos', photoPending: 'Campus photo to be added', prevPhoto: 'Previous photo', nextPhoto: 'Next photo',
+        close: 'Close', expand: 'Expand details', collapse: 'Collapse details', photos: 'Place photos', photoPending: 'Campus photo to be added', officialMediaTitle: 'Official building & room views', officialMediaNote: 'University VR and public department resources. Confirm current conditions on site.',
+        officialBuildingView: 'Building view', officialNearbyView: 'View building in nearby panorama', officialRoomView: 'Classroom photo', officialVR: 'Daegu University official 360° VR', officialFacilityPhoto: 'Official facility photos', officialRoomPhoto: 'University photos', officialPhotoLink: n => 'Photo ' + n, officialNoRoomNumber: 'Room number unpublished',
+        roomKnownCandidates: 'These rooms have verified photo records. Room numbers may occur in other buildings; choose a building.',  prevPhoto: 'Previous photo', nextPhoto: 'Next photo',
         photoUpload: 'Add a place photo', photoCamera: 'Take photo', photoAlbum: 'Choose from gallery', photoRefresh: 'Refresh photos',
         photoShared: 'Photos are public to other visitors.', photoLocal: 'Photos currently stay in this browser.',
         photoLoading: 'Loading photos…', photoLoadingError: 'Could not load photos. Refresh to retry.',
@@ -1552,6 +1713,7 @@
     let language = 'ko';
     let filter = 'all';
     let activeBuilding = null;
+    let activeRoom = "";
     let activeFacilityRecords = [];
     const FACILITY_HISTORY_LIMIT = 5;
     const facilityDrafts = new Map();
@@ -1574,6 +1736,9 @@
     let routeActive = false;
     let routeStart = null;
     let routeEnd = null;
+    let gpsRouteRole = null;
+    const GPS_ROUTE_PLACE = { id: 'gps-current', category: 'gps', yx: null,
+      name: { ko: '내 위치', zh: '当前位置', en: 'My location' } };
     let routeTravelMode = 'walk';
     let routePick = 'start';
     let routeResult = null;
@@ -1657,7 +1822,7 @@
     const searchIndex = allPlaces.map(building => ({
       building,
       official: [building.code, ...Object.values(building.name)].filter(Boolean).map(normalize),
-      alternatives: [...building.lms, ...building.aliases,
+      alternatives: [...building.lms, ...building.aliases, ...officialRoomsFor(building.id).flatMap(record => record.name),
         ...(building.facilities ?? []).flatMap(key => FACILITY_ALIASES[key] ?? []),
         ...(building.facilityDetails ?? []).flatMap(record => [...record.name, ...(record.aliases ?? [])])].map(normalize)
     }));
@@ -1707,8 +1872,11 @@
         const after = cleaned.slice(start + room.length).replace(/^\s*(?:호실?|号教室|号|教室)(?=$|[\s)）])/u, '');
         const buildingName = before + ' ' + after;
         const matches = findBuildings(buildingName);
-        const roomMatches = matches.filter(item => byId.has(item.building.id));
-        const result = { matches: roomMatches, room, bare: !normalize(buildingName), unmapped: Boolean(UNMAPPED_ALIAS_GROUPS[normalize(buildingName)]) };
+        const bare = !normalize(buildingName);
+        const knownBuildings = bare ? [...new Set(OFFICIAL_ROOMS.filter(record => record.number === room).map(record => record.buildingId))] : [];
+        const roomMatches = bare ? knownBuildings.map(id => byId.get(id)).filter(building => building && (routeActive || matchesFacility(building))).map(building => ({ building, score: 4 })) :
+          matches.filter(item => byId.has(item.building.id));
+        const result = { matches: roomMatches, room, bare, unmapped: Boolean(UNMAPPED_ALIAS_GROUPS[normalize(buildingName)]) };
         if (roomMatches.length) return result;
         unresolved ??= result;
       }
@@ -1791,8 +1959,8 @@
     }
 
     function updateRoomSummary() {
-      const { room, matches } = searchFor(query.value);
-      const building = bestMatch(matches) || matches.find(item => item.building.id === activeBuilding?.id)?.building;
+      const { room, matches, bare } = searchFor(query.value);
+      const building = bare ? null : bestMatch(matches) || matches.find(item => item.building.id === activeBuilding?.id)?.building;
       showRoom(room, building);
     }
 
@@ -1801,7 +1969,13 @@
       return building.shortcut?.[LANGUAGE_INDEX[language]] ?? building.name[language];
     }
 
+    function renderScooterNotice() {
+      $('scooter-notice').hidden = CALIBRATE || ROAD_EDIT ||
+        !(parkingVisible || (routeActive && routeTravelMode === 'scooter'));
+    }
+
     function renderRouteUI() {
+      renderScooterNotice();
       const disabled = ROAD_EDIT || CALIBRATE || !map;
       const toggle = $('route-toggle');
       toggle.hidden = ROAD_EDIT || CALIBRATE;
@@ -1816,14 +1990,14 @@
 
       for (const [role, building] of [['start', routeStart], ['end', routeEnd]]) {
         const control = $('route-' + role + '-control');
-        const label = building ? routeEndpointName(building) : t(role === 'start' ? 'routeStart' : 'routeEnd');
+        const label = building ? routeEndpointName(building) : gpsRouteRole === role ? t('routeLocationPending') : t(role === 'start' ? 'routeStart' : 'routeEnd');
         $('route-' + role + '-label').textContent = label;
         control.title = label;
         control.setAttribute('aria-label', t(role === 'start' ? 'routeStart' : 'routeEnd') + ' ' + label);
         control.setAttribute('aria-pressed', String(routePick === role));
       }
       $('route-swap-top').disabled = !routeStart || !routeEnd;
-      $('route-clear').disabled = !routeStart && !routeEnd;
+      $('route-clear').disabled = !routeStart && !routeEnd && !gpsRouteRole;
       query.placeholder = routeActive ? t(routePick === 'start' ? 'routePickStart' : 'routePickEnd') : t('searchPlaceholder');
       const result = $('route-result');
       const showResult = routeActive && Boolean(routeResult);
@@ -1846,13 +2020,16 @@
       note.textContent = routeResult.same ? t('routeSame') : routeResult.direct ? t('routeStraight') :
         (routeResult.needsWalking ? t('routeWalkEnds') + ' · ' : '') + t('routeEstimate');
       const reference = routeTravelMode === 'walk' ? NAVER_WALK_REFERENCE[[routeStart.id, routeEnd.id].sort().join('|')] : null;
-      if (!routeResult.direct && reference) {
-        const endpoints = routeStart.id === 'E1-1' ? [NAVER_HUMANITIES, reference.destination] : [reference.destination, NAVER_HUMANITIES];
-        const link = element('a', '', t('routeNaverReference')(reference.meters));
+      if (reference) {
+        const endpoints = [NAVER_ENDPOINTS[routeStart.id], NAVER_ENDPOINTS[routeEnd.id]];
+        const link = element('a', '', t('routeNaverReference')(reference.meters, reference.minutes));
         link.href = 'https://map.naver.com/p/directions/' + endpoints.join('/') + '/-/walk';
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         note.replaceChildren(link);
+        link.title = reference.checked + ' · ' + link.textContent;
+      } else if (routeTravelMode === 'scooter') {
+        note.append(' · ', officialExternalLink(SCOOTER_NOTICE_URL, t('scooterRulesLink')));
       }
       note.title = note.textContent;
     }
@@ -1929,6 +2106,7 @@
     function setRouteActive(active) {
       if (active && (!map || CALIBRATE || ROAD_EDIT)) return;
       routeActive = active;
+      gpsRouteRole = null;
       routeStart = null;
       routeEnd = null;
       routePick = 'start';
@@ -1939,6 +2117,7 @@
     }
 
     function clearRoute() {
+      gpsRouteRole = null;
       routeStart = null;
       routeEnd = null;
       routePick = 'start';
@@ -1949,6 +2128,7 @@
     function setRouteEndpoint(role, building) {
       if (!building || !map || CALIBRATE || ROAD_EDIT) return;
       if (!routeActive) setRouteActive(true);
+      if (gpsRouteRole === role && building !== GPS_ROUTE_PLACE) gpsRouteRole = null;
       if (role === 'start') routeStart = building;
       else routeEnd = building;
       routePick = !routeStart ? 'start' : 'end';
@@ -1969,6 +2149,7 @@
     function swapRouteEndpoints() {
       if (!routeStart || !routeEnd) return;
       [routeStart, routeEnd] = [routeEnd, routeStart];
+      if (gpsRouteRole) gpsRouteRole = gpsRouteRole === 'start' ? 'end' : 'start';
       routePick = 'end';
       updateRoute(true);
     }
@@ -2131,7 +2312,8 @@
 
     function renderShortcuts() {
       const group = $('shortcuts');
-      const ids = routeActive ? ROUTE_SHORTCUTS : SHORTCUTS;
+      const ids = routeActive ? [GPS_ROUTE_PLACE.id, ...ROUTE_SHORTCUTS] : SHORTCUTS;
+      group.classList.toggle('route-shortcuts', routeActive);
       if ([...group.children].map(button => button.dataset.place).join() !== ids.join()) {
         group.replaceChildren();
         for (const id of ids) {
@@ -2145,6 +2327,11 @@
         }
       }
       for (const button of group.children) {
+        if (button.dataset.place === GPS_ROUTE_PLACE.id) {
+          button.lastElementChild.textContent = t('routeMyLocation');
+          button.setAttribute('aria-pressed', String(Boolean(gpsRouteRole)));
+          continue;
+        }
         const building = byId.get(button.dataset.place);
         const label = routeActive && building.id === 'E1-10' ? t('routeDorm') :
           routeActive && building.id === 'E1-9' ? t('routeCafeteria') : routeEndpointName(building);
@@ -2154,6 +2341,7 @@
     }
 
     function renderFilters() {
+      renderScooterNotice();
       const group = $('filters');
       if (!group.children.length) {
         for (const category of CATEGORIES) {
@@ -2206,10 +2394,10 @@
       const visible = Boolean(query.value.trim());
       list.hidden = !visible;
       query.setAttribute('aria-expanded', String(visible));
-      showRoom(search.room, bestMatch(search.matches));
+      showRoom(search.room, search.bare ? null : bestMatch(search.matches));
       if (!visible) return;
       if (search.bare) {
-        list.append(element('p', 'no-results', t('roomNeedsBuilding')));
+        list.append(element('p', 'no-results', t(resultItems.length ? 'roomKnownCandidates' : 'roomNeedsBuilding')));
       } else if (search.unmapped) {
         list.append(element('p', 'no-results', t('aliasUnmapped')));
       } else if (search.room && !bestMatch(search.matches)) {
@@ -2238,6 +2426,8 @@
           sub.lang = 'ko';
           name.append(sub);
         }
+        const confirmedRoom = search.room && officialRoomsFor(building.id).find(record => record.number === search.room);
+        if (confirmedRoom) name.append(element('small', '', confirmedRoom.number + ' · ' + confirmedRoom.name[LANGUAGE_INDEX[language]]));
         const records = matchingFacilityRecords(building, search.room ? '' : query.value);
         if (records.length) name.append(element('small', 'facility-match', records.map(record =>
           record.name[LANGUAGE_INDEX[language]] + (record.status === 'reference' ? ' (' + t('facilityReference') + ')' : '')).join(' · ')));
@@ -2274,13 +2464,13 @@
         return;
       }
       const matchingRecords = matchingFacilityRecords(building, room ? '' : query.value);
-      if (!room || bestMatch(searchFor(query.value).matches) !== building) {
+      if (!room || searchFor(query.value).bare || bestMatch(searchFor(query.value).matches) !== building) {
         query.value = building.name.ko + (room ? ' ' + room : '');
       }
       $('clear-search').hidden = false;
       showRoom(room, building);
       query.blur();
-      openBuilding(building, trigger, matchingRecords);
+      openBuilding(building, trigger, matchingRecords, room);
     }
 
     function onQueryInput() {
@@ -2288,7 +2478,7 @@
       $('clear-search').hidden = !query.value;
       if (composingSearch) return;
       const search = searchFor(query.value);
-      const match = bestMatch(search.matches);
+      const match = search.bare ? null : bestMatch(search.matches);
       if (search.bare) closeBuilding();
       showSearch(search);
       // Three digits may be the start of a four-digit room. Let Enter or a result click confirm them.
@@ -2377,11 +2567,47 @@
         : gpsStatus ? t(gpsStatus) : '';
     }
 
+    function syncGPSRoute() {
+      if (!routeActive || !gpsRouteRole) return;
+      const previous = gpsRouteRole === 'start' ? routeStart : routeEnd;
+      if (!gpsFix) {
+        if (previous === GPS_ROUTE_PLACE) {
+          if (gpsRouteRole === 'start') routeStart = null;
+          else routeEnd = null;
+          GPS_ROUTE_PLACE.yx = null;
+          updateRoute(false);
+        }
+        return;
+      }
+      const moved = !GPS_ROUTE_PLACE.yx || roadDistance(GPS_ROUTE_PLACE.yx, gpsFix.yx) >= 5;
+      if (previous !== GPS_ROUTE_PLACE || moved) {
+        GPS_ROUTE_PLACE.yx = [...gpsFix.yx];
+        if (gpsRouteRole === 'start') routeStart = GPS_ROUTE_PLACE;
+        else routeEnd = GPS_ROUTE_PLACE;
+        if (previous !== GPS_ROUTE_PLACE) routePick = !routeStart ? 'start' : 'end';
+        updateRoute(previous !== GPS_ROUTE_PLACE && Boolean(routeStart && routeEnd));
+      }
+    }
+
+    function useLocationForRoute() {
+      if (!map || !routeActive || CALIBRATE || ROAD_EDIT) return;
+      if (routeEnd === GPS_ROUTE_PLACE) routeEnd = null;
+      gpsRouteRole = 'start';
+      routePick = 'end';
+      if (gpsFix) syncGPSRoute();
+      else {
+        routeStart = null;
+        updateRoute(false);
+        locateMap();
+      }
+    }
+
     function clearLocationMarker() {
       gpsFix = null;
       gpsDot?.remove();
       gpsAccuracyCircle?.remove();
       gpsDot = gpsAccuracyCircle = null;
+      syncGPSRoute();
     }
 
     function centerLocation() {
@@ -2426,15 +2652,23 @@
         gpsCenterNext = false;
         centerLocation();
       }
+      syncGPSRoute();
       renderLocationStatus();
     }
 
-    function stopLocation(state = '') {
+    function stopLocation(state = '', preserveRoute = false) {
       ++gpsRequest;
       if (gpsWatchId !== null) navigator.geolocation.clearWatch(gpsWatchId);
       gpsWatchId = null;
       gpsCenterNext = false;
       clearLocationMarker();
+      if (!preserveRoute && gpsRouteRole) {
+        gpsRouteRole = null;
+        if (routeActive) {
+          renderRouteUI();
+          renderShortcuts();
+        }
+      }
       gpsStatus = state;
       renderLocationStatus();
     }
@@ -2442,7 +2676,7 @@
     function locateMap() {
       if (!map) return;
       if (gpsWatchId !== null) {
-        if (gpsStatus === 'locationUnavailable') stopLocation();
+        if (gpsStatus === 'locationUnavailable') stopLocation('', true);
         else {
           if (gpsFix) centerLocation();
           else gpsCenterNext = true;
@@ -2550,7 +2784,7 @@
       box.append(element('h3', '', point.id + ' · ' + point.name[language]));
       const nearby = byId.get(point.nearBuilding);
       if (nearby) box.append(element('small', '', t('parkingNearBuilding') + ' · ' + nearby.name[language]));
-      box.append(element('small', '', point.source), element('small', '', t('parkingApprox')));
+      box.append(element('small', '', point.source), element('small', '', t('parkingApprox')), officialExternalLink(SCOOTER_NOTICE_URL, t('scooterRulesLink') + ' ↗'));
       if (!CALIBRATE) {
         const actions = element('div', 'route-detail-actions');
         for (const [role, key] of [['start', 'routeSetStart'], ['end', 'routeSetEnd']]) {
@@ -2949,10 +3183,11 @@
       renderSheetToggle();
     }
 
-    function openBuilding(building, trigger, matchingRecords = matchingFacilityRecords(building)) {
+    function openBuilding(building, trigger, matchingRecords = matchingFacilityRecords(building), room = "") {
       const same = activeBuilding === building;
       if (filter !== 'all' && filter !== building.category) filter = 'all';
       activeBuilding = building;
+      activeRoom = room;
       activeFacilityRecords = matchingRecords;
       returnFocus = trigger;
       if (!same) {
@@ -2991,6 +3226,7 @@
       if (!activeBuilding) return;
       const restore = $('sheet').contains(document.activeElement);
       activeBuilding = null;
+      activeRoom = "";
       activeFacilityRecords = [];
       resetPhotoGallery();
       ++commentsRequest;
@@ -3028,12 +3264,73 @@
       $('building-hours').textContent = t('facilityHours') + ' · ' + hours + (note ? ' · ' + note : '');
       $('building-hours').hidden = building.facilityDetails.length > 0;
       renderFacilityRecords(building);
+      renderOfficialMedia(building);
       const tips = building.tipsVerified ? building.tips : [];
       $('tips-section').hidden = !tips.length;
       $('building-tips').replaceChildren(...tips.map(tip => element('li', '', tip[LANGUAGE_INDEX[language]])));
       renderSheetToggle();
       renderPhoto();
       renderPhotoUploadStatus();
+    }
+
+    function officialExternalLink(url, label, className = '') {
+      const link = element('a', className, label);
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      return link;
+    }
+
+    function officialMediaCard(record, title, subtitle, selected = false) {
+      const link = officialExternalLink(officialViewLink(record), '', 'official-media-card');
+      link.classList.toggle('is-room-match', selected);
+      const thumbnail = officialViewThumb(record);
+      if (thumbnail) {
+        const image = document.createElement('img');
+        image.alt = title;
+        image.loading = 'lazy';
+        image.addEventListener('error', () => image.remove(), { once: true });
+        image.src = thumbnail;
+        link.append(image);
+      }
+      const text = element('span', '', title);
+      text.append(element('small', '', subtitle));
+      link.append(text, element('b', '', '↗'));
+      return link;
+    }
+
+    function renderOfficialMedia(building) {
+      const view = OFFICIAL_BUILDING_VIEWS[building.id];
+      const records = officialRoomsFor(building.id);
+      const selected = activeRoom ? records.filter(record => record.number === activeRoom) : [];
+      const quick = $('official-quick');
+      const list = $('official-media-list');
+      quick.replaceChildren();
+      list.replaceChildren();
+      $('official-media').hidden = !view && !records.length;
+      if (view) {
+        quick.append(officialExternalLink(officialViewLink(view), t(view.nearby ? 'officialNearbyView' : 'officialBuildingView') + ' ↗'));
+        list.append(officialMediaCard(view, t(view.nearby ? 'officialNearbyView' : 'officialBuildingView'),
+          t(view.scene ? 'officialVR' : 'officialFacilityPhoto')));
+      }
+      for (const record of selected) {
+        quick.append(officialExternalLink(officialViewLink(record), record.number + ' · ' + t('officialRoomView') + ' ↗'));
+      }
+      quick.hidden = !quick.children.length;
+      const ordered = [...selected, ...records.filter(record => !selected.includes(record))];
+      for (const record of ordered) {
+        const row = element('div', 'official-room-row');
+        const title = [record.number, record.name[LANGUAGE_INDEX[language]]].filter(Boolean).join(' · ');
+        const source = t(record.scene ? 'officialVR' : 'officialRoomPhoto');
+        const sub = record.number ? source : source + ' · ' + t('officialNoRoomNumber');
+        row.append(officialMediaCard(record, title, sub, selected.includes(record)));
+        if (record.photos?.length) {
+          const photos = element('div', 'official-photo-links');
+          record.photos.forEach((url, index) => photos.append(officialExternalLink(url, t('officialPhotoLink')(index + 1) + ' ↗')));
+          row.append(photos);
+        }
+        list.append(row);
+      }
     }
 
     function renderFacilityRecords(building) {
@@ -3362,10 +3659,13 @@
       const gallery = $('photo');
       const photo = $('photo-image');
       const pending = $('photo-pending');
+      const officialSource = $('photo-official-source');
       const total = photoSources.length;
       gallery.hidden = true;
       photo.hidden = true;
       pending.hidden = true;
+      officialSource.hidden = true;
+      gallery.classList.remove('is-official');
       function showPending() {
         photo.removeAttribute('src');
         $('photo-prev').hidden = true;
@@ -3376,7 +3676,32 @@
         gallery.hidden = false;
       }
       if (!total) {
-        showPending();
+        const view = building && OFFICIAL_BUILDING_VIEWS[building.id];
+        const thumbnail = view && !view.nearby && officialViewThumb(view);
+        if (!thumbnail) {
+          showPending();
+          return;
+        }
+        const preview = new Image();
+        preview.onload = () => {
+          if (request !== photoRequest) return;
+          photo.src = thumbnail;
+          photo.alt = building.name[language] + ' · ' + t('officialBuildingView');
+          photo.hidden = false;
+          $('photo-prev').hidden = true;
+          $('photo-next').hidden = true;
+          $('photo-index').hidden = true;
+          officialSource.href = officialViewLink(view);
+          officialSource.textContent = t('officialBuildingView') + ' ↗';
+          officialSource.hidden = false;
+          gallery.classList.remove('is-empty');
+          gallery.classList.add('is-official');
+          gallery.hidden = false;
+        };
+        preview.onerror = () => {
+          if (request === photoRequest) showPending();
+        };
+        preview.src = thumbnail;
         return;
       }
       photoIndex = Math.max(0, Math.min(photoIndex, total - 1));
@@ -3967,7 +4292,8 @@
       });
       $('shortcuts').addEventListener('click', event => {
         const button = event.target.closest('button[data-place]');
-        if (button) selectResult(byId.get(button.dataset.place), '', button);
+        if (button?.dataset.place === GPS_ROUTE_PLACE.id) useLocationForRoute();
+        else if (button) selectResult(byId.get(button.dataset.place), '', button);
       });
       $('filters').addEventListener('click', event => {
         const facility = event.target.closest('button[data-facility]');
@@ -4049,7 +4375,7 @@
         if (composingSearch) return;
         clearTimeout(searchTimer);
         const search = searchFor(query.value);
-        const building = !$('results').hidden && resultIndex >= 0 ? resultItems[resultIndex] : bestMatch(search.matches);
+        const building = !$('results').hidden && resultIndex >= 0 ? resultItems[resultIndex] : search.bare ? null : bestMatch(search.matches);
         if (building) selectResult(building, search.room);
         else showSearch(search);
       });
