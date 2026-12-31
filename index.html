@@ -153,10 +153,8 @@
     .photo-prev { left: 5px; } .photo-next { right: 5px; }
     .photo-index { z-index: 1; align-self: end; justify-self: end; grid-area: 1 / 1; margin: 5px; padding: 3px 6px; border-radius: 6px; background: white; color: var(--green); font: 680 .68rem var(--mono); }
     .place-photos { margin-bottom: 14px; }
-    .photo-caption { margin: 5px 2px 0; color: var(--muted); font-size: .74rem; line-height: 1.4; }
     .transport-photo { margin: 0; }
     .transport-photo img { display: block; width: 100%; max-height: 135px; object-fit: contain; border-radius: 8px; background: var(--soft); }
-    .transport-photo figcaption { margin-top: 4px; color: var(--muted); font-size: .74rem; line-height: 1.35; }
     .profile { padding-top: 4px; }
     .official-quick { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
     .official-quick a { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 9px; gap: 4px; border: 1px solid var(--line); border-radius: 8px; color: var(--deep); background: white; font-size: .77rem; font-weight: 700; text-decoration: none; }
@@ -539,7 +537,6 @@
               <button id="photo-next" class="photo-arrow photo-next" type="button" data-label="nextPhoto" hidden>›</button>
               <span id="photo-index" class="photo-index" aria-live="polite" hidden></span>
             </div>
-            <p id="photo-caption" class="photo-caption" hidden></p>
           </section>
           <section class="profile" aria-labelledby="building-title">
             <h2 id="building-title"></h2>
@@ -3270,12 +3267,11 @@
       if (!view) return;
       const figure = element('figure', 'transport-photo');
       const image = document.createElement('img');
-      image.alt = building.name[language];
+      image.alt = t('officialNearbyPlace') + ' · ' + building.name[language] + ' · ' + officialPhotoCaption(view);
       image.src = view.thumbUrl;
       image.loading = 'lazy';
       image.addEventListener('error', () => figure.remove(), { once: true });
-      const caption = t('officialNearbyPlace') + ' · ' + building.name[language] + ' · ' + officialPhotoCaption(view);
-      figure.append(image, element('figcaption', '', caption));
+      figure.append(image);
       box.append(figure);
     }
 
@@ -3640,12 +3636,10 @@
       const request = ++photoRequest;
       const gallery = $('photo');
       const photo = $('photo-image');
-      const caption = $('photo-caption');
       const pending = $('photo-pending');
       const total = photoSources.length;
       $('place-photos').hidden = false;
       photo.hidden = true;
-      caption.hidden = true;
       pending.hidden = true;
       $('photo-prev').hidden = true;
       $('photo-next').hidden = true;
@@ -3663,10 +3657,8 @@
       loader.onload = () => {
         if (request !== photoRequest) return;
         photo.src = source.url;
-        photo.alt = building.name[language];
+        photo.alt = building.name[language] + ' · ' + (source.view ? officialPhotoCaption(source.view) : t('studentPhoto'));
         photo.hidden = false;
-        caption.textContent = source.view ? officialPhotoCaption(source.view) : t('studentPhoto');
-        caption.hidden = false;
         $('photo-index').textContent = (photoIndex + 1) + ' / ' + total;
         $('photo-index').hidden = total <= 1;
         $('photo-prev').hidden = total <= 1;
