@@ -143,7 +143,7 @@
     .sheet-handle { display: none; }
     .sheet-scroll { overflow: auto; overscroll-behavior: contain; padding: 0 17px 20px; scrollbar-width: thin; }
     .photo { display: grid; position: relative; aspect-ratio: 16 / 8.5; overflow: hidden; background: var(--soft); border: 1px solid var(--line); border-radius: 13px; }
-    .photo img { grid-area: 1 / 1; display: block; width: 100%; height: 100%; object-fit: cover; }
+    .photo img { grid-area: 1 / 1; display: block; width: 100%; height: 100%; object-fit: contain; }
     .photo.is-empty { aspect-ratio: auto; min-height: 88px; place-items: center; padding: 12px; border-style: dashed; }
     .photo-pending { display: grid; justify-items: center; gap: 6px; color: var(--muted); font-size: .78rem; }
     .photo-icon { position: relative; width: 24px; height: 18px; border: 1.5px solid currentColor; border-radius: 4px; }
@@ -152,7 +152,7 @@
     .photo-arrow { z-index: 1; position: absolute; top: 50%; transform: translateY(-50%); width: 35px; height: 43px; border-radius: 10px; background: white; border: 1px solid var(--line); color: var(--deep); font-size: 24px; }
     .photo-prev { left: 5px; } .photo-next { right: 5px; }
     .photo-index { z-index: 1; align-self: end; justify-self: end; grid-area: 1 / 1; margin: 5px; padding: 3px 6px; border-radius: 6px; background: white; color: var(--green); font: 680 .68rem var(--mono); }
-    .photo.is-official img { object-fit: contain; }
+    .photo.is-official { aspect-ratio: 16 / 9; }
     .photo-official-source { z-index: 1; align-self: end; justify-self: start; grid-area: 1 / 1; margin: 5px; padding: 8px 10px; border-radius: 7px; background: white; color: var(--green); font-size: .76rem; font-weight: 680; }
     .photo-upload { display: grid; gap: 7px; margin-top: 10px; }
     .photo-upload-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
@@ -173,7 +173,7 @@
     .official-media-list { display: grid; gap: 6px; }
     .official-media-card { display: flex; gap: 9px; align-items: center; padding: 7px; min-height: 58px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); text-decoration: none; }
     .official-media-card:hover { background: var(--quiet); }
-    .official-media-card img { display: block; flex: none; width: 64px; height: 52px; object-fit: cover; border-radius: 5px; background: var(--soft); }
+    .official-media-card img { display: block; flex: none; width: 64px; height: 52px; object-fit: contain; border-radius: 5px; background: var(--soft); }
     .official-media-card > span { flex: 1; min-width: 0; font-size: .84rem; font-weight: 700; }
     .official-media-card small { display: block; color: var(--muted); font-size: .7rem; line-height: 1.35; font-weight: 500; margin-top: 3px; }
     .official-media-card b { color: var(--deep); font-size: 15px; flex: none; }
@@ -718,64 +718,64 @@
     // Official VR scenes and published room photos. Sources: DU campus VR, SW and EMT facility pages.
     const OFFICIAL_VR_BASE = "https://modooground.com/vr/client23/dgu_vr/";
     const OFFICIAL_BUILDING_VIEWS = {
-      "W1-3": {"scene":"scene_200","thumb":"panos/200.tiles/thumb.jpg"},
-      "W1-4": {"scene":"scene_203","thumb":"panos/203.tiles/thumb.jpg"},
-      "W1-5": {"scene":"scene_213","thumb":"panos/213.tiles/thumb.jpg"},
-      "W1-6": {"scene":"scene_215","thumb":"panos/215.tiles/thumb.jpg"},
-      "W1-7": {"scene":"scene_219","thumb":"panos/219.tiles/thumb.jpg"},
-      "W1-10": {"scene":"scene_225","thumb":"panos/225.tiles/thumb.jpg"},
-      "W2-2": {"scene":"scene_227","thumb":"panos/227.tiles/thumb.jpg"},
-      "W2-3": {"scene":"scene_234","thumb":"panos/234.tiles/thumb.jpg"},
-      "W2-4": {"scene":"scene_243","thumb":"panos/243.tiles/thumb.jpg"},
-      "W2-5": {"scene":"scene_253","thumb":"panos/253.tiles/thumb.jpg"},
-      "W2-7": {"scene":"scene_261","thumb":"panos/261.tiles/thumb.jpg"},
-      "W2-8": {"scene":"scene_266","thumb":"panos/266.tiles/thumb.jpg"},
-      "W2-9": {"scene":"scene_272","thumb":"panos/272.tiles/thumb.jpg"},
-      "W2-10": {"scene":"scene_281","thumb":"panos/281.tiles/thumb.jpg"},
-      "W3-1": {"scene":"scene_300","thumb":"panos/300.tiles/thumb.jpg"},
-      "W3-2": {"scene":"scene_311","thumb":"panos/311.tiles/thumb.jpg"},
-      "W3-3": {"scene":"scene_318","thumb":"panos/318.tiles/thumb.jpg"},
-      "W3-4": {"scene":"scene_325","thumb":"panos/325.tiles/thumb.jpg"},
-      "W3-5": {"scene":"scene_328","thumb":"panos/328.tiles/thumb.jpg"},
-      "W3-6": {"scene":"scene_330","thumb":"panos/330.tiles/thumb.jpg"},
-      "W3-8": {"scene":"scene_335","thumb":"panos/335.tiles/thumb.jpg"},
-      "W3-9": {"scene":"scene_339","thumb":"panos/339.tiles/thumb.jpg"},
-      "E1-1": {"scene":"scene_010","thumb":"panos/010.tiles/thumb.jpg"},
-      "E1-2": {"scene":"scene_015","thumb":"panos/015.tiles/thumb.jpg"},
-      "E1-3": {"scene":"scene_019","thumb":"panos/019.tiles/thumb.jpg"},
-      "E1-6": {"scene":"scene_026","thumb":"panos/026.tiles/thumb.jpg"},
-      "E1-7": {"scene":"scene_031","thumb":"panos/031.tiles/thumb.jpg"},
-      "E1-8": {"scene":"scene_037","thumb":"panos/037.tiles/thumb.jpg"},
-      "E1-9": {"scene":"scene_040","thumb":"panos/040.tiles/thumb.jpg"},
-      "E1-10": {"scene":"scene_049","thumb":"panos/049.tiles/thumb.jpg"},
-      "E2-1": {"scene":"scene_096","thumb":"panos/096.tiles/thumb.jpg"},
-      "E2-4": {"scene":"scene_107","thumb":"panos/107.tiles/thumb.jpg"},
-      "E3-2": {"scene":"scene_150","thumb":"panos/150.tiles/thumb.jpg"},
-      "E3-3": {"scene":"scene_152","thumb":"panos/152.tiles/thumb.jpg"},
-      "E3-5": {"scene":"scene_157","thumb":"panos/157.tiles/thumb.jpg"},
-      "E3-8": {"scene":"scene_164","thumb":"panos/164.tiles/thumb.jpg"},
-      "E3-10": {"scene":"scene_165","thumb":"panos/165.tiles/thumb.jpg"},
-      "E3-11": {"scene":"scene_170","thumb":"panos/170.tiles/thumb.jpg"},
-      "E3-12": {"scene":"scene_173","thumb":"panos/173.tiles/thumb.jpg"},
-      "seongsan-hall": {"scene":"scene_066","thumb":"panos/066.tiles/thumb.jpg"},
-      "biho-residence": {"scene":"scene_357","thumb":"panos/357.tiles/thumb.jpg"},
-      "hyangto-residence": {"scene":"scene_362","thumb":"panos/362.tiles/thumb.jpg"},
-      "biho-hill": {"scene":"scene_373","thumb":"panos/373.tiles/thumb.jpg"},
-      "love-square": {"scene":"scene_386","thumb":"panos/386.tiles/thumb.jpg"},
-      "light-square": {"scene":"scene_387","thumb":"panos/387.tiles/thumb.jpg"},
-      "freedom-square": {"scene":"scene_388","thumb":"panos/388.tiles/thumb.jpg"},
-      "W1-1": {"scene":"scene_203","nearby":true},
-      "W1-2": {"scene":"scene_213","nearby":true},
-      "W1-8": {"scene":"scene_300","nearby":true},
-      "W1-9": {"scene":"scene_300","nearby":true},
-      "W3-7": {"scene":"scene_330","nearby":true},
-      "E1-4": {"scene":"scene_049","nearby":true},
-      "E2-2": {"scene":"scene_096","nearby":true},
-      "E2-3": {"scene":"scene_107","nearby":true},
-      "E3-1": {"scene":"scene_150","nearby":true},
-      "E3-6": {"scene":"scene_150","nearby":true},
-      "E3-7": {"scene":"scene_173","nearby":true},
-      "E3-9": {"scene":"scene_165","nearby":true},
+      "W1-3": {"scene":"scene_200","thumbUrl":"./assets/official-views/w1-3.jpg"},
+      "W1-4": {"scene":"scene_203","thumbUrl":"./assets/official-views/w1-4.jpg"},
+      "W1-5": {"scene":"scene_213","thumbUrl":"./assets/official-views/w1-5.jpg"},
+      "W1-6": {"scene":"scene_215","thumbUrl":"./assets/official-views/w1-6.jpg"},
+      "W1-7": {"scene":"scene_219","thumbUrl":"./assets/official-views/w1-7.jpg"},
+      "W1-10": {"scene":"scene_225","thumbUrl":"./assets/official-views/w1-10.jpg"},
+      "W2-2": {"scene":"scene_227","thumbUrl":"./assets/official-views/w2-2.jpg"},
+      "W2-3": {"scene":"scene_234","thumbUrl":"./assets/official-views/w2-3.jpg"},
+      "W2-4": {"scene":"scene_243","thumbUrl":"./assets/official-views/w2-4.jpg"},
+      "W2-5": {"scene":"scene_253","thumbUrl":"./assets/official-views/w2-5.jpg"},
+      "W2-7": {"scene":"scene_261","thumbUrl":"./assets/official-views/w2-7.jpg"},
+      "W2-8": {"scene":"scene_266","thumbUrl":"./assets/official-views/w2-8.jpg"},
+      "W2-9": {"scene":"scene_272","thumbUrl":"./assets/official-views/w2-9.jpg"},
+      "W2-10": {"scene":"scene_281","thumbUrl":"./assets/official-views/w2-10.jpg"},
+      "W3-1": {"scene":"scene_300","thumbUrl":"./assets/official-views/w3-1.jpg"},
+      "W3-2": {"scene":"scene_311","thumbUrl":"./assets/official-views/w3-2.jpg"},
+      "W3-3": {"scene":"scene_318","thumbUrl":"./assets/official-views/w3-3.jpg"},
+      "W3-4": {"scene":"scene_325","thumbUrl":"./assets/official-views/w3-4.jpg"},
+      "W3-5": {"scene":"scene_328","thumbUrl":"./assets/official-views/w3-5.jpg"},
+      "W3-6": {"scene":"scene_330","thumbUrl":"./assets/official-views/w3-6.jpg"},
+      "W3-8": {"scene":"scene_335","thumbUrl":"./assets/official-views/w3-8.jpg"},
+      "W3-9": {"scene":"scene_339","thumbUrl":"./assets/official-views/w3-9.jpg"},
+      "E1-1": {"scene":"scene_010","thumbUrl":"./assets/official-views/e1-1.jpg"},
+      "E1-2": {"scene":"scene_015","thumbUrl":"./assets/official-views/e1-2.jpg"},
+      "E1-3": {"scene":"scene_019","thumbUrl":"./assets/official-views/e1-3.jpg"},
+      "E1-6": {"scene":"scene_026","thumbUrl":"./assets/official-views/e1-6.jpg"},
+      "E1-7": {"scene":"scene_031","thumbUrl":"./assets/official-views/e1-7.jpg"},
+      "E1-8": {"scene":"scene_037","thumbUrl":"./assets/official-views/e1-8.jpg"},
+      "E1-9": {"scene":"scene_040","thumbUrl":"./assets/official-views/e1-9.jpg"},
+      "E1-10": {"scene":"scene_049","thumbUrl":"./assets/official-views/e1-10.jpg"},
+      "E2-1": {"scene":"scene_096","thumbUrl":"./assets/official-views/e2-1.jpg"},
+      "E2-4": {"scene":"scene_107","thumbUrl":"./assets/official-views/e2-4.jpg"},
+      "E3-2": {"scene":"scene_150","thumbUrl":"./assets/official-views/e3-2.jpg"},
+      "E3-3": {"scene":"scene_152","thumbUrl":"./assets/official-views/e3-3.jpg"},
+      "E3-5": {"scene":"scene_157","thumbUrl":"./assets/official-views/e3-5.jpg"},
+      "E3-8": {"scene":"scene_164","thumbUrl":"./assets/official-views/e3-8.jpg"},
+      "E3-10": {"scene":"scene_165","thumbUrl":"./assets/official-views/e3-10.jpg"},
+      "E3-11": {"scene":"scene_170","thumbUrl":"./assets/official-views/e3-11.jpg"},
+      "E3-12": {"scene":"scene_173","thumbUrl":"./assets/official-views/e3-12.jpg"},
+      "seongsan-hall": {"scene":"scene_066","thumbUrl":"./assets/official-views/seongsan-hall.jpg"},
+      "biho-residence": {"scene":"scene_357","thumbUrl":"./assets/official-views/biho-residence.jpg"},
+      "hyangto-residence": {"scene":"scene_362","thumbUrl":"./assets/official-views/hyangto-residence.jpg"},
+      "biho-hill": {"scene":"scene_373","thumbUrl":"./assets/official-views/biho-hill.jpg"},
+      "love-square": {"scene":"scene_386","thumbUrl":"./assets/official-views/love-square.jpg"},
+      "light-square": {"scene":"scene_387","thumbUrl":"./assets/official-views/light-square.jpg"},
+      "freedom-square": {"scene":"scene_388","thumbUrl":"./assets/official-views/freedom-square.jpg"},
+      "W1-1": {"scene":"scene_203","nearby":true,"thumbUrl":"./assets/official-views/w1-1.jpg"},
+      "W1-2": {"scene":"scene_213","nearby":true,"thumbUrl":"./assets/official-views/w1-2.jpg"},
+      "W1-8": {"scene":"scene_300","nearby":true,"thumbUrl":"./assets/official-views/w1-8.jpg"},
+      "W1-9": {"scene":"scene_300","nearby":true,"thumbUrl":"./assets/official-views/w1-9.jpg"},
+      "W3-7": {"scene":"scene_318","nearby":true,"thumbUrl":"./assets/official-views/w3-7.jpg"},
+      "E1-4": {"scene":"scene_049","nearby":true,"thumbUrl":"./assets/official-views/e1-4.jpg"},
+      "E2-2": {"scene":"scene_096","nearby":true,"thumbUrl":"./assets/official-views/e2-2.jpg"},
+      "E2-3": {"scene":"scene_040","nearby":true,"thumbUrl":"./assets/official-views/e2-3.jpg"},
+      "E3-1": {"scene":"scene_157","nearby":true,"thumbUrl":"./assets/official-views/e3-1.jpg"},
+      "E3-6": {"scene":"scene_150","nearby":true,"thumbUrl":"./assets/official-views/e3-6.jpg"},
+      "E3-7": {"scene":"scene_173","nearby":true,"thumbUrl":"./assets/official-views/e3-7.jpg"},
+      "E3-9": {"scene":"scene_165","nearby":true,"thumbUrl":"./assets/official-views/e3-9.jpg"},
       "W2-1": {"url":"https://42gyeongsan.kr/ko/page.do?mnu_uid=207","thumbUrl":"https://42gyeongsan.kr/design/gsia/img/content/sub03/floorinfo_250115_01.jpg"}
     };
     const OFFICIAL_ROOMS = [
@@ -3677,7 +3677,7 @@
       }
       if (!total) {
         const view = building && OFFICIAL_BUILDING_VIEWS[building.id];
-        const thumbnail = view && !view.nearby && officialViewThumb(view);
+        const thumbnail = view && view.thumbUrl;
         if (!thumbnail) {
           showPending();
           return;
@@ -3692,7 +3692,7 @@
           $('photo-next').hidden = true;
           $('photo-index').hidden = true;
           officialSource.href = officialViewLink(view);
-          officialSource.textContent = t('officialBuildingView') + ' ↗';
+          officialSource.textContent = t(view.scene ? 'officialVR' : 'officialFacilityPhoto') + ' ↗';
           officialSource.hidden = false;
           gallery.classList.remove('is-empty');
           gallery.classList.add('is-official');
