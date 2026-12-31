@@ -142,6 +142,21 @@
     .sheet-toggle { display: none; }
     .sheet-handle { display: none; }
     .sheet-scroll { overflow: auto; overscroll-behavior: contain; padding: 0 17px 20px; scrollbar-width: thin; }
+    .photo { display: grid; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--soft); border: 1px solid var(--line); border-radius: 13px; }
+    .photo img { grid-area: 1 / 1; display: block; width: 100%; height: 100%; object-fit: contain; }
+    .photo.is-empty { aspect-ratio: auto; min-height: 88px; place-items: center; padding: 12px; border-style: dashed; }
+    .photo-pending { display: grid; justify-items: center; gap: 6px; color: var(--muted); font-size: .78rem; }
+    .photo-icon { position: relative; width: 24px; height: 18px; border: 1.5px solid currentColor; border-radius: 4px; }
+    .photo-icon::before { content: ""; position: absolute; top: 3px; right: 4px; width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+    .photo-icon::after { content: ""; position: absolute; left: 4px; bottom: 3px; width: 8px; height: 8px; border: 1.5px solid currentColor; border-right: 0; border-bottom: 0; transform: rotate(45deg); }
+    .photo-arrow { z-index: 1; position: absolute; top: 50%; transform: translateY(-50%); width: 35px; height: 43px; border-radius: 10px; background: white; border: 1px solid var(--line); color: var(--deep); font-size: 24px; }
+    .photo-prev { left: 5px; } .photo-next { right: 5px; }
+    .photo-index { z-index: 1; align-self: end; justify-self: end; grid-area: 1 / 1; margin: 5px; padding: 3px 6px; border-radius: 6px; background: white; color: var(--green); font: 680 .68rem var(--mono); }
+    .place-photos { margin-bottom: 14px; }
+    .photo-caption { margin: 5px 2px 0; color: var(--muted); font-size: .74rem; line-height: 1.4; }
+    .transport-photo { margin: 0; }
+    .transport-photo img { display: block; width: 100%; max-height: 135px; object-fit: contain; border-radius: 8px; background: var(--soft); }
+    .transport-photo figcaption { margin-top: 4px; color: var(--muted); font-size: .74rem; line-height: 1.35; }
     .profile { padding-top: 4px; }
     .official-quick { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
     .official-quick a { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 9px; gap: 4px; border: 1px solid var(--line); border-radius: 8px; color: var(--deep); background: white; font-size: .77rem; font-weight: 700; text-decoration: none; }
@@ -152,7 +167,6 @@
     .official-media-list { display: grid; gap: 6px; }
     .official-media-card { display: flex; gap: 9px; align-items: center; padding: 7px; min-height: 58px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); text-decoration: none; }
     .official-media-card:hover { background: var(--quiet); }
-    .official-media-card.is-building-view { background: var(--quiet); }
     .official-media-card img { display: block; flex: none; width: 64px; height: 52px; object-fit: contain; border-radius: 5px; background: var(--soft); }
     .official-media-card > span { flex: 1; min-width: 0; font-size: .84rem; font-weight: 700; }
     .official-media-card small { display: block; color: var(--muted); font-size: .7rem; line-height: 1.35; font-weight: 500; margin-top: 3px; }
@@ -364,6 +378,8 @@
       .sheet-scroll { display: flex; flex-direction: column; padding-bottom: 15px; }
       .sheet:not(.is-expanded) .sheet-detail { display: none; }
       .sheet .profile { order: -1; padding-top: 0; }
+      .sheet.is-expanded .profile { order: 0; }
+      .sheet .place-photos { flex: none; margin-top: 10px; }
       .rules-btn { width: 47px; padding-inline: 0; }
       .rules-btn > .rules-text { display: none; }
       .route-toggle { min-width: 46px; padding-inline: 6px; }
@@ -512,6 +528,19 @@
           </div>
         </div>
         <div class="sheet-scroll" id="sheet-scroll">
+          <section id="place-photos" class="place-photos sheet-detail" data-label="photos" hidden>
+            <div class="photo" id="photo">
+              <img id="photo-image" alt="" hidden>
+              <div id="photo-pending" class="photo-pending" hidden>
+                <span class="photo-icon" aria-hidden="true"></span>
+                <span data-t="photoPending"></span>
+              </div>
+              <button id="photo-prev" class="photo-arrow photo-prev" type="button" data-label="prevPhoto" hidden>‹</button>
+              <button id="photo-next" class="photo-arrow photo-next" type="button" data-label="nextPhoto" hidden>›</button>
+              <span id="photo-index" class="photo-index" aria-live="polite" hidden></span>
+            </div>
+            <p id="photo-caption" class="photo-caption" hidden></p>
+          </section>
           <section class="profile" aria-labelledby="building-title">
             <h2 id="building-title"></h2>
             <div class="labels">
@@ -585,7 +614,7 @@
         id, code: /^[WE]\d-\d+$/.test(id) ? id : null, category, yx,
         name: { ko, zh, en }, lms: [], aliases: [], facilities: [],
         hours: { monFri: '', sat: '', sun: '', note: '' },
-        tips: [], ...options
+        photos: ['./photos/' + id.toLowerCase() + '-1.jpg'], tips: [], ...options
       };
     }
 
@@ -734,7 +763,7 @@
       "athletic-field-1": {"scene":"scene_379","thumbUrl":"./assets/official-views/athletic-field-1.jpg"},
       "athletic-field-2": {"scene":"scene_384","thumbUrl":"./assets/official-views/athletic-field-2.jpg"},
       "main-gate": {"url":"https://70th.daegu.ac.kr/resources/history/file/Daegu_University_70th_Story_2026.pdf#page=7","publication":true,"thumbUrl":"./assets/official-views/main-gate.jpg"},
-      "west-gate": {"scene":"scene_371","nearby":true,"thumbUrl":"./assets/official-views/west-gate.jpg","title":["서문 진입로 실경 보기","查看西门入口道路实景","View West Gate entrance road"]}
+      "west-gate": {"scene":"scene_371","nearby":true,"thumbUrl":"./assets/official-views/west-gate.jpg","caption":["서문 진입로 실경","西门入口道路实景","West Gate entrance road"]}
     };
     const OFFICIAL_ROOMS = [
       {"buildingId":"E1-2","number":"","name":["스포츠레저실습실","体育休闲实训室","Sports and leisure practice room"],"scene":"scene_018","thumb":"panos/018.tiles/thumb.jpg"},
@@ -1477,8 +1506,8 @@
         source: '2025 캠퍼스 지도', motto: '사랑·빛·자유', mapCdn: 'Leaflet을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요.',
         mapImage: '지도 이미지를 불러오지 못했습니다.', mapImageAlt: '대구대학교 경산캠퍼스 수채화 지도',
         calibration: '좌표 보정 모드', coord: 'BUILDINGS 좌표 [y, x]', nativeCoord: '이미지 원본 좌표', copy: '좌표 복사', copied: '복사 완료', copyManual: '선택됨 · Ctrl+C로 복사',
-        close: '닫기', expand: '상세 펼치기', collapse: '상세 접기', officialMediaTitle: '공식 실경·강의실', officialMediaNote: '학교 VR, 대학 공식 자료 및 학과 공개 자료입니다. 현재 시설은 현장에서 확인하세요.',
-        officialBuildingView: '건물 실경 보기', officialPlaceView: '장소 실경 보기', officialNearbyView: '주변 공식 실경 보기', officialAreaView: '주변 실경 보기 (건물 외관 미확인)', officialNearbyPlace: '인근 장소 실경', officialHistory: '대구대학교 70년사 공식 사진', officialRoomView: '강의실 사진 보기', officialVR: '대구대학교 공식 360° VR', officialFacilityPhoto: '기관 공식 시설 사진', officialRoomPhoto: '학교 공개 사진', officialPhotoLink: n => '사진 ' + n, officialNoRoomNumber: '호실 번호 미공개',
+        close: '닫기', expand: '상세 펼치기', collapse: '상세 접기', officialMediaTitle: '공식 강의실 사진', officialMediaNote: '학교 VR, 대학 공식 자료 및 학과 공개 자료입니다. 현재 시설은 현장에서 확인하세요.',
+        photos: '장소 사진', photoPending: '사진을 불러올 수 없습니다.', prevPhoto: '이전 사진', nextPhoto: '다음 사진', studentPhoto: '학생 실경 사진', officialNearbyView: '주변 실경', officialAreaView: '주변 실경 (건물 외관 미확인)', officialNearbyPlace: '인근 장소 실경', officialHistory: '대구대학교 70년사 공식 사진', officialRoomView: '강의실 사진 보기', officialVR: '대구대학교 공식 360° VR', officialFacilityPhoto: '기관 공식 시설 사진', officialRoomPhoto: '학교 공개 사진', officialPhotoLink: n => '사진 ' + n, officialNoRoomNumber: '호실 번호 미공개',
         roomKnownCandidates: '공식 사진에 번호가 확인된 강의실입니다. 같은 번호가 여러 건물에 있을 수 있으니 건물을 선택하세요.',
         timetable: '시간표 약칭', noCode: '지도 번호 없음', tips: '신입생 팁',
         placeArea: '경산캠퍼스', mapZone: zone => '경산캠퍼스 ' + zone + ' 구역',
@@ -1532,8 +1561,8 @@
         source: '2025 校园地图', motto: '爱·光·自由', mapCdn: 'Leaflet 加载失败。请检查网络后重新打开网页。',
         mapImage: '校园底图加载失败。', mapImageAlt: '大邱大学庆山校区水彩地图',
         calibration: '坐标校准模式', coord: 'BUILDINGS 坐标 [y, x]', nativeCoord: '底图原始像素', copy: '复制坐标', copied: '已复制', copyManual: '已选中 · 按 Ctrl+C 复制',
-        close: '关闭', expand: '展开详情', collapse: '收起详情', officialMediaTitle: '官方实景与教室', officialMediaNote: '来源为学校 VR、校史及学院公开资料，当前设施请以现场为准。',
-        officialBuildingView: '查看楼栋实景', officialPlaceView: '查看地点实景', officialNearbyView: '查看周边官方实景', officialAreaView: '查看周边实景（楼栋外观待核实）', officialNearbyPlace: '邻近地点实景', officialHistory: '大邱大学 70 年校史官方照片', officialRoomView: '查看教室照片', officialVR: '大邱大学官方 360° VR', officialFacilityPhoto: '机构官方设施照片', officialRoomPhoto: '学校公开照片', officialPhotoLink: n => '图片 ' + n, officialNoRoomNumber: '未公布房号',
+        close: '关闭', expand: '展开详情', collapse: '收起详情', officialMediaTitle: '官方教室照片', officialMediaNote: '来源为学校 VR、校史及学院公开资料，当前设施请以现场为准。',
+        photos: '地点照片', photoPending: '实景照片暂不可用。', prevPhoto: '上一张照片', nextPhoto: '下一张照片', studentPhoto: '学生实拍', officialNearbyView: '周边实景', officialAreaView: '周边实景（楼栋外观待核实）', officialNearbyPlace: '邻近地点实景', officialHistory: '大邱大学 70 年校史官方照片', officialRoomView: '查看教室照片', officialVR: '大邱大学官方 360° VR', officialFacilityPhoto: '机构官方设施照片', officialRoomPhoto: '学校公开照片', officialPhotoLink: n => '图片 ' + n, officialNoRoomNumber: '未公布房号',
         roomKnownCandidates: '以下是官方图片已确认的同号教室。不同楼栋可能有相同房号，请选择楼栋。',
         timetable: '课表简称', noCode: '无地图编号', tips: '新生贴士',
         placeArea: '庆山校区', mapZone: zone => '庆山校区 ' + zone + ' 区',
@@ -1587,8 +1616,8 @@
         source: '2025 campus map', motto: 'Love · Light · Freedom', mapCdn: 'Leaflet could not load. Check your internet connection and reopen the page.',
         mapImage: 'The campus map image could not load.', mapImageAlt: 'Watercolor map of Daegu University’s Gyeongsan campus',
         calibration: 'Coordinate calibration', coord: 'BUILDINGS coordinates [y, x]', nativeCoord: 'Image pixels', copy: 'Copy coordinates', copied: 'Copied', copyManual: 'Selected · press Ctrl+C',
-        close: 'Close', expand: 'Expand details', collapse: 'Collapse details', officialMediaTitle: 'Official building & room views', officialMediaNote: 'University VR, official publications and public department resources. Confirm current conditions on site.',
-        officialBuildingView: 'Building view', officialPlaceView: 'Place view', officialNearbyView: 'Nearby official view', officialAreaView: 'Nearby view (building exterior unconfirmed)', officialNearbyPlace: 'Nearby place view', officialHistory: 'Official Daegu University 70th anniversary history photo', officialRoomView: 'Classroom photo', officialVR: 'Daegu University official 360° VR', officialFacilityPhoto: 'Official facility photos', officialRoomPhoto: 'University photos', officialPhotoLink: n => 'Photo ' + n, officialNoRoomNumber: 'Room number unpublished',
+        close: 'Close', expand: 'Expand details', collapse: 'Collapse details', officialMediaTitle: 'Official classroom photos', officialMediaNote: 'University VR, official publications and public department resources. Confirm current conditions on site.',
+        photos: 'Place photos', photoPending: 'Photo currently unavailable.', prevPhoto: 'Previous photo', nextPhoto: 'Next photo', studentPhoto: 'Student photo', officialNearbyView: 'Nearby view', officialAreaView: 'Nearby view (building exterior unconfirmed)', officialNearbyPlace: 'Nearby place view', officialHistory: 'Official Daegu University 70th anniversary history photo', officialRoomView: 'Classroom photo', officialVR: 'Daegu University official 360° VR', officialFacilityPhoto: 'Official facility photos', officialRoomPhoto: 'University photos', officialPhotoLink: n => 'Photo ' + n, officialNoRoomNumber: 'Room number unpublished',
         roomKnownCandidates: 'These rooms have verified photo records. Room numbers may occur in other buildings; choose a building.',
         timetable: 'Timetable label', noCode: 'No map code', tips: 'Tips for your first visit',
         placeArea: 'Gyeongsan Campus', mapZone: zone => 'Gyeongsan Campus · Zone ' + zone,
@@ -1623,6 +1652,8 @@
     const COMMENTS_LIMIT = 50;
     const COOLDOWN_MS = 5000;
     const SUPABASE_SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js';
+    const PHOTO_BUCKET = 'campus-place-photos-2027';
+    const PHOTO_DB = 'daegu-campus-place-photos-2027';
     const MOBILE_WIDE_LABELS = new Set(['W2-2', 'E1-1', 'E1-10', 'E3-5', 'seongsan-hall', 'biho-residence']);
     const compactNames = {
       'seongsan-hall': ['본관', '主楼', 'Main Hall'],
@@ -1661,6 +1692,12 @@
     let facilityUpdateSession = 0;
     let facilityUpdateChannel;
     let facilityRefreshTimer;
+    let photoIndex = 0;
+    let photoRequest = 0;
+    let photoListRequest = 0;
+    let photoSources = [];
+    let localPhotoUrls = [];
+    let photoDatabasePromise;
     let routeActive = false;
     let routeStart = null;
     let routeEnd = null;
@@ -3116,6 +3153,8 @@
       activeFacilityRecords = matchingRecords;
       returnFocus = trigger;
       if (!same) {
+        resetPhotoGallery();
+        photoSources = officialPhotoSources(building);
         formState = '';
         $('comment').value = '';
         setSheetExpanded(false);
@@ -3129,6 +3168,7 @@
       $('sheet').classList.add('is-open');
       $('sheet').inert = false;
       if (!same) {
+        void loadPhotoList(building);
         openComments();
         openFacilityUpdates(building);
       }
@@ -3151,6 +3191,7 @@
       activeBuilding = null;
       activeRoom = "";
       activeFacilityRecords = [];
+      resetPhotoGallery();
       ++commentsRequest;
       stopRealtime();
       stopFacilityUpdates();
@@ -3191,6 +3232,7 @@
       $('tips-section').hidden = !tips.length;
       $('building-tips').replaceChildren(...tips.map(tip => element('li', '', tip[LANGUAGE_INDEX[language]])));
       renderSheetToggle();
+      renderPhoto();
     }
 
     function officialExternalLink(url, label, className = '') {
@@ -3226,29 +3268,25 @@
     function appendNearbyOfficialView(box, building) {
       const view = building && OFFICIAL_BUILDING_VIEWS[building.id];
       if (!view) return;
-      const title = t('officialNearbyPlace') + ' · ' + building.name[language];
-      const subtitle = officialBuildingSource(view) + (view.area ? ' · ' + t('officialAreaView') : '');
-      const card = officialMediaCard(view, title, subtitle);
-      card.classList.add('is-building-view');
-      box.append(card);
+      const figure = element('figure', 'transport-photo');
+      const image = document.createElement('img');
+      image.alt = building.name[language];
+      image.src = view.thumbUrl;
+      image.loading = 'lazy';
+      image.addEventListener('error', () => figure.remove(), { once: true });
+      const caption = t('officialNearbyPlace') + ' · ' + building.name[language] + ' · ' + officialPhotoCaption(view);
+      figure.append(image, element('figcaption', '', caption));
+      box.append(figure);
     }
 
     function renderOfficialMedia(building) {
-      const view = OFFICIAL_BUILDING_VIEWS[building.id];
       const records = officialRoomsFor(building.id);
       const selected = activeRoom ? records.filter(record => record.number === activeRoom) : [];
       const quick = $('official-quick');
       const list = $('official-media-list');
       quick.replaceChildren();
       list.replaceChildren();
-      $('official-media').hidden = !view && !records.length;
-      if (view) {
-        const title = view.title?.[LANGUAGE_INDEX[language]] || t(view.area ? 'officialAreaView' : view.nearby ? 'officialNearbyView' : building.category === 'landmark' ? 'officialPlaceView' : 'officialBuildingView');
-        quick.append(officialExternalLink(officialViewLink(view), title + ' ↗'));
-        const card = officialMediaCard(view, title, officialBuildingSource(view));
-        card.classList.add('is-building-view');
-        list.append(card);
-      }
+      $('official-media').hidden = !records.length;
       for (const record of selected) {
         quick.append(officialExternalLink(officialViewLink(record), record.number + ' · ' + t('officialRoomView') + ' ↗'));
       }
@@ -3575,6 +3613,154 @@
       } catch { /* The read path displays the connection error. */ }
     }
 
+    function officialPhotoCaption(view) {
+      const label = view.caption?.[LANGUAGE_INDEX[language]] ||
+        (view.area ? t('officialAreaView') : view.nearby ? t('officialNearbyView') : '');
+      return [label, officialBuildingSource(view)].filter(Boolean).join(' · ');
+    }
+
+    function officialPhotoSources(building) {
+      const view = OFFICIAL_BUILDING_VIEWS[building.id];
+      return view?.thumbUrl ? [{ key: 'official/' + building.id, url: view.thumbUrl, view }] : [];
+    }
+
+    function resetPhotoGallery() {
+      ++photoListRequest;
+      ++photoRequest;
+      for (const url of localPhotoUrls) URL.revokeObjectURL(url);
+      localPhotoUrls = [];
+      photoSources = [];
+      photoIndex = 0;
+      $('place-photos').hidden = true;
+    }
+
+    function renderPhoto(direction = 1) {
+      const building = activeBuilding;
+      if (!building) return;
+      const request = ++photoRequest;
+      const gallery = $('photo');
+      const photo = $('photo-image');
+      const caption = $('photo-caption');
+      const pending = $('photo-pending');
+      const total = photoSources.length;
+      $('place-photos').hidden = false;
+      photo.hidden = true;
+      caption.hidden = true;
+      pending.hidden = true;
+      $('photo-prev').hidden = true;
+      $('photo-next').hidden = true;
+      $('photo-index').hidden = true;
+      if (!total) {
+        photo.removeAttribute('src');
+        gallery.classList.add('is-empty');
+        pending.hidden = false;
+        return;
+      }
+      gallery.classList.remove('is-empty');
+      photoIndex = Math.max(0, Math.min(photoIndex, total - 1));
+      const source = photoSources[photoIndex];
+      const loader = new Image();
+      loader.onload = () => {
+        if (request !== photoRequest) return;
+        photo.src = source.url;
+        photo.alt = building.name[language];
+        photo.hidden = false;
+        caption.textContent = source.view ? officialPhotoCaption(source.view) : t('studentPhoto');
+        caption.hidden = false;
+        $('photo-index').textContent = (photoIndex + 1) + ' / ' + total;
+        $('photo-index').hidden = total <= 1;
+        $('photo-prev').hidden = total <= 1;
+        $('photo-next').hidden = total <= 1;
+      };
+      loader.onerror = () => {
+        if (request !== photoRequest) return;
+        photoSources.splice(photoIndex, 1);
+        if (direction < 0) photoIndex--;
+        renderPhoto(direction);
+      };
+      loader.src = source.url;
+    }
+
+    function movePhoto(delta) {
+      if (!activeBuilding || photoSources.length < 2) return;
+      const total = photoSources.length;
+      photoIndex = (photoIndex + delta + total) % total;
+      renderPhoto(delta);
+    }
+
+    function photoDatabase() {
+      if (!photoDatabasePromise) {
+        photoDatabasePromise = new Promise((resolve, reject) => {
+          const request = indexedDB.open(PHOTO_DB, 1);
+          request.onupgradeneeded = () => {
+            const store = request.result.createObjectStore('photos', { keyPath: 'key' });
+            store.createIndex('building', 'buildingId');
+          };
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error || new Error('photoReadError'));
+        }).catch(error => {
+          photoDatabasePromise = undefined;
+          throw error;
+        });
+      }
+      return photoDatabasePromise;
+    }
+
+    async function localPhotoRecords(building) {
+      const db = await photoDatabase();
+      return new Promise((resolve, reject) => {
+        const request = db.transaction('photos').objectStore('photos').index('building').getAll(building.id);
+        request.onsuccess = () => resolve(request.result.sort((a, b) => b.key.localeCompare(a.key)));
+        request.onerror = () => reject(request.error || new Error('photoLoadingError'));
+      });
+    }
+
+    async function cloudPhotoRecords(building) {
+      const client = await cloudClient();
+      const bucket = client.storage.from(PHOTO_BUCKET);
+      const photos = [];
+      const limit = 100;
+      for (let offset = 0; ; offset += limit) {
+        const { data, error } = await bucket.list(building.id, { limit, offset, sortBy: { column: 'name', order: 'desc' } });
+        if (error) throw error;
+        for (const file of data) {
+          if (!file.id || !/^[0-9]{13}-[0-9a-f]{32}[.]jpg$/.test(file.name)) continue;
+          const key = building.id + '/' + file.name;
+          photos.push({ key, url: bucket.getPublicUrl(key).data.publicUrl });
+        }
+        if (data.length < limit) return photos;
+      }
+    }
+
+    function existingStaticPhoto(path) {
+      return new Promise(resolve => {
+        const image = new Image();
+        image.onload = () => resolve({ key: path, url: path });
+        image.onerror = () => resolve(null);
+        image.src = path;
+      });
+    }
+
+    async function loadPhotoList(building) {
+      const request = ++photoListRequest;
+      const [staticResult, uploads] = await Promise.allSettled([
+        Promise.all(building.photos.map(existingStaticPhoto)),
+        CLOUD ? cloudPhotoRecords(building) : localPhotoRecords(building)
+      ]);
+      if (request !== photoListRequest || activeBuilding !== building) return;
+      const configured = staticResult.status === 'fulfilled' ? staticResult.value.filter(Boolean) : [];
+      const stored = uploads.status === 'fulfilled' ? uploads.value.map(record => {
+        if (record.url) return record;
+        const blob = record.blob || new Blob([record.bytes], { type: 'image/jpeg' });
+        const url = URL.createObjectURL(blob);
+        localPhotoUrls.push(url);
+        return { key: record.key, url };
+      }) : [];
+      photoSources = [...stored, ...configured, ...officialPhotoSources(building)];
+      photoIndex = 0;
+      renderPhoto();
+    }
+
     function localComments(id) {
       const raw = readStorage('comments/' + id);
       if (!raw) return [];
@@ -3895,6 +4081,22 @@
         sheetTouch = null;
       }, { passive: true });
       sheet.addEventListener('touchcancel', () => { sheetTouch = null; }, { passive: true });
+      $('photo-prev').addEventListener('click', () => movePhoto(-1));
+      $('photo-next').addEventListener('click', () => movePhoto(1));
+      let photoTouch;
+      $('photo').addEventListener('touchstart', event => {
+        if (event.touches.length === 1) photoTouch = event.touches[0];
+      }, { passive: true });
+      $('photo').addEventListener('touchend', event => {
+        if (!photoTouch) return;
+        const end = event.changedTouches[0];
+        const dx = end.clientX - photoTouch.clientX;
+        const dy = end.clientY - photoTouch.clientY;
+        photoTouch = null;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) movePhoto(dx < 0 ? 1 : -1);
+      }, { passive: true });
+      $('photo').addEventListener('touchcancel', () => { photoTouch = null; }, { passive: true });
+
       $('comment-form').addEventListener('submit', sendComment);
       for (const [field, max] of [[$('comment'), 100], [$('nickname'), 24]]) {
         const update = event => {
