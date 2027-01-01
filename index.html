@@ -420,10 +420,12 @@
       .mobile-layout .rules-btn, .mobile-layout .route-toggle { height: 44px; min-height: 44px; min-width: 44px; width: auto; padding-inline: 9px; }
       .mobile-layout .rules-btn { width: 44px; padding: 0; }
       .mobile-layout .filters-wrap { max-height: 44px; overflow: hidden; transition: max-height .2s ease, opacity .2s ease, transform .2s ease; }
-      .mobile-layout .filters-wrap.has-overflow::after { content: ""; position: absolute; z-index: 1; right: 0; top: 0; bottom: 0; width: 24px; pointer-events: none; background: linear-gradient(90deg, #fff0, #fff 90%); }
-      .mobile-layout .filters { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; height: 44px; padding: 0 26px 0 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; white-space: nowrap; scroll-snap-type: x proximity; scroll-padding-inline-start: 0; }
+      .mobile-layout .filters-wrap.has-overflow::after { content: ""; position: absolute; z-index: 1; right: 0; top: 0; bottom: 0; width: 40px; pointer-events: none; background: linear-gradient(90deg, #fff0, #fff5 50%, #fff 100%); }
+      .mobile-layout .filters { display: flex; flex-wrap: nowrap; align-items: center; gap: 5px; height: 44px; padding: 0 40px 0 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; white-space: nowrap; scroll-snap-type: x proximity; scroll-padding-inline-start: 0; }
       .mobile-layout .filters::-webkit-scrollbar { display: none; }
-      .mobile-layout .filter { display: inline-flex; flex: 0 0 auto; grid-column: auto; min-width: 44px; min-height: 44px; height: 44px; padding: 0 12px; white-space: nowrap; border: 0; background: transparent; position: relative; isolation: isolate; scroll-snap-align: start; }
+      .mobile-layout .filter { display: inline-flex; flex: 0 0 auto; grid-column: auto; min-width: 44px; min-height: 44px; height: 44px; padding: 0 6px; white-space: nowrap; border: 0; background: transparent; position: relative; isolation: isolate; scroll-snap-align: start; }
+      .mobile-layout .filters.hint-once > * { animation: filter-scroll-hint 600ms ease-in-out; }
+      @keyframes filter-scroll-hint { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-24px); } }
       .mobile-layout .filter::before { content: ""; position: absolute; z-index: -1; inset: 5px 0; border-radius: 99px; border: 1px solid var(--line); background: white; }
       .mobile-layout .filter[aria-pressed="true"]::before { border-color: var(--green); background: var(--quiet); }
       .mobile-layout .filter span:last-child { white-space: nowrap; }
@@ -456,6 +458,7 @@
       .mobile-layout.mobile-routing.mobile-route-entry[data-route-pick="end"] #route-end-label { visibility: hidden; }
       .mobile-layout.mobile-routing .room-summary { display: none; }
       .mobile-layout .scooter-notice { margin: 0 0 2px; }
+      .mobile-layout .scooter-notice a, .mobile-layout .sheet.is-transport .parking-popup > a { display: inline-flex; align-items: center; min-height: 44px; }
       .mobile-layout .sheet { background: #fffffff7; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); max-height: min(38dvh, calc(100% - 80px)); }
       .mobile-layout .sheet.is-expanded { max-height: min(85dvh, calc(100% - 80px)); }
       .mobile-layout .sheet.is-transport { height: min(425px, 52dvh, calc(100% - 90px)); max-height: none; }
@@ -463,7 +466,7 @@
       .mobile-layout .sheet.is-transport #transport-detail { flex: 1; min-height: 0; }
       .mobile-layout .sheet.is-transport .sheet-scroll > :not(#transport-detail) { display: none; }
       .mobile-layout .sheet.is-transport .sheet-top { flex: none; min-height: 48px; }
-      .mobile-layout .sheet.is-transport .parking-popup { display: grid; gap: 5px; min-width: 0; }
+      .mobile-layout .sheet.is-transport .parking-popup { display: grid; gap: 2px; min-width: 0; }
       .mobile-layout .sheet.is-transport .transport-photo img { width: 100%; height: 150px; max-height: none; object-fit: cover; border-radius: 12px; }
       .mobile-layout .sheet.is-transport .route-detail-actions { margin-top: 5px; }
       .mobile-layout .sheet.is-transport .route-detail-actions button { min-height: 44px; }
@@ -472,6 +475,7 @@
       .mobile-layout .sheet-top .icon-button { width: 44px; height: 44px; }
       .mobile-layout .photo-arrow { width: 44px; height: 44px; }
       .mobile-layout .facility-edit-toggle, .mobile-layout .facility-refresh, .mobile-layout .facility-history summary, .mobile-layout .official-quick a { min-height: 44px; }
+      .mobile-layout #nickname, .mobile-layout #comment-send { min-height: 44px; }
       .mobile-layout .sheet-handle { position: relative; width: 44px; height: 12px; margin: 0 auto; background: transparent; touch-action: none; flex: none; }
       .mobile-layout .sheet-handle::after { content: ""; position: absolute; width: 34px; height: 4px; border-radius: 9px; background: var(--line); top: 6px; left: 5px; }
       .mobile-layout .sheet .photo-index { align-self: start; }
@@ -490,6 +494,7 @@
     @media (prefers-reduced-motion: reduce) {
       .sheet, .sheet.is-open, .pin-dot { transition: none; }
       .route-input-strip, .route-result { transition: none; }
+      .mobile-layout .filters.hint-once > * { animation: none; }
     }
   </style>
 </head>
@@ -1934,6 +1939,19 @@
       wrapper.classList.toggle('has-overflow', mobileLayout() && group.scrollLeft + group.clientWidth < group.scrollWidth - 2);
     }
 
+    function scrollMobileFilter(button) {
+      if (!mobileLayout() || !button) return;
+      const group = $('filters');
+      if (group.parentElement.inert) return;
+      group.classList.remove('hint-once');
+      const adjacent = button.previousElementSibling?.matches('.filter') ? button.previousElementSibling : button;
+      const row = group.getBoundingClientRect();
+      const left = adjacent.getBoundingClientRect().left;
+      const right = button.getBoundingClientRect().right;
+      if (left >= row.left - 1 && right <= row.right - 40) return;
+      group.scrollTo({ left: Math.max(0, group.scrollLeft + left - row.left), behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    }
+
     function syncMobileHeader() {
       const page = document.querySelector('.page');
       const mobile = mobileLayout();
@@ -2218,7 +2236,7 @@
         const top = !hint.hidden && hint.offsetHeight ? hint.getBoundingClientRect().bottom - stageRect.top + 34 : 32;
         const right = tools.width + Math.max(0, stageRect.right - tools.right) + 34;
         const bottom = result.height + Math.max(0, stageRect.bottom - result.bottom) + 34;
-        paddingTopLeft = [26, top];
+        paddingTopLeft = [48, top];
         paddingBottomRight = [Math.max(26, right), Math.max(32, bottom)];
       }
       map.fitBounds(bounds, { paddingTopLeft, paddingBottomRight, animate: animate && !reducedMotion.matches, maxZoom: .6 });
@@ -3000,7 +3018,7 @@
       renderSheetToggle();
       syncMobileHeader();
       const filterButton = $(point.category + '-toggle');
-      if (filterButton) filterButton.scrollIntoView({ block: 'nearest', inline: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      scrollMobileFilter(filterButton);
       if (focus) focusBuilding(point);
       queueMobileReframe();
     }
@@ -4239,6 +4257,9 @@
       initMap();
       setLanguage(language);
       $('filters').addEventListener('scroll', updateFilterFade, { passive: true });
+      const filterGroup = $('filters');
+      if (mobileLayout() && !reducedMotion.matches) filterGroup.classList.add('hint-once');
+      filterGroup.addEventListener('pointerdown', () => filterGroup.classList.remove('hint-once'), { once: true });
       window.addEventListener('resize', syncMobileHeader);
       window.visualViewport?.addEventListener('resize', () => { updateMobileViewport(); queueMobileReframe(); });
       document.querySelector('.top').addEventListener('transitionend', updateMobileSearchPosition);
@@ -4257,13 +4278,13 @@
         if (facility) {
           event.stopPropagation();
           toggleFacility(facility.dataset.facility);
-          if (mobileLayout()) facility.scrollIntoView({ block: 'nearest', inline: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+          scrollMobileFilter(facility);
           return;
         }
         const button = event.target.closest('button[data-category]');
         if (button) {
           setFilter(button.dataset.category);
-          if (mobileLayout()) button.scrollIntoView({ block: 'nearest', inline: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+          scrollMobileFilter(button);
         }
       });
       $('parking-copy').addEventListener('click', exportParkingCoordinates);
@@ -4319,7 +4340,10 @@
       query.addEventListener('blur', () => {
         setTimeout(() => { updateMobileShortcuts(); updateMobileViewport(); }, 0);
       });
-      query.addEventListener('click', updateMobileShortcuts);
+      query.addEventListener('click', () => {
+        if (mobileLayout() && query.value.trim() && $('results').hidden && !composingSearch) showSearch(searchFor(query.value));
+        else updateMobileShortcuts();
+      });
       query.addEventListener('keydown', event => {
         if (composingSearch || event.isComposing) return;
         if (event.key === 'Escape' && !$('results').hidden) {
@@ -4361,6 +4385,8 @@
       });
       $('results').addEventListener('click', event => {
         if (event.target.closest('button[data-clear-filters]')) {
+          event.stopPropagation();
+          clearTimeout(searchTimer);
           clearMobileFilters();
           showSearch(searchFor(query.value));
           query.focus();
