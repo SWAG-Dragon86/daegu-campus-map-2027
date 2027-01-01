@@ -390,6 +390,103 @@
       .route-mini-actions button { width: 32px; }
       .route-slot { font-size: .73rem; }
     }
+
+    .mobile-only { display: none; }
+    .filters-wrap { position: relative; }
+    #transport-title { margin: 0; min-width: 0; font-size: 1rem; line-height: 1.24; color: var(--ink); }
+    @media (max-width: 779px) {
+      .page.mobile-layout { height: var(--mobile-viewport-height, 100dvh); min-height: 0; overflow: hidden; }
+      .mobile-layout .top { background: #fffffff5; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+      .mobile-layout .top-inner { position: relative; display: block; padding: 0 12px 6px; }
+      .mobile-layout .brand-row { display: flex; flex-wrap: nowrap; align-items: center; height: 52px; min-height: 0; max-height: 52px; gap: 5px; margin: 0; transition: max-height .2s ease, opacity .2s ease, transform .2s ease; overflow: hidden; }
+      .mobile-layout .brand { min-width: 0; gap: 6px; width: auto; margin-right: auto; flex: 1; }
+      .mobile-layout .brand-mark { width: 32px; height: 32px; }
+      .mobile-layout .brand p { display: none; }
+      .mobile-layout .brand h1 { font-size: 17px; font-weight: 680; line-height: 1.15; letter-spacing: -.025em; }
+      .mobile-layout .languages { order: 2; padding: 0; gap: 0; border: 0; background: transparent; }
+      .mobile-layout .languages button { width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; position: relative; isolation: isolate; font-size: .71rem; }
+      .mobile-layout .languages button::before { content: ""; position: absolute; z-index: -1; inset: 6px 1px; border-radius: 7px; background: var(--soft); }
+      .mobile-layout .languages button[aria-pressed="true"] { background: transparent; }
+      .mobile-layout .languages button[aria-pressed="true"]::before { background: var(--green); }
+      .mobile-layout .guide-actions { order: 3; display: flex; width: auto; gap: 0; margin: 0; flex: none; }
+      .mobile-layout .guide-link { display: none; }
+      .mobile-layout .guide-link.primary { display: grid; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 10px; place-items: center; }
+      .mobile-layout .guide-link.primary span { display: none; }
+      .mobile-layout .guide-link.primary svg { width: 21px; height: 21px; }
+      .mobile-layout .search-line { height: 52px; align-items: center; gap: 6px; }
+      .mobile-layout .search-box { min-height: 44px; height: 44px; padding-left: 9px; gap: 7px; }
+      .mobile-layout .search-box input { height: 42px; }
+      .mobile-layout .clear-search { width: 44px; min-height: 44px; }
+      .mobile-layout .rules-btn, .mobile-layout .route-toggle { height: 44px; min-height: 44px; min-width: 44px; width: auto; padding-inline: 9px; }
+      .mobile-layout .rules-btn { width: 44px; padding: 0; }
+      .mobile-layout .filters-wrap { max-height: 44px; overflow: hidden; transition: max-height .2s ease, opacity .2s ease, transform .2s ease; }
+      .mobile-layout .filters-wrap.has-overflow::after { content: ""; position: absolute; z-index: 1; right: 0; top: 0; bottom: 0; width: 24px; pointer-events: none; background: linear-gradient(90deg, #fff0, #fff 90%); }
+      .mobile-layout .filters { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; height: 44px; padding: 0 26px 0 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; white-space: nowrap; scroll-snap-type: x proximity; scroll-padding-inline-start: 0; }
+      .mobile-layout .filters::-webkit-scrollbar { display: none; }
+      .mobile-layout .filter { display: inline-flex; flex: 0 0 auto; grid-column: auto; min-width: 44px; min-height: 44px; height: 44px; padding: 0 12px; white-space: nowrap; border: 0; background: transparent; position: relative; isolation: isolate; scroll-snap-align: start; }
+      .mobile-layout .filter::before { content: ""; position: absolute; z-index: -1; inset: 5px 0; border-radius: 99px; border: 1px solid var(--line); background: white; }
+      .mobile-layout .filter[aria-pressed="true"]::before { border-color: var(--green); background: var(--quiet); }
+      .mobile-layout .filter span:last-child { white-space: nowrap; }
+      .mobile-layout #mobile-place-count { display: inline-block; flex: none; padding: 0 8px; font-size: .72rem; color: var(--muted); white-space: nowrap; }
+      .mobile-layout .footer { display: none; }
+      .mobile-layout .results { top: var(--mobile-results-top, 100px); left: var(--mobile-results-left, 0px); width: var(--mobile-results-width, calc(100vw - 24px)); max-height: min(44dvh, var(--mobile-results-height, 360px)); z-index: 6; }
+      .mobile-layout .filter-search-hint { padding: 7px 9px; display: grid; gap: 6px; font-size: .8rem; color: var(--muted); }
+      .mobile-layout .filter-search-hint button { min-height: 44px; border: 1px solid var(--green); border-radius: 8px; background: var(--quiet); color: var(--deep); padding: 6px 10px; font-weight: 700; text-align: left; }
+      .mobile-layout .shortcuts { position: absolute; display: none; z-index: 5; top: calc(100% + 4px); left: 12px; right: 12px; padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 5px 19px #1537251a; }
+      .mobile-layout.show-shortcuts .shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .mobile-layout.show-shortcuts .shortcuts.route-shortcuts { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .mobile-layout .shortcut { min-height: 44px; padding: 6px; word-break: keep-all; white-space: normal; }
+      .mobile-layout.mobile-routing .brand-row, .mobile-layout.mobile-routing .filters-wrap, .mobile-layout.mobile-expanded .brand-row, .mobile-layout.mobile-expanded .filters-wrap { max-height: 0; opacity: 0; transform: translateY(-12px); pointer-events: none; }
+      .mobile-layout.mobile-routing .top-inner { padding-top: 6px; }
+      .mobile-layout.mobile-routing .route-panel.is-open { height: 92px; margin: 0; }
+      .mobile-layout.mobile-routing .route-input-strip { grid-template-columns: minmax(0, 1fr) 44px 44px; grid-template-rows: 44px 44px; }
+      .mobile-layout.mobile-routing #route-start-control { grid-column: 1; grid-row: 1; }
+      .mobile-layout.mobile-routing #route-swap-top { grid-column: 2; grid-row: 1; }
+      .mobile-layout.mobile-routing #route-end-control { grid-column: 1 / 3; grid-row: 2; }
+      .mobile-layout.mobile-routing #route-clear { grid-column: 3; grid-row: 2; font-size: 0; }
+      .mobile-layout.mobile-routing #route-clear::after { content: '↺'; font-size: 22px; }
+      .mobile-layout.mobile-routing #route-exit-mobile { display: block; grid-column: 3; grid-row: 1; }
+      .mobile-layout.mobile-routing .route-slot span:last-child { white-space: normal; text-overflow: clip; overflow: visible; line-height: 1.2; }
+      .mobile-layout.mobile-routing .route-slot { font-size: .83rem; }
+      .mobile-layout.mobile-routing .search-line { display: none; position: absolute; height: 44px; top: 6px; left: 46px; right: 108px; z-index: 4; }
+      .mobile-layout.mobile-routing.mobile-route-entry .search-line { display: flex; }
+      .mobile-layout.mobile-routing[data-route-pick="end"] .search-line { top: 54px; right: 60px; }
+      .mobile-layout.mobile-routing .route-toggle, .mobile-layout.mobile-routing .rules-btn { display: none; }
+      .mobile-layout.mobile-routing.mobile-route-entry[data-route-pick="start"] #route-start-label,
+      .mobile-layout.mobile-routing.mobile-route-entry[data-route-pick="end"] #route-end-label { visibility: hidden; }
+      .mobile-layout.mobile-routing .room-summary { display: none; }
+      .mobile-layout .scooter-notice { margin: 0 0 2px; }
+      .mobile-layout .sheet { background: #fffffff7; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); max-height: min(38dvh, calc(100% - 80px)); }
+      .mobile-layout .sheet.is-expanded { max-height: min(85dvh, calc(100% - 80px)); }
+      .mobile-layout .sheet.is-transport { height: min(425px, 52dvh, calc(100% - 90px)); max-height: none; }
+      .mobile-layout .sheet.is-transport.is-expanded { height: min(85dvh, calc(100% - 80px)); max-height: none; }
+      .mobile-layout .sheet.is-transport #transport-detail { flex: 1; min-height: 0; }
+      .mobile-layout .sheet.is-transport .sheet-scroll > :not(#transport-detail) { display: none; }
+      .mobile-layout .sheet.is-transport .sheet-top { flex: none; min-height: 48px; }
+      .mobile-layout .sheet.is-transport .parking-popup { display: grid; gap: 5px; min-width: 0; }
+      .mobile-layout .sheet.is-transport .transport-photo img { width: 100%; height: 150px; max-height: none; object-fit: cover; border-radius: 12px; }
+      .mobile-layout .sheet.is-transport .route-detail-actions { margin-top: 5px; }
+      .mobile-layout .sheet.is-transport .route-detail-actions button { min-height: 44px; }
+      .mobile-layout .sheet.is-transport:not(.is-expanded) .parking-popup small { line-height: 1.2; }
+      .mobile-layout .sheet-scroll { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+      .mobile-layout .sheet-top .icon-button { width: 44px; height: 44px; }
+      .mobile-layout .photo-arrow { width: 44px; height: 44px; }
+      .mobile-layout .facility-edit-toggle, .mobile-layout .facility-refresh, .mobile-layout .facility-history summary, .mobile-layout .official-quick a { min-height: 44px; }
+      .mobile-layout .sheet-handle { position: relative; width: 44px; height: 12px; margin: 0 auto; background: transparent; touch-action: none; flex: none; }
+      .mobile-layout .sheet-handle::after { content: ""; position: absolute; width: 34px; height: 4px; border-radius: 9px; background: var(--line); top: 6px; left: 5px; }
+      .mobile-layout .sheet .photo-index { align-self: start; }
+      .mobile-layout .mobile-empty-field { display: none !important; }
+      .mobile-layout .route-result { min-height: 102px; height: auto; grid-template-rows: 48px auto auto; padding: 6px 8px; }
+      .mobile-layout .route-mode-group button { min-width: 44px; min-height: 44px; height: 44px; }
+      .mobile-layout .route-mini-actions button { width: 44px; height: 44px; }
+      .mobile-layout .route-result-main { gap: 4px; }
+      .mobile-layout .route-result-places span:not(.route-result-arrow) { white-space: normal; text-overflow: clip; overflow: visible; }
+      .mobile-layout .stage.has-route .map-tools { bottom: calc(var(--mobile-route-result-height, 106px) + max(10px, env(safe-area-inset-bottom)) + 10px); }
+      .mobile-layout .stage.has-sheet #parking-hint { display: none; }
+      .mobile-layout .parking-hint button { min-height: 44px; min-width: 44px; }
+      .mobile-layout .location-status button { min-width: 44px; min-height: 44px; }
+      .mobile-layout .map-tools { right: 10px; bottom: max(12px, env(safe-area-inset-bottom)); }
+    }
     @media (prefers-reduced-motion: reduce) {
       .sheet, .sheet.is-open, .pin-dot { transition: none; }
       .route-input-strip, .route-result { transition: none; }
@@ -411,7 +508,7 @@
             <button type="button" lang="en" data-language="en">EN</button>
           </div>
           <nav class="guide-actions" data-label="guideNav">
-            <a class="guide-link primary" href="./guide_v1/index.html">
+            <a class="guide-link primary" href="./guide_v1/index.html" data-label="guideRead">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5C9.3 3.8 6.2 3.6 3 4.8v14c3.2-1.1 6.3-.9 9 .8 2.7-1.7 5.8-1.9 9-.8v-14c-3.2-1.2-6.3-1-9 .7v14.1"/></svg>
               <span data-t="guideRead"></span>
             </a>
@@ -445,10 +542,11 @@
               <span class="route-slot-mark end" data-t="routeEndMark" aria-hidden="true"></span><span id="route-end-label"></span>
             </button>
             <button id="route-clear" class="route-strip-action" type="button" data-label="routeClear" disabled>×</button>
+            <button id="route-exit-mobile" class="route-strip-action mobile-only" type="button" data-label="routeClose">×</button>
           </div>
         </div>
         <div id="shortcuts" class="shortcuts" role="group" data-label="shortcuts"></div>
-        <div id="filters" class="filters" role="group" data-label="filters"></div>
+        <div class="filters-wrap"><div id="filters" class="filters" role="group" data-label="filters"><span id="mobile-place-count" class="mobile-only"></span></div></div>
         <div id="scooter-notice" class="scooter-notice" hidden>
           <strong data-t="scooterRules"></strong>
           <a href="https://nursing.daegu.ac.kr/article/table_01/detail/227022" target="_blank" rel="noopener" data-t="scooterRulesLink"></a>
@@ -520,12 +618,14 @@
         <span class="sheet-handle" aria-hidden="true"></span>
         <div class="sheet-top">
           <p id="building-category"></p>
+          <h2 id="transport-title" hidden></h2>
           <div class="sheet-actions">
             <button id="sheet-toggle" class="icon-button sheet-toggle" type="button" aria-expanded="false" aria-controls="sheet-scroll">↑</button>
             <button id="sheet-close" class="icon-button" type="button" data-label="close">×</button>
           </div>
         </div>
         <div class="sheet-scroll" id="sheet-scroll">
+          <section id="transport-detail" hidden></section>
           <section id="place-photos" class="place-photos sheet-detail" data-label="photos" hidden>
             <div class="photo" id="photo">
               <img id="photo-image" alt="" hidden>
@@ -1505,7 +1605,7 @@
         calibration: '좌표 보정 모드', coord: 'BUILDINGS 좌표 [y, x]', nativeCoord: '이미지 원본 좌표', copy: '좌표 복사', copied: '복사 완료', copyManual: '선택됨 · Ctrl+C로 복사',
         close: '닫기', expand: '상세 펼치기', collapse: '상세 접기', officialMediaTitle: '공식 강의실 사진', officialMediaNote: '학교 VR, 대학 공식 자료 및 학과 공개 자료입니다. 현재 시설은 현장에서 확인하세요.',
         photos: '장소 사진', photoPending: '사진을 불러올 수 없습니다.', prevPhoto: '이전 사진', nextPhoto: '다음 사진', studentPhoto: '학생 실경 사진', officialNearbyView: '주변 실경', officialAreaView: '주변 실경 (건물 외관 미확인)', officialNearbyPlace: '인근 장소 실경', officialHistory: '대구대학교 70년사 공식 사진', officialRoomView: '강의실 사진 보기', officialVR: '대구대학교 공식 360° VR', officialFacilityPhoto: '기관 공식 시설 사진', officialRoomPhoto: '학교 공개 사진', officialPhotoLink: n => '사진 ' + n, officialNoRoomNumber: '호실 번호 미공개',
-        roomKnownCandidates: '공식 사진에 번호가 확인된 강의실입니다. 같은 번호가 여러 건물에 있을 수 있으니 건물을 선택하세요.',
+        roomKnownCandidates: '공식 사진에 번호가 확인된 강의실입니다. 같은 번호가 여러 건물에 있을 수 있으니 건물을 선택하세요.', currentFilter: name => '현재 필터: ' + name, clearFilterSearch: '필터 해제하고 검색',
         timetable: '시간표 약칭', noCode: '지도 번호 없음', tips: '신입생 팁',
         placeArea: '경산캠퍼스', mapZone: zone => '경산캠퍼스 ' + zone + ' 구역',
         comments: '방명록', localMode: '이 브라우저에 저장', cloudMode: '실시간 공유',
@@ -1560,7 +1660,7 @@
         calibration: '坐标校准模式', coord: 'BUILDINGS 坐标 [y, x]', nativeCoord: '底图原始像素', copy: '复制坐标', copied: '已复制', copyManual: '已选中 · 按 Ctrl+C 复制',
         close: '关闭', expand: '展开详情', collapse: '收起详情', officialMediaTitle: '官方教室照片', officialMediaNote: '来源为学校 VR、校史及学院公开资料，当前设施请以现场为准。',
         photos: '地点照片', photoPending: '实景照片暂不可用。', prevPhoto: '上一张照片', nextPhoto: '下一张照片', studentPhoto: '学生实拍', officialNearbyView: '周边实景', officialAreaView: '周边实景（楼栋外观待核实）', officialNearbyPlace: '邻近地点实景', officialHistory: '大邱大学 70 年校史官方照片', officialRoomView: '查看教室照片', officialVR: '大邱大学官方 360° VR', officialFacilityPhoto: '机构官方设施照片', officialRoomPhoto: '学校公开照片', officialPhotoLink: n => '图片 ' + n, officialNoRoomNumber: '未公布房号',
-        roomKnownCandidates: '以下是官方图片已确认的同号教室。不同楼栋可能有相同房号，请选择楼栋。',
+        roomKnownCandidates: '以下是官方图片已确认的同号教室。不同楼栋可能有相同房号，请选择楼栋。', currentFilter: name => '当前筛选：' + name, clearFilterSearch: '清除筛选并搜索',
         timetable: '课表简称', noCode: '无地图编号', tips: '新生贴士',
         placeArea: '庆山校区', mapZone: zone => '庆山校区 ' + zone + ' 区',
         comments: '留言', localMode: '保存在此浏览器', cloudMode: '实时共享',
@@ -1615,7 +1715,7 @@
         calibration: 'Coordinate calibration', coord: 'BUILDINGS coordinates [y, x]', nativeCoord: 'Image pixels', copy: 'Copy coordinates', copied: 'Copied', copyManual: 'Selected · press Ctrl+C',
         close: 'Close', expand: 'Expand details', collapse: 'Collapse details', officialMediaTitle: 'Official classroom photos', officialMediaNote: 'University VR, official publications and public department resources. Confirm current conditions on site.',
         photos: 'Place photos', photoPending: 'Photo currently unavailable.', prevPhoto: 'Previous photo', nextPhoto: 'Next photo', studentPhoto: 'Student photo', officialNearbyView: 'Nearby view', officialAreaView: 'Nearby view (building exterior unconfirmed)', officialNearbyPlace: 'Nearby place view', officialHistory: 'Official Daegu University 70th anniversary history photo', officialRoomView: 'Classroom photo', officialVR: 'Daegu University official 360° VR', officialFacilityPhoto: 'Official facility photos', officialRoomPhoto: 'University photos', officialPhotoLink: n => 'Photo ' + n, officialNoRoomNumber: 'Room number unpublished',
-        roomKnownCandidates: 'These rooms have verified photo records. Room numbers may occur in other buildings; choose a building.',
+        roomKnownCandidates: 'These rooms have verified photo records. Room numbers may occur in other buildings; choose a building.', currentFilter: name => 'Current filter: ' + name, clearFilterSearch: 'Clear filter and search',
         timetable: 'Timetable label', noCode: 'No map code', tips: 'Tips for your first visit',
         placeArea: 'Gyeongsan Campus', mapZone: zone => 'Gyeongsan Campus · Zone ' + zone,
         comments: 'Messages', localMode: 'Saved in this browser', cloudMode: 'Live shared messages',
@@ -1671,6 +1771,9 @@
     let shuttleVisible = CALIBRATE && !ROAD_EDIT;
     let shuttlePopup;
     let selectedShuttle = null;
+    let activeTransport = null;
+    let mobileRouteEditing = false;
+    let mobileReframeTimer;
     const query = $('query');
     let language = 'ko';
     let filter = 'all';
@@ -1784,11 +1887,90 @@
         ...(building.facilityDetails ?? []).flatMap(record => [...record.name, ...(record.aliases ?? [])])].map(normalize)
     }));
 
+    function mobileLayout() {
+      return !desktop.matches && !CALIBRATE && !ROAD_EDIT;
+    }
+
+    function contentFacilityFilters() {
+      return mobileLayout() ? [...facilityFilters].filter(key => key !== 'parking' && key !== 'shuttle') : [...facilityFilters];
+    }
+
+    function hasContentFacilityFilters() {
+      return contentFacilityFilters().length > 0;
+    }
+
+    function updateMobileSearchPosition() {
+      if (!mobileLayout()) return;
+      const area = document.querySelector('.search-area').getBoundingClientRect();
+      if (!area.width) return;
+      const header = document.querySelector('.top').getBoundingClientRect();
+      const bounds = document.querySelector('.top-inner').getBoundingClientRect();
+      const results = $('results');
+      const visualBottom = (window.visualViewport?.offsetTop || 0) + (window.visualViewport?.height || innerHeight);
+      results.style.setProperty('--mobile-results-top', Math.max(area.height + 4, header.bottom - area.top + 4) + 'px');
+      results.style.setProperty('--mobile-results-left', bounds.left + 12 - area.left + 'px');
+      results.style.setProperty('--mobile-results-width', bounds.width - 24 + 'px');
+      results.style.setProperty('--mobile-results-height', Math.max(80, visualBottom - header.bottom - 10) + 'px');
+    }
+
+    function updateMobileViewport() {
+      const page = document.querySelector('.page');
+      const viewport = window.visualViewport;
+      if (mobileLayout() && viewport && Math.abs(viewport.scale - 1) < .02 && document.activeElement === query) {
+        page.style.setProperty('--mobile-viewport-height', Math.round(viewport.height) + 'px');
+      } else page.style.removeProperty('--mobile-viewport-height');
+      updateMobileSearchPosition();
+    }
+
+    function updateMobileShortcuts() {
+      const page = document.querySelector('.page');
+      const show = mobileLayout() && document.activeElement === query && !query.value.trim() && $('results').hidden;
+      page.classList.toggle('show-shortcuts', show);
+    }
+
+    function updateFilterFade() {
+      const group = $('filters');
+      const wrapper = group.parentElement;
+      wrapper.classList.toggle('has-overflow', mobileLayout() && group.scrollLeft + group.clientWidth < group.scrollWidth - 2);
+    }
+
+    function syncMobileHeader() {
+      const page = document.querySelector('.page');
+      const mobile = mobileLayout();
+      const routing = mobile && routeActive;
+      const expanded = mobile && $('sheet').classList.contains('is-open') && $('sheet').classList.contains('is-expanded');
+      const entry = routing && (mobileRouteEditing || !routeStart || !routeEnd);
+      page.classList.toggle('mobile-layout', mobile);
+      page.classList.toggle('mobile-routing', routing);
+      page.classList.toggle('mobile-expanded', expanded);
+      page.classList.toggle('mobile-route-entry', entry);
+      page.dataset.routePick = routePick;
+      document.querySelector('.brand-row').inert = routing || expanded;
+      document.querySelector('.filters-wrap').inert = routing || expanded;
+      document.querySelector('.search-line').inert = routing && !entry;
+      updateMobileShortcuts();
+      updateMobileViewport();
+      requestAnimationFrame(() => { updateMobileSearchPosition(); updateFilterFade(); });
+    }
+
+    function queueMobileReframe() {
+      if (!mobileLayout() || !map) return;
+      clearTimeout(mobileReframeTimer);
+      mobileReframeTimer = setTimeout(() => {
+        map.invalidateSize({ pan: false, debounceMoveend: true });
+        if (activeTransport) focusBuilding(activeTransport, false);
+        else if (activeBuilding) focusBuilding(activeBuilding, false);
+        else if (routeActive && routeResult) fitRoute(false);
+        updateMobileSearchPosition();
+      }, 220);
+    }
+
     function matchingFacilityRecords(building, input = '') {
       const key = normalize(input);
-      const buildingNames = [building.code, ...Object.values(building.name)].filter(Boolean).map(normalize);
+      const buildingNames = [building.code, ...Object.values(building.name), ...(mobileLayout() ? [...building.lms, ...building.aliases] : [])].filter(Boolean).map(normalize);
+      if (mobileLayout() && key && buildingNames.some(name => name.includes(key))) return [];
       return (building.facilityDetails ?? []).filter(record => {
-        if (facilityFilters.has(record.type)) return true;
+        if (facilityFilters.has(record.type) && (!mobileLayout() || !key)) return true;
         if (!key || key.length < 2 || buildingNames.includes(key)) return false;
         return [...record.name, ...(record.aliases ?? []), ...(FACILITY_ALIASES[record.type] ?? [])]
           .some(name => normalize(name).includes(key));
@@ -1796,8 +1978,16 @@
     }
 
     function matchesFacility(place) {
-      if (!facilityFilters.size) return true;
-      return facilityFilters.has(place.category) || (place.facilities ?? []).some(key => facilityFilters.has(key));
+      const keys = contentFacilityFilters();
+      if (!keys.length) return true;
+      if (mobileLayout() && !byId.has(place.id)) return facilityFilters.has(place.category);
+      return keys.includes(place.category) || (place.facilities ?? []).some(key => keys.includes(key));
+    }
+
+    function matchesSearchFilter(place) {
+      if (routeActive) return true;
+      if (mobileLayout() && byId.has(place.id) && filter !== 'all' && place.category !== filter) return false;
+      return matchesFacility(place);
     }
 
     function findBuildings(value) {
@@ -1805,7 +1995,7 @@
       const key = normalize(UNMAPPED_ALIAS_GROUPS[input] ?? input);
       if (!key) return [];
       return searchIndex.flatMap(({ building, official, alternatives }) => {
-        if (!routeActive && !matchesFacility(building)) return [];
+        if (!matchesSearchFilter(building)) return [];
         if (ROAD_EDIT && !byId.has(building.id)) return [];
         const names = [...official, ...alternatives];
         const score = official.includes(key) ? 1 : alternatives.includes(key) ? 2 :
@@ -1831,7 +2021,7 @@
         const matches = findBuildings(buildingName);
         const bare = !normalize(buildingName);
         const knownBuildings = bare ? [...new Set(OFFICIAL_ROOMS.filter(record => record.number === room).map(record => record.buildingId))] : [];
-        const roomMatches = bare ? knownBuildings.map(id => byId.get(id)).filter(building => building && (routeActive || matchesFacility(building))).map(building => ({ building, score: 4 })) :
+        const roomMatches = bare ? knownBuildings.map(id => byId.get(id)).filter(building => building && matchesSearchFilter(building)).map(building => ({ building, score: 4 })) :
           matches.filter(item => byId.has(item.building.id));
         const result = { matches: roomMatches, room, bare, unmapped: Boolean(UNMAPPED_ALIAS_GROUPS[normalize(buildingName)]) };
         if (roomMatches.length) return result;
@@ -1902,8 +2092,13 @@
       renderRoadEditorControls();
       renderParkingLayer();
       renderShuttleLayer();
-      if (selectedParking && parkingPopup && map?.hasLayer(parkingPopup)) openParking(selectedParking, false);
-      if (selectedShuttle && shuttlePopup && map?.hasLayer(shuttlePopup)) openShuttle(selectedShuttle, false);
+      if (activeTransport && mobileLayout()) {
+        if (activeTransport.category === 'parking') openParking(activeTransport, false);
+        else openShuttle(activeTransport, false);
+      } else {
+        if (selectedParking && parkingPopup && map?.hasLayer(parkingPopup)) openParking(selectedParking, false);
+        if (selectedShuttle && shuttlePopup && map?.hasLayer(shuttlePopup)) openShuttle(selectedShuttle, false);
+      }
     }
 
     function renderRules() {
@@ -1963,6 +2158,7 @@
       result.inert = !showResult;
       result.setAttribute('aria-hidden', String(!showResult));
       $('stage').classList.toggle('has-route', showResult);
+      syncMobileHeader();
       result.dataset.mode = routeTravelMode;
       for (const button of result.querySelectorAll('[data-route-mode]')) {
         button.setAttribute('aria-pressed', String(button.dataset.routeMode === routeTravelMode));
@@ -1989,6 +2185,7 @@
         note.append(' · ', officialExternalLink(SCOOTER_NOTICE_URL, t('scooterRulesLink')));
       }
       note.title = note.textContent;
+      if (mobileLayout()) $('stage').style.setProperty('--mobile-route-result-height', result.offsetHeight + 'px');
     }
 
     function addRoutePoint(building, role) {
@@ -2002,7 +2199,7 @@
       L.marker(latLng(building.yx), { icon, interactive: false, keyboard: false, zIndexOffset: 5200 }).addTo(routeLayer);
     }
 
-    function fitRoute() {
+    function fitRoute(animate = true) {
       if (!map || !routeResult || routeResult.same) return;
       const bounds = L.latLngBounds([latLng(routeStart.yx), latLng(routeEnd.yx)]);
       for (const segment of routeResult.segments) {
@@ -2011,12 +2208,20 @@
       isFitView = false;
       map.stop();
       map.invalidateSize({ pan: false });
-      map.fitBounds(bounds, {
-        paddingTopLeft: [24, 120],
-        paddingBottomRight: [24, 120],
-        animate: !reducedMotion.matches,
-        maxZoom: .6
-      });
+      let paddingTopLeft = [24, 120];
+      let paddingBottomRight = [24, 120];
+      if (mobileLayout()) {
+        const stageRect = $('map').getBoundingClientRect();
+        const tools = document.querySelector('.map-tools').getBoundingClientRect();
+        const result = $('route-result').getBoundingClientRect();
+        const hint = $('parking-hint');
+        const top = !hint.hidden && hint.offsetHeight ? hint.getBoundingClientRect().bottom - stageRect.top + 34 : 32;
+        const right = tools.width + Math.max(0, stageRect.right - tools.right) + 34;
+        const bottom = result.height + Math.max(0, stageRect.bottom - result.bottom) + 34;
+        paddingTopLeft = [26, top];
+        paddingBottomRight = [Math.max(26, right), Math.max(32, bottom)];
+      }
+      map.fitBounds(bounds, { paddingTopLeft, paddingBottomRight, animate: animate && !reducedMotion.matches, maxZoom: .6 });
     }
 
     function drawRoute(shouldFit = false) {
@@ -2057,6 +2262,7 @@
       $('clear-search').hidden = true;
       hideResults();
       showRoom('', null);
+      mobileRouteEditing = false;
       query.blur();
     }
 
@@ -2067,13 +2273,14 @@
       routeStart = null;
       routeEnd = null;
       routePick = 'start';
-      if (active) closeBuilding();
+      if (active || (mobileLayout() && activeTransport)) closeBuilding();
       if (map) map.closePopup();
       clearRouteSearch();
       updateRoute(false);
     }
 
     function clearRoute() {
+      if (mobileLayout() && activeTransport) closeBuilding();
       gpsRouteRole = null;
       routeStart = null;
       routeEnd = null;
@@ -2300,7 +2507,7 @@
     function renderFilters() {
       renderScooterNotice();
       const group = $('filters');
-      if (!group.children.length) {
+      if (!group.querySelector('button')) {
         for (const category of CATEGORIES) {
           const button = element('button', 'filter ' + category);
           button.type = 'button';
@@ -2319,7 +2526,8 @@
           group.append(button);
         }
       }
-      for (const button of group.children) {
+      if (group.lastElementChild !== $('mobile-place-count')) group.append($('mobile-place-count'));
+      for (const button of group.querySelectorAll('button')) {
         if (button.dataset.facility) {
           const key = button.dataset.facility;
           button.lastElementChild.textContent = t(key);
@@ -2331,8 +2539,10 @@
         }
         const category = button.dataset.category;
         button.lastElementChild.textContent = t(category);
-        button.setAttribute('aria-pressed', category === filter);
+        button.setAttribute('aria-pressed', category === filter && (category !== 'all' || !mobileLayout() || !facilityFilters.size));
       }
+      updateFilterFade();
+      updateMobileSearchPosition();
     }
 
     function bestMatch(matches) {
@@ -2352,7 +2562,20 @@
       list.hidden = !visible;
       query.setAttribute('aria-expanded', String(visible));
       showRoom(search.room, search.bare ? null : bestMatch(search.matches));
+      updateMobileSearchPosition();
+      updateMobileShortcuts();
       if (!visible) return;
+      if (mobileLayout() && !routeActive && !resultItems.length) {
+        const names = [filter !== 'all' ? t(filter) : '', ...contentFacilityFilters().map(key => t(key))].filter(Boolean);
+        if (names.length) {
+          const hint = element('div', 'filter-search-hint');
+          const clear = element('button', '', t('clearFilterSearch'));
+          clear.type = 'button';
+          clear.dataset.clearFilters = '1';
+          hint.append(element('span', '', t('currentFilter')(names.join(' · '))), clear);
+          list.append(hint);
+        }
+      }
       if (search.bare) {
         list.append(element('p', 'no-results', t(resultItems.length ? 'roomKnownCandidates' : 'roomNeedsBuilding')));
       } else if (search.unmapped) {
@@ -2364,7 +2587,7 @@
         const tiger = element('span', 'tiger-icon');
         tiger.setAttribute('aria-hidden', 'true');
         tiger.append(element('span', 'tiger-face'));
-        message.append(tiger, facilityFilters.size && !routeActive && !allPlaces.some(matchesFacility) ? t('facilityPending') : t('noResults'));
+        message.append(tiger, hasContentFacilityFilters() && !routeActive && !allPlaces.some(matchesFacility) ? t('facilityPending') : t('noResults'));
         list.append(message);
       }
       resultItems.forEach((building, index) => {
@@ -2421,8 +2644,8 @@
         return;
       }
       const matchingRecords = matchingFacilityRecords(building, room ? '' : query.value);
-      if (!room || searchFor(query.value).bare || bestMatch(searchFor(query.value).matches) !== building) {
-        query.value = building.name.ko + (room ? ' ' + room : '');
+      if (mobileLayout() || !room || searchFor(query.value).bare || bestMatch(searchFor(query.value).matches) !== building) {
+        query.value = (mobileLayout() ? building.name[language] : building.name.ko) + (room ? ' ' + room : '');
       }
       $('clear-search').hidden = false;
       showRoom(room, building);
@@ -2433,6 +2656,7 @@
     function onQueryInput() {
       clearTimeout(searchTimer);
       $('clear-search').hidden = !query.value;
+      updateMobileShortcuts();
       if (composingSearch) return;
       const search = searchFor(query.value);
       const match = search.bare ? null : bestMatch(search.matches);
@@ -2442,7 +2666,28 @@
       if (/^\d{4}/.test(search.room) && match) searchTimer = setTimeout(() => selectResult(match, search.room), 280);
     }
 
+    function clearMobileFilters() {
+      filter = 'all';
+      facilityFilters.clear();
+      parkingVisible = false;
+      shuttleVisible = false;
+      if (activeTransport) closeBuilding();
+      if (parkingPopup && map?.hasLayer(parkingPopup)) map.closePopup(parkingPopup);
+      if (shuttlePopup && map?.hasLayer(shuttlePopup)) map.closePopup(shuttlePopup);
+      renderFilters();
+      updateMarkers();
+      renderParkingLayer();
+      renderShuttleLayer();
+      $('filters').scrollTo({ left: 0, behavior: 'instant' });
+    }
+
     function setFilter(category) {
+      if (mobileLayout() && category === 'all') {
+        const searching = !$('results').hidden;
+        clearMobileFilters();
+        if (searching && query.value.trim()) showSearch(searchFor(query.value));
+        return;
+      }
       filter = category;
       if (activeBuilding && filter !== 'all' && activeBuilding.category !== filter) closeBuilding();
       renderFilters();
@@ -2715,6 +2960,7 @@
       else facilityFilters.add(key);
       parkingVisible = facilityFilters.has('parking');
       shuttleVisible = facilityFilters.has('shuttle');
+      if (mobileLayout() && activeTransport && !facilityFilters.has(activeTransport.category)) closeBuilding();
       if (!parkingVisible && parkingPopup && map.hasLayer(parkingPopup)) map.closePopup(parkingPopup);
       if (!shuttleVisible && shuttlePopup && map.hasLayer(shuttlePopup)) map.closePopup(shuttlePopup);
       if (activeBuilding && !matchesFacility(activeBuilding) && !routeActive) closeBuilding();
@@ -2728,6 +2974,37 @@
       }
     }
 
+    function openTransportSheet(point, box, focus) {
+      const same = activeTransport === point;
+      const sheet = $('sheet');
+      if (!same) closeBuilding();
+      map.closePopup();
+      activeTransport = point;
+      returnFocus = (point.category === 'parking' ? parkingMarkers : shuttleMarkers).get(point.id)?.getElement();
+      $('building-category').hidden = true;
+      const title = $('transport-title');
+      title.hidden = false;
+      title.textContent = box.firstElementChild.textContent;
+      box.firstElementChild.remove();
+      $('transport-detail').replaceChildren(box);
+      $('transport-detail').hidden = false;
+      sheet.setAttribute('aria-labelledby', 'transport-title');
+      sheet.classList.add('is-transport', 'is-open');
+      sheet.inert = false;
+      $('stage').classList.add('has-sheet');
+      if (!same) {
+        setSheetExpanded(false);
+        $('sheet-scroll').scrollTop = 0;
+      }
+      hideResults();
+      renderSheetToggle();
+      syncMobileHeader();
+      const filterButton = $(point.category + '-toggle');
+      if (filterButton) filterButton.scrollIntoView({ block: 'nearest', inline: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      if (focus) focusBuilding(point);
+      queueMobileReframe();
+    }
+
     function openParking(point, focus = true) {
       if (!map || ROAD_EDIT) return;
       parkingVisible = true;
@@ -2735,7 +3012,7 @@
       renderFilters();
       updateMarkers();
       renderParkingLayer();
-      closeBuilding();
+      if (!mobileLayout() || activeTransport !== point) closeBuilding();
       selectedParking = point;
       const box = element('div', 'parking-popup');
       box.append(element('h3', '', point.id + ' · ' + point.name[language]));
@@ -2753,6 +3030,7 @@
         }
         box.append(actions);
       }
+      if (mobileLayout()) { openTransportSheet(point, box, focus); return; }
       if (focus) {
         isFitView = false;
         map.stop();
@@ -2769,7 +3047,7 @@
       renderFilters();
       updateMarkers();
       renderShuttleLayer();
-      closeBuilding();
+      if (!mobileLayout() || activeTransport !== point) closeBuilding();
       selectedShuttle = point;
       const box = element('div', 'parking-popup shuttle-popup');
       const service = SHUTTLE_SERVICE;
@@ -2796,6 +3074,7 @@
         }
         box.append(actions);
       }
+      if (mobileLayout()) { openTransportSheet(point, box, focus); return; }
       if (focus) {
         isFitView = false;
         map.stop();
@@ -2902,7 +3181,7 @@
       updatePinLabels();
     }
 
-    function focusBuilding(building) {
+    function focusBuilding(building, animate = true) {
       if (!map) return;
       const point = latLng(building.yx);
       const detailZoom = Math.max(desktop.matches ? -0.35 : -1, pinLabelZoom() + .05);
@@ -2912,7 +3191,10 @@
       const center = map.unproject(map.project(point, zoom).add(shift), zoom);
       map.stop();
       isFitView = false;
-      if (reducedMotion.matches) map.setView(center, zoom, { animate: false });
+      if (mobileLayout()) {
+        map.setZoom(zoom, { animate: false });
+        map.panTo(center, { animate: animate && !reducedMotion.matches, duration: .28 });
+      } else if (reducedMotion.matches || !animate) map.setView(center, zoom, { animate: false });
       else map.flyTo(center, zoom, { duration: .55 });
     }
 
@@ -2949,7 +3231,7 @@
     function mobileOverviewPins(places) {
       if (desktop.matches || CALIBRATE || ROAD_EDIT || map.getZoom() >= pinLabelZoom()) return new Set(places);
       const rank = building => building === routeStart || building === routeEnd ? 5 : building === activeBuilding ? 5 :
-        !routeActive && facilityFilters.size && matchesFacility(building) ? 4 :
+        !routeActive && hasContentFacilityFilters() && matchesFacility(building) ? 4 :
         SHORTCUTS.includes(building.id) ? 2 : Number(Boolean(building.spotlight));
       const ordered = [...places].sort((a, b) => rank(b) - rank(a));
       const occupied = [];
@@ -2965,10 +3247,11 @@
 
     function updatePlaceCount() {
       const count = BUILDINGS.filter(building => filter === 'all' || filter === building.category).length;
-      const filtering = facilityFilters.size > 0 && !routeActive;
-      $('place-count').textContent = filtering ? t('facilityUnion')(allPlaces.filter(matchesFacility).length, facilityFilters.size > 1) :
+      const filtering = hasContentFacilityFilters() && !routeActive;
+      $('place-count').textContent = filtering ? t('facilityUnion')(allPlaces.filter(matchesFacility).length, contentFacilityFilters().length > 1) :
         t('count')(count, BUILDINGS.length) + (parkingVisible ? t('parkingCount')(parkingPlaces.length) : '') +
         (shuttleVisible ? t('shuttleCount')(shuttlePlaces.length) : '');
+      $('mobile-place-count').textContent = $('place-count').textContent;
       const pending = ['printer', 'microwave', 'convenience', 'cafeteria'].filter(key => facilityFilters.has(key) &&
         !BUILDINGS.some(building => building.facilities.includes(key)));
       const referenceOnly = ['printer', 'microwave', 'convenience', 'cafeteria'].filter(key => {
@@ -2990,7 +3273,7 @@
       if (!map) return;
       const visiblePins = mobileOverviewPins(BUILDINGS.filter(building =>
         visible.includes(building) || building === routeStart || building === routeEnd ||
-        (!routeActive && facilityFilters.size && matchesFacility(building))));
+        (!routeActive && hasContentFacilityFilters() && matchesFacility(building))));
       for (const building of BUILDINGS) {
         const { marker, bubble } = markers.get(building.id);
         if (!visiblePins.has(building)) {
@@ -2999,7 +3282,7 @@
         }
         if (!markerLayer.hasLayer(marker)) markerLayer.addLayer(marker);
         const selected = activeBuilding?.id === building.id;
-        const facilityMatch = !routeActive && facilityFilters.size > 0 && matchesFacility(building);
+        const facilityMatch = !routeActive && hasContentFacilityFilters() && matchesFacility(building);
         const label = building.name[language];
         const pin = marker.getElement();
         bubble.children[0].textContent = selected ? label : (
@@ -3013,7 +3296,7 @@
         pin.classList.toggle('route-endpoint', routeActive && (building === routeStart || building === routeEnd));
         pin.classList.toggle('spotlight', Boolean(building.spotlight) && (desktop.matches || MOBILE_WIDE_LABELS.has(building.id)));
         marker.setZIndexOffset(selected ? 2500 : facilityMatch ? 600 : building.spotlight ? 200 : 0);
-        const dimmed = !routeActive && facilityFilters.size && !matchesFacility(building) && !selected;
+        const dimmed = !routeActive && hasContentFacilityFilters() && !matchesFacility(building) && !selected;
         marker.setOpacity(ROAD_EDIT ? .3 : dimmed ? .18 : routeActive && routeResult && !routeResult.same &&
           building !== routeStart && building !== routeEnd ? .4 : 1);
       }
@@ -3078,12 +3361,24 @@
         mapSize = nextSize;
         map.invalidateSize({ pan: false, debounceMoveend: true });
         if (isFitView) fitCampus(isFilledOverview);
+        else if (mobileLayout()) queueMobileReframe();
         else if (widthChanged && routeResult) fitRoute();
         else if (activeBuilding && widthChanged) focusBuilding(activeBuilding);
         updatePinLabels();
         updateMarkers();
       }).observe($('map'));
-      desktop.addEventListener('change', updateMarkers);
+      new ResizeObserver(() => { if (activeBuilding || activeTransport) queueMobileReframe(); }).observe($('sheet'));
+      desktop.addEventListener('change', () => {
+        if (desktop.matches && activeTransport) {
+          const point = activeTransport;
+          closeBuilding();
+          if (point.category === 'parking') openParking(point, false);
+          else openShuttle(point, false);
+        } else if (mobileLayout() && selectedParking && parkingPopup && map.hasLayer(parkingPopup)) openParking(selectedParking, false);
+        else if (mobileLayout() && selectedShuttle && shuttlePopup && map.hasLayer(shuttlePopup)) openShuttle(selectedShuttle, false);
+        syncMobileHeader();
+        updateMarkers();
+      });
       initParkingLayer();
       initShuttleLayer();
       initRoadEditor();
@@ -3140,9 +3435,12 @@
       $('sheet').classList.toggle('is-expanded', expanded);
       if (!expanded) $('sheet-scroll').scrollTop = 0;
       renderSheetToggle();
+      syncMobileHeader();
+      queueMobileReframe();
     }
 
     function openBuilding(building, trigger, matchingRecords = matchingFacilityRecords(building), room = "") {
+      if (activeTransport) closeBuilding();
       const same = activeBuilding === building;
       if (filter !== 'all' && filter !== building.category) filter = 'all';
       activeBuilding = building;
@@ -3164,6 +3462,7 @@
       $('stage').classList.add('has-sheet');
       $('sheet').classList.add('is-open');
       $('sheet').inert = false;
+      syncMobileHeader();
       if (!same) {
         void loadPhotoList(building);
         openComments();
@@ -3183,9 +3482,16 @@
     }
 
     function closeBuilding() {
-      if (!activeBuilding) return;
+      if (!activeBuilding && !activeTransport) return;
       const restore = $('sheet').contains(document.activeElement);
       activeBuilding = null;
+      activeTransport = null;
+      $('transport-detail').hidden = true;
+      $('transport-detail').replaceChildren();
+      $('transport-title').hidden = true;
+      $('building-category').hidden = false;
+      $('sheet').classList.remove('is-transport');
+      $('sheet').setAttribute('aria-labelledby', 'building-title');
       activeRoom = "";
       activeFacilityRecords = [];
       resetPhotoGallery();
@@ -3196,6 +3502,8 @@
       $('sheet').classList.remove('is-open');
       $('sheet').inert = true;
       setSheetExpanded(false);
+      syncMobileHeader();
+      queueMobileReframe();
       renderShortcuts();
       updateMarkers();
       if (restore && returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
@@ -3223,6 +3531,11 @@
           .map(([label, value]) => label + ' ' + (value || t('facilityPending'))).join(' · ') : t('facilityPending');
       $('building-hours').textContent = t('facilityHours') + ' · ' + hours + (note ? ' · ' + note : '');
       $('building-hours').hidden = building.facilityDetails.length > 0;
+      const emptyFacilities = !building.facilities.length;
+      const emptyHours = ![monFri, sat, sun, note].some(Boolean);
+      $('building-facilities').classList.toggle('mobile-empty-field', emptyFacilities);
+      $('building-hours').classList.toggle('mobile-empty-field', emptyHours);
+      $('facility-detail-section').classList.toggle('mobile-empty-field', emptyFacilities && emptyHours && !building.facilityDetails.length);
       renderFacilityRecords(building);
       renderOfficialMedia(building);
       const tips = building.tipsVerified ? building.tips : [];
@@ -3271,6 +3584,7 @@
       image.src = view.thumbUrl;
       image.loading = 'lazy';
       image.addEventListener('error', () => figure.remove(), { once: true });
+      image.addEventListener('load', () => { if (activeTransport) queueMobileReframe(); }, { once: true });
       figure.append(image);
       box.append(figure);
     }
@@ -3663,6 +3977,7 @@
         $('photo-index').hidden = total <= 1;
         $('photo-prev').hidden = total <= 1;
         $('photo-next').hidden = total <= 1;
+        if (mobileLayout() && $('sheet').classList.contains('is-expanded')) queueMobileReframe();
       };
       loader.onerror = () => {
         if (request !== photoRequest) return;
@@ -3920,8 +4235,14 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      syncMobileHeader();
       initMap();
       setLanguage(language);
+      $('filters').addEventListener('scroll', updateFilterFade, { passive: true });
+      window.addEventListener('resize', syncMobileHeader);
+      window.visualViewport?.addEventListener('resize', () => { updateMobileViewport(); queueMobileReframe(); });
+      document.querySelector('.top').addEventListener('transitionend', updateMobileSearchPosition);
+      $('route-exit-mobile').addEventListener('click', () => setRouteActive(false));
 
       document.querySelectorAll('[data-language]').forEach(button => {
         button.addEventListener('click', () => setLanguage(button.dataset.language));
@@ -3936,10 +4257,14 @@
         if (facility) {
           event.stopPropagation();
           toggleFacility(facility.dataset.facility);
+          if (mobileLayout()) facility.scrollIntoView({ block: 'nearest', inline: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
           return;
         }
         const button = event.target.closest('button[data-category]');
-        if (button) setFilter(button.dataset.category);
+        if (button) {
+          setFilter(button.dataset.category);
+          if (mobileLayout()) button.scrollIntoView({ block: 'nearest', inline: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+        }
       });
       $('parking-copy').addEventListener('click', exportParkingCoordinates);
       $('shuttle-copy').addEventListener('click', exportShuttleCoordinates);
@@ -3954,7 +4279,9 @@
       for (const role of ['start', 'end']) {
         $('route-' + role + '-control').addEventListener('click', () => {
           routePick = role;
+          if (mobileLayout()) mobileRouteEditing = true;
           renderRouteUI();
+          if (mobileLayout()) query.focus();
         });
         $('route-set-' + role).addEventListener('click', () => setRouteEndpoint(role, activeBuilding));
       }
@@ -3983,7 +4310,16 @@
       query.addEventListener('compositionstart', () => { composingSearch = true; clearTimeout(searchTimer); });
       query.addEventListener('compositionend', () => { composingSearch = false; onQueryInput(); });
       query.addEventListener('input', onQueryInput);
-      query.addEventListener('focus', () => { if (query.value) showSearch(searchFor(query.value)); });
+      query.addEventListener('focus', () => {
+        if (mobileLayout() && routeActive) mobileRouteEditing = true;
+        syncMobileHeader();
+        if (query.value) showSearch(searchFor(query.value));
+        else updateMobileShortcuts();
+      });
+      query.addEventListener('blur', () => {
+        setTimeout(() => { updateMobileShortcuts(); updateMobileViewport(); }, 0);
+      });
+      query.addEventListener('click', updateMobileShortcuts);
       query.addEventListener('keydown', event => {
         if (composingSearch || event.isComposing) return;
         if (event.key === 'Escape' && !$('results').hidden) {
@@ -4024,13 +4360,23 @@
         query.focus();
       });
       $('results').addEventListener('click', event => {
+        if (event.target.closest('button[data-clear-filters]')) {
+          clearMobileFilters();
+          showSearch(searchFor(query.value));
+          query.focus();
+          return;
+        }
         const result = event.target.closest('button[data-index]');
         if (result) selectResult(resultItems[Number(result.dataset.index)], searchFor(query.value).room);
       });
       document.addEventListener('click', event => {
-        if (event.target.closest('.search-area')) return;
+        if (event.target.closest('.search-area, #shortcuts, .route-slot')) return;
         clearTimeout(searchTimer);
         hideResults();
+        if (mobileLayout()) {
+          mobileRouteEditing = false;
+          syncMobileHeader();
+        }
       });
       document.addEventListener('keydown', event => {
         if (event.key !== 'Escape' || $('rules-dialog').open) return;
